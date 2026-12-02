@@ -287,7 +287,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
       <button type="button" class="pill" id="toyBest">Find the best turn</button>
     </div>
     <div class="legend" id="toyLegend"></div>
-    <figcaption>A toy, not data: two hand-made maps of the same eight words, one tilted. Each grey line is the gap between a ring and the dot of the same word.</figcaption>
+    <figcaption>A toy, not data: two hand-made maps of the same eight words, one tilted. Turn the coloured map until each word lands on its grey twin.</figcaption>
   </figure>
   <div class="col">
     <p>In two dimensions you can find the angle by hand. Real keys have 1,536 and 2,048 dimensions, and there are far too many ways to turn to try them one by one. But the turn that brings known pairs closest together has a textbook formula. Give it pairs of keys for a few hundred words, the same word in both models, and it returns the rotation in a single calculation, without the step-by-step training used for neural networks. Then the rotation is frozen and used on words it has never seen. SmolLM2's keys are longer than Qwen's, so the rotation places Qwen's 1,536 directions inside SmolLM2's 2,048; going the other way, 512 directions are dropped.</p>
@@ -682,15 +682,17 @@ function drawToy() {
   const w = W("toyPlot"), h = w < 600 ? Math.round(w * 0.85) : Math.round(Math.min(w * 0.5, 380)), sc = Math.min(w, h) / 2.7;
   const X = v => w / 2 + v * sc, Y = v => h / 2 - v * sc;
   let svg = d3.select(host).select("svg");
-  if (svg.empty()) { svg = d3.select(host).append("svg").attr("role", "img").attr("aria-label", "Toy: two maps of the same eight words, one turned"); ["ln", "b", "t", "a"].forEach(c => svg.append("g").attr("class", c)); }
+  if (svg.empty()) { svg = d3.select(host).append("svg").attr("role", "img").attr("aria-label", "Toy: two maps of the same eight words, one turned"); ["b", "t", "a", "at"].forEach(c => svg.append("g").attr("class", c)); }
   svg.attr("viewBox", `0 0 ${w} ${h}`);
   const ang = toyDeg * Math.PI / 180;
   const rows = TOY.map((t, i) => ({ word: t[0], t: [t[1], t[2]], p: rot2(toySrc[i], ang), c: relColor(REL[t[3]]) }));
-  svg.select(".ln").selectAll("line").data(rows).join("line").attr("stroke", "var(--ink-3)").attr("stroke-width", 1.2).attr("stroke-dasharray", "3 3")
-    .attr("x1", r => X(r.p[0])).attr("y1", r => Y(r.p[1])).attr("x2", r => X(r.t[0])).attr("y2", r => Y(r.t[1]));
   svg.select(".b").selectAll("circle").data(rows).join("circle").attr("r", 6).attr("fill", "var(--ink-3)").attr("opacity", 0.6).attr("cx", r => X(r.t[0])).attr("cy", r => Y(r.t[1]));
   svg.select(".t").selectAll("text").data(rows).join("text").attr("class", "lab2").attr("x", r => X(r.t[0]) + 13).attr("y", r => Y(r.t[1]) + 4).text(r => r.word);
   svg.select(".a").selectAll("circle").data(rows).join("circle").attr("r", 8).attr("fill", "none").attr("stroke-width", 2.2).attr("stroke", r => r.c).attr("cx", r => X(r.p[0])).attr("cy", r => Y(r.p[1]));
+  // Each ring carries its word on the left; the label fades out as the ring lands on its grey twin.
+  svg.select(".at").selectAll("text").data(rows).join("text").attr("class", "lab").attr("text-anchor", "end").style("fill", r => r.c)
+    .attr("x", r => X(r.p[0]) - 13).attr("y", r => Y(r.p[1]) + 4).text(r => r.word)
+    .attr("opacity", r => Math.max(0, Math.min(1, (Math.hypot(r.p[0] - r.t[0], r.p[1] - r.t[1]) - 0.12) / 0.25)));
   const gap = d3.mean(rows, r => Math.hypot(r.p[0] - r.t[0], r.p[1] - r.t[1]));
   const done = Math.abs(((toyDeg - toyBestDeg()) % 360 + 540) % 360 - 180) < 4;
   $("toyLegend").innerHTML = `<span><span class="dot" style="background:var(--ink-3);opacity:.6"></span>first map (fixed)</span><span><span class="dot" style="border:2px solid var(--ink-2)"></span>second map, tilted (turn it)</span><span>average gap <span class="gapbar"><span style="width:${Math.min(100, gap / 2 * 100).toFixed(0)}%"></span></span></span>${done ? `<span><span class="ok">✓</span> lined up</span>` : ""}`;
