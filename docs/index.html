@@ -210,7 +210,7 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
     <div class="kicker">4 · The rotation</div>
     <h2>If the shapes match, a single turn lines them up</h2>
     <p>Picture two copies of the same constellation, one tilted. You don't need to learn anything clever to match them: you find the one rotation that lays one on top of the other. Here the constellation has hundreds of dimensions instead of two, but the recipe is the same, and it is one line of linear algebra: a singular value decomposition, run once on 256 known facts. No training, no gradient descent.</p>
-    <p>Below, each dot is a key. Filled dots are <span class="m-smol">SmolLM2</span>'s keys; rings are <span class="m-qwen">Qwen</span>'s keys for the same words. It plays once on its own; click a step to see it again.</p>
+    <p>Below, each grey dot is one of <span class="m-smol">SmolLM2</span>'s keys. They are the target and never move. Each coloured ring is <span class="m-qwen">Qwen</span>'s key for the same word, and only the rings move. It plays once on its own; click a step to see it again.</p>
   </div>
   <figure class="wide card">
     <div class="row"><div class="seg" id="rotSeg"></div></div>
@@ -570,19 +570,19 @@ function drawRotation() {
   tr(ln.enter().size() ? svg.select(".ln").selectAll("line") : ln).attr("x1", r => X(r.a[0])).attr("y1", r => Y(r.a[1])).attr("x2", r => X(r.b[0])).attr("y2", r => Y(r.b[1])).attr("opacity", 0.5);
   const tipF = (ev, r, who) => showTip(ev, `<b>${esc(r.subj)}</b> · ${RELN[r.rel]}<br>${who}`);
   const bd = svg.select(".b").selectAll("circle").data(rows, r => r.i);
-  bd.enter().append("circle").attr("r", 3.6).attr("stroke", "var(--panel)").attr("stroke-width", 0.8).attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1]))
+  bd.enter().append("circle").attr("r", 3).attr("stroke", "none").attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1]))
     .on("mousemove", (ev, r) => tipF(ev, r, "SmolLM2's own key")).on("mouseleave", hideTip)
-  tr(svg.select(".b").selectAll("circle").attr("fill", r => relColor(r.rel))).attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1])).attr("opacity", r => r.test ? 0.95 : 0.45);
+  tr(svg.select(".b").selectAll("circle").attr("fill", "var(--ink-3)")).attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1])).attr("opacity", r => r.test ? 0.5 : 0.3);
   const ad = svg.select(".a").selectAll("circle").data(rows, r => r.i);
-  ad.enter().append("circle").attr("r", 3.4).attr("fill", "none").attr("stroke-width", 1.4).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1]))
+  ad.enter().append("circle").attr("r", 3.8).attr("fill", "none").attr("stroke-width", 1.8).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1]))
     .on("mousemove", (ev, r) => tipF(ev, r, "Qwen's key" + (rotStage === 3 ? ", rotated" : rotStage === 2 ? ", random rotation" : ", pasted in as-is"))).on("mouseleave", hideTip)
-  tr(svg.select(".a").selectAll("circle").attr("stroke", r => relColor(r.rel))).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1])).attr("opacity", r => r.test ? 0.95 : 0.45);
+  tr(svg.select(".a").selectAll("circle").attr("stroke", r => relColor(r.rel))).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1])).attr("opacity", r => r.test ? 1 : 0.6);
   const cents = REL.map(rel => { const P = rows.filter(r => r.rel === rel).map(r => r.b); return { rel, x: d3.median(P, p => p[0]), y: d3.median(P, p => p[1]) }; });
   const tt = svg.select(".t").selectAll("text").data(cents, c => c.rel);
   tt.enter().append("text").attr("class", "lab").attr("text-anchor", "middle").attr("x", c => X(c.x)).attr("y", c => Y(c.y)).text(c => RELN[c.rel]).style("pointer-events", "none")
   tr(svg.select(".t").selectAll("text")).attr("x", c => Math.max(40, Math.min(w - 40, X(c.x)))).attr("y", c => Math.max(12, Math.min(h - 6, Y(c.y))));
-  $("rotLegend").innerHTML = `<span><span class="dot" style="background:var(--ink-2)"></span>SmolLM2's key</span><span><span class="dot" style="border:1.5px solid var(--ink-2)"></span>Qwen's key for the same word</span>` + REL.map(r => `<span><span class="dot" style="background:${relColor(r)}"></span>${RELN[r]}</span>`).join("");
-  $("rotCap").innerHTML = rotStage === 1 ? "Paste Qwen's numbers straight into SmolLM2, with no rotation, and they collapse into a small heap in the middle. Number 7 of Qwen's key has nothing to do with number 7 of SmolLM2's." : rotStage === 2 ? "A random rotation does no better: another heap. Qwen's keys point into directions SmolLM2 barely uses." : `The fitted rotation drops each ring next to the dot of the same word. Lines join the pairs for words the rotation never saw. In the full space the nearest SmolLM2 key is the right word for <b>${F.pct(R.nn.rotated)}</b> of them (random rotation: ${F.pct(R.nn.random)}).`;
+  $("rotLegend").innerHTML = `<span><span class="dot" style="background:var(--ink-3);opacity:.6"></span>SmolLM2's keys (they stay put)</span><span><span class="dot" style="border:1.8px solid var(--ink-2)"></span>Qwen's keys for the same words (they move)</span>` + REL.map(r => `<span><span class="dot" style="border:1.8px solid ${relColor(r)}"></span>${RELN[r]}</span>`).join("");
+  $("rotCap").innerHTML = rotStage === 1 ? "Paste Qwen's numbers straight into SmolLM2, with no rotation, and all the rings collapse into one small heap in the middle, far from their grey dots. Number 7 of Qwen's key has nothing to do with number 7 of SmolLM2's." : rotStage === 2 ? "A random rotation does no better: the rings stay in a heap. Qwen's keys point into directions SmolLM2 barely uses." : `The fitted rotation drops each ring next to the grey dot of the same word. Lines join the pairs for words the rotation never saw. In the full space the nearest SmolLM2 key is the right word for <b>${F.pct(R.nn.rotated)}</b> of them (random rotation: ${F.pct(R.nn.random)}).`;
   const corr = (P, Q, d) => { const a = P.map(p => p[d]), b = Q.map(p => p[d]), ma = d3.mean(a), mb = d3.mean(b);
     return d3.sum(a, (v, i) => (v - ma) * (b[i] - mb)) / Math.sqrt(d3.sum(a, v => (v - ma) ** 2) * d3.sum(b, v => (v - mb) ** 2)); };
   $("rotPcaNote").innerHTML = `A curiosity: run PCA on each model separately, Qwen's keys on Qwen's own top two components and SmolLM2's on SmolLM2's, and the two flat pictures nearly coincide (correlation ${Math.abs(corr(R.a_own, R.b, 0)).toFixed(2)} and ${Math.abs(corr(R.a_own, R.b, 1)).toFixed(2)} on the two axes, up to the arbitrary sign of each component). PCA finds the same main directions in both clouds without being told which word is which. That is the shared shape again. But two directions are not enough to carry a key: chapter 7.`;
