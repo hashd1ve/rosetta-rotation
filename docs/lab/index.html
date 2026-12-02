@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23e0a030%22/%3E%3C/svg%3E">
+<title>The Rosetta Rotation · lab view</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+/* Layout: one working column; the map and the swap panel side by side on wide screens, stacked on phones. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #161a22; --ink-2: #5a6274; --ink-3: #8a91a1;
+  --line: #dde2ea; --accent: #2f55d4; --accent-soft: #e6ecfb; --good: #1d7f45;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  --f-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --f-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --surface: #1a1e26; --ink: #e9ecf2; --ink-2: #a3abbb; --ink-3: #737b8c;
+  --line: #2c323d; --accent: #7d9bff; --accent-soft: #232c45; --good: #4cc27e;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --surface: #1a1e26; --ink: #e9ecf2; --ink-2: #a3abbb; --ink-3: #737b8c;
+  --line: #2c323d; --accent: #7d9bff; --accent-soft: #232c45; --good: #4cc27e;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+  color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 0.95rem; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.85rem; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); font-weight: 600; }
+header { display: grid; gap: 12px; }
+header .lede { font-size: 1.05rem; color: var(--ink-2); }
+
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.stat { display: grid; gap: 2px; }
+.stat b { font-family: var(--f-display); font-size: 1.6rem; font-weight: 600; line-height: 1; }
+.stat span { font-size: 0.8rem; color: var(--ink-2); max-width: 22ch; }
+.stat.key b { color: var(--accent); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: 500 0.85rem var(--f-body); color: var(--ink-2); background: none; border: 0; padding: 6px 11px; cursor: pointer; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stage button { text-align: left; font: inherit; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; }
+.stage button b { font-family: var(--f-display); font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+.stage button span { font-size: 0.8rem; }
+.stage button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.stage button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); } .stage { grid-template-columns: minmax(0, 1fr); } }
+.plotbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+#plot svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; }
+.legend button { font: inherit; color: var(--ink); background: none; border: 0; padding: 2px 0; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.legend button[aria-pressed="false"] { opacity: 0.35; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.enc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--ink-2); align-items: center; }
+.enc svg { vertical-align: middle; }
+.enc label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.readout { font-size: 0.85rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 10px; font-variant-numeric: tabular-nums; }
+.readout b { color: var(--ink); font-weight: 600; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.panel .subj { font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 0.85rem; }
+.facts dt { color: var(--ink-2); }
+.facts dd { margin: 0; font-family: var(--f-mono); font-size: 0.82rem; overflow-wrap: anywhere; }
+.swapcard { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; }
+.prompt { font-family: var(--f-mono); font-size: 0.82rem; background: var(--bg); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.prompt mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px; padding: 0 2px; }
+.rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 1.2em; gap: 5px 10px; font-size: 0.82rem; align-items: baseline; }
+.rows .k { color: var(--ink-2); }
+.rows .v { font-family: var(--f-mono); font-size: 0.8rem; overflow-wrap: anywhere; }
+.rows .ok { color: var(--good); font-weight: 700; }
+.rows .no { color: var(--ink-3); }
+.rows .hl { color: var(--ink); font-weight: 600; }
+.hint { font-size: 0.82rem; color: var(--ink-2); }
+
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 8px; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .axis text { fill: var(--ink-2); font: 11px var(--f-body); }
+.chart .axis line, .chart .axis path { stroke: var(--line); }
+.chart .grid line { stroke: var(--line); stroke-dasharray: 2 3; }
+.clegend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--ink-2); }
+.clegend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+
+.tablebox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.tscroll { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--ink-2); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; position: sticky; top: 0; background: var(--surface); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.mono { white-space: nowrap; }
+tr[data-x] { cursor: pointer; }
+tr[data-x]:hover td { background: var(--accent-soft); }
+td .ok { color: var(--good); font-weight: 700; }
+td .no { color: var(--ink-3); }
+select { font: inherit; font-size: 0.85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+
+.notes { display: grid; gap: 10px; font-size: 0.88rem; color: var(--ink-2); }
+.notes p { max-width: 80ch; }
+.tooltip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 0.8rem; box-shadow: 0 4px 14px rgb(0 0 0 / 0.12); max-width: 260px; z-index: 20; }
+.tooltip .mono { color: var(--ink-2); }
+#plot .dot { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="label"><a href="../">← The Rosetta Rotation</a> · lab view · Hazy Research, "Plato's Key", reproduced small</div>
+    <h1>One model reads another model's key</h1>
+    <p class="lede">The hidden state at the last token of a subject ("France") in an early-middle layer works as a key: later layers use it to look the fact up in the weights. Fit one rotation and one scale between two models, in closed form, and the recipient model can use the donor model's key. Here with two small base models from different families, run on a laptop.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section class="controls" aria-label="View options">
+    <div class="ctl"><span class="label">Direction</span><div class="seg" id="dirSeg"></div></div>
+    <div class="ctl"><span class="label">Projection</span><div class="seg" id="projSeg"></div></div>
+    <div class="ctl"><span class="label">Layers</span><div class="seg" id="layerSeg"></div></div>
+  </section>
+
+  <section class="stage" id="stageSeg" aria-label="Where the donor keys are drawn"></section>
+
+  <section class="main">
+    <div class="plotbox">
+      <div id="plot"></div>
+      <div class="legend" id="legend"></div>
+      <div class="enc">
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--ink-2)"/></svg> <span id="encB">recipient's own key</span></span>
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/></svg> <span id="encA">donor key</span></span>
+        <label><input type="checkbox" id="onlyTest" checked> highlight held-out subjects</label>
+        <label><input type="checkbox" id="showLines" checked> link each pair</label>
+      </div>
+      <div class="readout" id="readout"></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </section>
+
+  <section class="charts">
+    <div class="chart">
+      <h3>Which layer holds the key</h3>
+      <p class="small muted">Swap success on validation pairs, donor and recipient at the same relative depth. Mutual k-NN is the similarity metric of the Platonic Representation Hypothesis.</p>
+      <div id="depthChart"></div>
+      <div class="clegend" id="depthLegend"></div>
+    </div>
+    <div class="chart">
+      <h3>How many dimensions the key needs</h3>
+      <p class="small muted">Swap success on held-out pairs when the rotation only sees each model's top-k principal components and the rest are set to their mean.</p>
+      <div id="compChart"></div>
+      <div class="clegend" id="compLegend"></div>
+    </div>
+  </section>
+
+  <section class="tablebox">
+    <div class="ctl" style="justify-content: space-between;">
+      <h2>Every held-out swap</h2>
+      <div class="ctl"><span class="label">Relation</span><select id="relFilter" aria-label="Filter swaps by relation"></select></div>
+    </div>
+    <p class="small muted">Each row puts the key of one held-out subject into another subject's prompt in the recipient model. A check means the recipient answered for the inserted subject. Click a row to see it on the map.</p>
+    <div class="tscroll"><table id="swapTable"></table></div>
+  </section>
+
+  <section class="notes" id="notes"></section>
+</div>
+<div class="tooltip" id="tip" hidden></div>
+
+<script>
+const REL_ORDER = ["country_capital","city_country","landmark_city","book_author","painting_painter","element_symbol","product_company","person_country"];
+const REL_NAME = {country_capital:"capital", city_country:"city → country", landmark_city:"landmark → city", book_author:"novel → author", painting_painter:"painting → painter", element_symbol:"element → symbol", product_company:"product → maker", person_country:"person → birthplace"};
+const COND_NAME = {none:"No swap", self:"Its own key for the subject", rotated:"Donor key, fitted rotation", random_rotation:"Donor key, random rotation", shuffled_pairs:"Donor key, rotation fit on shuffled pairs", pcs_2:"Donor key, only 2 components"};
+const relColor = r => `var(--s${REL_ORDER.indexOf(r) + 1})`;
+const pct = x => x == null ? "–" : Math.round(x * 100) + "%";
+
+let D, F, S = { dir: null, proj: "pca", view: 0, stage: 3, focus: null, sel: null, onlyTest: true, lines: true, rel: "all" };
+const tip = document.getElementById("tip");
+
+fetch("data.json").then(r => r.json()).then(d => {
+  D = d; F = {}; d.facts.forEach(f => F[f.id] = f);
+  S.dir = Object.keys(d.directions)[0];
+  initFromDir(true);
+  render();
+  window.addEventListener("resize", () => { drawPlot(false); drawCharts(); });
+});
+
+function dir() { return D.directions[S.dir]; }
+function view() { return dir().views[S.view]; }
+function nameOf(tag) { return D.models[tag]; }
+
+function initFromDir(first) {
+  const dd = dir();
+  const bi = dd.views.findIndex(v => v.LA === dd.best.LA && v.LB === dd.best.LB);
+  S.view = bi >= 0 ? bi : 0;
+  if (first || !dd.examples.some(e => e.x === S.sel)) {
+    const good = dd.examples.find(e => e.ok.rotated && e.ok.self && F[e.x].rel === "country_capital") || dd.examples.find(e => e.ok.rotated) || dd.examples[0];
+    S.sel = good ? good.x : null;
+  }
+}
+
+function render() { drawControls(); drawStats(); drawPlot(true); drawPanel(); drawCharts(); drawTable(); drawNotes(); }
+
+function seg(el, items, cur, on) {
+  el.innerHTML = "";
+  items.forEach(it => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = it.label; b.setAttribute("aria-pressed", String(it.key === cur));
+    if (it.disabled) b.disabled = true;
+    if (it.title) b.title = it.title;
+    b.onclick = () => on(it.key);
+    el.appendChild(b);
+  });
+}
+
+function drawControls() {
+  seg(document.getElementById("dirSeg"), Object.entries(D.directions).map(([k, v]) => ({ key: k, label: `${nameOf(v.donor)} → ${nameOf(v.recipient)}` })), S.dir,
+    k => { S.dir = k; initFromDir(false); render(); });
+  seg(document.getElementById("projSeg"), [{ key: "pca", label: "PCA" }, { key: "umap", label: "UMAP" }], S.proj,
+    k => { S.proj = k; if (k === "umap" && S.stage === 1) S.stage = 3; drawControls(); drawPlot(true); });
+  const dd = dir();
+  seg(document.getElementById("layerSeg"), dd.views.map((v, i) => ({
+    key: i, label: `${v.LA}→${v.LB}${v.LA === dd.best.LA && v.LB === dd.best.LB ? " ★" : ""}`,
+    title: `donor layer ${v.LA} of ${dd.n_layers.donor}, recipient layer ${v.LB} of ${dd.n_layers.recipient}` })), S.view,
+    k => { S.view = k; drawControls(); drawPlot(true); });
+  const st = document.getElementById("stageSeg");
+  st.innerHTML = "";
+  [[1, "1 · Donor on its own", "Each model's keys in its own coordinates. Same shapes, unrelated axes."],
+   [2, "2 · Random rotation", "Donor keys moved into the recipient's space with a random rotation (control)."],
+   [3, "3 · Fitted rotation", "One rotation and one scale from the SVD. Donor keys land on the recipient's."]].forEach(([k, t, s]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", String(S.stage === k));
+    b.innerHTML = `<b>${t}</b><span>${s}</span>`;
+    if (k === 1 && S.proj === "umap") { b.disabled = true; b.title = "UMAP is fitted on both clouds together, so there is no separate donor map"; }
+    b.onclick = () => { S.stage = k; drawControls(); drawPlot(true); };
+    st.appendChild(b);
+  });
+}
+
+function drawStats() {
+  const dd = dir(), t = dd.test;
+  document.getElementById("stats").innerHTML = `
+    <div class="stat key"><b>${pct(t.rotated)}</b><span>swaps where ${nameOf(dd.recipient)} answers with the fact from ${nameOf(dd.donor)}'s rotated key</span></div>
+    <div class="stat"><b>${pct(t.self)}</b><span>same swap with ${nameOf(dd.recipient)}'s own key (ceiling)</span></div>
+    <div class="stat"><b>${pct(t.random_rotation)}</b><span>random rotation (control)</span></div>
+    <div class="stat"><b>${pct(t.shuffled_pairs)}</b><span>rotation fit on shuffled pairs (control)</span></div>
+    <div class="stat"><b>${dd.n_test_pairs}</b><span>held-out swaps, subjects never seen by the fit</span></div>`;
+}
+
+// ---------- the map ----------
+function positions() {
+  const v = view(), dd = dir();
+  const n = dd.ids.length;
+  let B, A;
+  if (S.proj === "pca") {
+    B = v.pca.b;
+    if (S.stage === 1) {
+      // donor's own PCA plane, rescaled to the recipient's spread so both clouds share the frame
+      const rms = P => Math.sqrt(d3.mean(P, p => p[0] * p[0] + p[1] * p[1]));
+      const k = rms(v.pca.b) / rms(v.pca.a_own);
+      A = v.pca.a_own.map(p => [p[0] * k, p[1] * k]);
+    } else A = S.stage === 2 ? v.pca.a_rand : v.pca.a_rot;
+  } else {
+    B = S.stage === 2 ? v.umap.b_rand : v.umap.b_rot;
+    A = S.stage === 2 ? v.umap.a_rand : v.umap.a_rot;
+  }
+  return { B, A, n };
+}
+
+function extent() {
+  const v = view();
+  let pts;
+  if (S.proj === "pca") {
+    const rms = P => Math.sqrt(d3.mean(P, p => p[0] * p[0] + p[1] * p[1]));
+    const k = rms(v.pca.b) / rms(v.pca.a_own);
+    pts = [...v.pca.b, ...v.pca.a_rot, ...v.pca.a_rand, ...v.pca.a_own.map(p => [p[0] * k, p[1] * k])];
+  } else pts = S.stage === 2 ? [...v.umap.b_rand, ...v.umap.a_rand] : [...v.umap.b_rot, ...v.umap.a_rot];
+  // robust frame: ignore the most extreme 0.5% so one outlier does not shrink the cloud
+  const xs = pts.map(p => p[0]).sort(d3.ascending), ys = pts.map(p => p[1]).sort(d3.ascending);
+  const q = (a, f) => d3.quantile(a, f);
+  return [[q(xs, 0.003), q(xs, 0.997)], [q(ys, 0.003), q(ys, 0.997)]];
+}
+
+function drawPlot(animate) {
+  const host = document.getElementById("plot");
+  const W = Math.max(300, host.clientWidth), H = Math.round(Math.min(W * 0.8, 600));
+  const m = 14;
+  const dd = dir(), { B, A, n } = positions();
+  const [ex, ey] = extent();
+  // equal units on both axes
+  const sx = (W - 2 * m) / (ex[1] - ex[0]), sy = (H - 2 * m) / (ey[1] - ey[0]);
+  const s = Math.min(sx, sy);
+  const cx = (ex[0] + ex[1]) / 2, cy = (ey[0] + ey[1]) / 2;
+  const X = x => W / 2 + (x - cx) * s, Y = y => H / 2 - (y - cy) * s;
+
+  let svg = d3.select(host).select("svg");
+  if (svg.empty()) {
+    svg = d3.select(host).append("svg").attr("role", "img");
+    svg.append("g").attr("class", "lines");
+    svg.append("g").attr("class", "dotsB");
+    svg.append("g").attr("class", "dotsA");
+    svg.append("g").attr("class", "labels");
+    svg.append("g").attr("class", "sel");
+  }
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("aria-label", "Scatter of subject keys from both models");
+  const T = animate ? svg.transition().duration(900).ease(d3.easeCubicInOut) : null;
+  const tr = sel => T ? sel.transition(T) : sel;
+
+  const rows = d3.range(n).map(i => ({ i, id: dd.ids[i], f: F[dd.ids[i]], split: dd.split[i], b: B[i], a: A[i] }));
+  const isOn = r => (S.focus == null || r.f.rel === S.focus);
+  const isTest = r => r.split === "test";
+  const op = r => !isOn(r) ? 0.06 : (S.onlyTest && !isTest(r) ? 0.4 : 0.95);
+
+  const lines = svg.select(".lines").selectAll("line").data(rows.filter(r => S.lines && S.stage > 1 && isOn(r) && (isTest(r) || !S.onlyTest)), r => r.id);
+  lines.exit().remove();
+  const le = lines.enter().append("line").attr("stroke", "var(--ink-3)").attr("stroke-width", 0.8).attr("opacity", 0)
+    .attr("x1", r => X(r.a[0])).attr("y1", r => Y(r.a[1])).attr("x2", r => X(r.b[0])).attr("y2", r => Y(r.b[1]));
+  tr(le.merge(lines)).attr("x1", r => X(r.a[0])).attr("y1", r => Y(r.a[1])).attr("x2", r => X(r.b[0])).attr("y2", r => Y(r.b[1])).attr("opacity", 0.45);
+
+  const dB = svg.select(".dotsB").selectAll("circle").data(rows, r => r.id);
+  const dBe = dB.enter().append("circle").attr("class", "dot").attr("r", 4.2).attr("stroke", "var(--surface)").attr("stroke-width", 1)
+    .attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1]));
+  const allB = dBe.merge(dB).attr("fill", r => relColor(r.f.rel));
+  tr(allB).attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1])).attr("opacity", op);
+
+  const dA = svg.select(".dotsA").selectAll("circle").data(rows, r => r.id);
+  const dAe = dA.enter().append("circle").attr("class", "dot").attr("r", 3.8).attr("fill", "none").attr("stroke-width", 1.6)
+    .attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1]));
+  const allA = dAe.merge(dA).attr("stroke", r => relColor(r.f.rel));
+  tr(allA).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1])).attr("opacity", op);
+
+  [allB, allA].forEach((sel, k) => sel
+    .on("mousemove", (ev, r) => showTip(ev, r, k === 0 ? dd.recipient : dd.donor))
+    .on("mouseleave", () => tip.hidden = true)
+    .on("click", (ev, r) => { S.sel = r.id; drawPanel(); drawSel(svg, X, Y, rows, T); markRow(); }));
+
+  // relation names at the centroid of the recipient's keys, so identity is not color alone
+  const cents = REL_ORDER.map(rel => {
+    const P = rows.filter(r => r.f.rel === rel).map(r => r.b);
+    return { rel, x: d3.median(P, p => p[0]), y: d3.median(P, p => p[1]) };
+  }).filter(c => c.x != null);
+  const lab = svg.select(".labels").selectAll("text").data(cents, c => c.rel);
+  const labe = lab.enter().append("text").attr("text-anchor", "middle").attr("font-size", 11.5).attr("font-weight", 600)
+    .attr("fill", "var(--ink)").attr("paint-order", "stroke").attr("stroke", "var(--surface)").attr("stroke-width", 3)
+    .attr("x", c => X(c.x)).attr("y", c => Y(c.y)).text(c => REL_NAME[c.rel]).style("pointer-events", "none");
+  tr(labe.merge(lab)).attr("x", c => Math.min(W - 40, Math.max(40, X(c.x)))).attr("y", c => Math.min(H - 6, Math.max(12, Y(c.y))))
+    .attr("opacity", c => S.focus == null || S.focus === c.rel ? 0.9 : 0.15);
+
+  drawSel(svg, X, Y, rows, T);
+  drawLegend();
+  drawReadout();
+}
+
+function drawSel(svg, X, Y, rows, T) {
+  const g = svg.select(".sel");
+  g.selectAll("*").remove();
+  const r = rows.find(r => r.id === S.sel);
+  if (!r) return;
+  const tr = sel => T ? sel.transition(T) : sel;
+  const ln = g.append("line").attr("stroke", "var(--ink)").attr("stroke-width", 1.4)
+    .attr("x1", X(r.a[0])).attr("y1", Y(r.a[1])).attr("x2", X(r.b[0])).attr("y2", Y(r.b[1]));
+  const cb = g.append("circle").attr("r", 7).attr("fill", relColor(r.f.rel)).attr("stroke", "var(--ink)").attr("stroke-width", 2).attr("cx", X(r.b[0])).attr("cy", Y(r.b[1]));
+  const ca = g.append("circle").attr("r", 7).attr("fill", "var(--surface)").attr("stroke", "var(--ink)").attr("stroke-width", 2.2).attr("cx", X(r.a[0])).attr("cy", Y(r.a[1]));
+  const t = g.append("text").attr("font-size", 13).attr("font-weight", 600).attr("fill", "var(--ink)").attr("paint-order", "stroke").attr("stroke", "var(--surface)").attr("stroke-width", 4)
+    .attr("x", X(r.b[0]) + 10).attr("y", Y(r.b[1]) - 9).text(r.f.subj);
+  if (S.stage === 1) { ln.attr("opacity", 0); }
+  g.selectAll("*").style("pointer-events", "none");
+}
+
+function showTip(ev, r, tag) {
+  tip.hidden = false;
+  tip.innerHTML = `<b>${r.f.subj}</b> <span class="muted">· ${REL_NAME[r.f.rel]}</span><br>answer <span class="mono">${r.f.ans}</span><br><span class="muted">${tag === dir().recipient ? "recipient" : "donor"} key, ${nameOf(tag)} · ${r.split === "test" ? "held out" : r.split === "train" ? "used to fit the rotation" : "used to pick layers"}</span>`;
+  const x = Math.min(ev.clientX + 14, window.innerWidth - 270);
+  tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px";
+}
+
+function drawLegend() {
+  const el = document.getElementById("legend");
+  el.innerHTML = "";
+  REL_ORDER.forEach(rel => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(S.focus == null || S.focus === rel));
+    b.innerHTML = `<span class="sw" style="background:${relColor(rel)}"></span>${REL_NAME[rel]}`;
+    b.title = "Show only this relation (click again to show all)";
+    b.onclick = () => { S.focus = S.focus === rel ? null : rel; drawPlot(false); };
+    el.appendChild(b);
+  });
+  const dd = dir();
+  document.getElementById("encB").textContent = `${nameOf(dd.recipient)}'s own key (recipient)`;
+  document.getElementById("encA").textContent = `${nameOf(dd.donor)}'s key (donor)`;
+}
+
+function drawReadout() {
+  const v = view(), dd = dir();
+  const proj = S.proj === "pca"
+    ? `Axes are the recipient's top two principal components at layer ${v.LB}; they hold <b>${pct(v.pca_var.recipient)}</b> of its variance (the donor's own plane: ${pct(v.pca_var.donor)}).`
+    : `UMAP fitted on both clouds together (cosine, 15 neighbours). Distances between far clusters mean little.`;
+  document.getElementById("readout").innerHTML = `${proj} In the full space, the nearest recipient key to a mapped donor key is the same subject for <b>${pct(v.nn_top1_test.rotated)}</b> of held-out subjects with the fitted rotation and <b>${pct(v.nn_top1_test.random)}</b> with a random one. Swap success at these layers on validation: <b>${pct(v.transfer_val)}</b>.`;
+}
+
+// ---------- side panel ----------
+function promptHTML(f) {
+  const tpl = D.relations[f.rel];
+  const [pre, post] = tpl.split("{}");
+  return `${esc(pre)}<mark>${esc(f.subj)}</mark>${esc(post)} <span class="muted">…</span>`;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+function drawPanel() {
+  const el = document.getElementById("panel"), dd = dir();
+  const f = F[S.sel];
+  if (!f) { el.innerHTML = `<p class="hint">Click a point on the map.</p>`; return; }
+  const i = dd.ids.indexOf(f.id), split = dd.split[i];
+  const ex = dd.examples.filter(e => e.x === f.id);
+  let html = `<div class="label">${REL_NAME[f.rel]} · ${f.group}</div><div class="subj">${esc(f.subj)}</div>
+    <dl class="facts"><dt>Answer</dt><dd>${esc(f.ans)}</dd>
+    <dt>${nameOf(dd.donor)}</dt><dd>${esc(f.out[dd.donor])}</dd>
+    <dt>${nameOf(dd.recipient)}</dt><dd>${esc(f.out[dd.recipient])}</dd></dl>`;
+  if (!ex.length) {
+    html += `<p class="hint">${split === "train" ? "This subject was used to fit the rotation" : "This subject was used to choose the layers"}, so it has no swap test. Held-out subjects (bright points) do.</p>`;
+  }
+  ex.forEach(e => {
+    const y = F[e.y];
+    html += `<div class="swapcard"><div class="label">Into the prompt of ${esc(y.subj)} · ${nameOf(dd.recipient)}, layer ${dd.best.LB}</div>
+      <div class="prompt">${promptHTML(y)}</div>
+      <p class="small muted">The key at <b>${esc(y.subj)}</b> is replaced. If the swap works, the model says <b>${esc(f.ans)}</b> instead of ${esc(y.ans)}.</p>
+      <div class="rows">${["none", "self", "rotated", "random_rotation", "shuffled_pairs", "pcs_2"].filter(c => c in e.outs).map(c => {
+        const okc = c === "none" ? "" : (e.ok[c] ? `<span class="ok" title="answered for ${esc(f.subj)}">✓</span>` : `<span class="no" title="did not">✗</span>`);
+        return `<span class="k ${c === "rotated" ? "hl" : ""}">${COND_NAME[c]}</span><span class="v">${esc(e.outs[c]) || "<span class='muted'>(empty)</span>"}</span>${okc || "<span></span>"}`;
+      }).join("")}</div></div>`;
+  });
+  el.innerHTML = html;
+}
+
+// ---------- charts ----------
+function lineChart(hostId, cfg) {
+  const host = document.getElementById(hostId);
+  host.innerHTML = "";
+  const W = Math.max(280, host.clientWidth), H = 220, m = { l: 38, r: 12, t: 10, b: 30 };
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", cfg.label);
+  const x = cfg.x.range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4)).join("line")
+    .attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(cfg.xAxis(x));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format(".0%")).tickSize(0)).call(g => g.select(".domain").remove());
+  (cfg.refs || []).forEach(r => {
+    svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(r.y)).attr("y2", y(r.y)).attr("stroke", r.color).attr("stroke-width", 1.5).attr("stroke-dasharray", r.dash);
+  });
+  cfg.series.forEach(s => {
+    const P = s.data.filter(d => d[1] != null);
+    svg.append("path").attr("d", d3.line().x(d => x(d[0])).y(d => y(d[1]))(P)).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 2).attr("stroke-dasharray", s.dash || null);
+    if (s.dots) svg.append("g").selectAll("circle").data(P).join("circle").attr("cx", d => x(d[0])).attr("cy", d => y(d[1])).attr("r", 4).attr("fill", s.color).attr("stroke", "var(--surface)").attr("stroke-width", 2)
+      .append("title").text(d => `${s.name}: ${pct(d[1])} at ${cfg.fmtX(d[0])}`);
+  });
+  (cfg.marks || []).forEach(mk => {
+    svg.append("line").attr("x1", x(mk.x)).attr("x2", x(mk.x)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "var(--ink-3)").attr("stroke-dasharray", "2 3");
+    svg.append("text").attr("x", x(mk.x) + 4).attr("y", m.t + 10).attr("font-size", 11).attr("fill", "var(--ink-2)").text(mk.text);
+  });
+  document.getElementById(cfg.legendId).innerHTML = [...cfg.series, ...(cfg.refs || [])].map(s => `<span><i style="border-color:${s.color};border-top-style:${s.dash ? "dashed" : "solid"}"></i>${s.name}</span>`).join("");
+}
+
+function drawCharts() {
+  const dd = dir();
+  const matched = dd.sweep.filter(r => r.fa === r.fr).sort((a, b) => a.fr - b.fr);
+  const selfPts = matched.map(r => [r.LB / dd.n_layers.recipient, dd.self_by_LB[String(r.LB)]]);
+  lineChart("depthChart", {
+    label: "Swap success and mutual k-NN by layer depth",
+    x: d3.scaleLinear().domain([0, 1]), fmtX: v => `${Math.round(v * 100)}% depth`,
+    xAxis: x => d3.axisBottom(x).ticks(5).tickFormat(d3.format(".0%")).tickSize(0),
+    series: [
+      { name: "rotated donor key", color: "var(--accent)", dots: true, data: matched.map(r => [r.LB / dd.n_layers.recipient, r.acc]) },
+      { name: "recipient's own key", color: "var(--ink-2)", dots: true, dash: "5 4", data: selfPts },
+      { name: "mutual k-NN (k=10)", color: "var(--s2)", data: dd.mknn_curve.map(r => [r.fb, r.mknn]) },
+    ],
+    legendId: "depthLegend",
+  });
+  const ks = Object.keys(dd.test).filter(k => k.startsWith("pcs_")).map(k => +k.slice(4)).sort((a, b) => a - b);
+  const full = 2 ** Math.ceil(Math.log2(ks[ks.length - 1] * 2));
+  const xs = d3.scaleLog().base(2).domain([2, full]);
+  lineChart("compChart", {
+    label: "Swap success by number of principal components",
+    x: xs, fmtX: v => v === full ? "all dimensions" : `${v} components`,
+    xAxis: x => d3.axisBottom(x).tickValues([...ks, full]).tickFormat(v => v === full ? "all" : v).tickSize(0),
+    series: [{ name: "rotated donor key", color: "var(--accent)", dots: true, data: [...ks.map(k => [k, dd.test["pcs_" + k]]), [full, dd.test.rotated]] }],
+    refs: [{ name: "recipient's own key", color: "var(--ink-2)", dash: "5 4", y: dd.test.self }, { name: "random rotation", color: "var(--s8)", dash: "2 3", y: dd.test.random_rotation }],
+    marks: [{ x: 2, text: "← the map shows 2" }],
+    legendId: "compLegend",
+  });
+}
+
+// ---------- table ----------
+function drawTable() {
+  const dd = dir();
+  const sel = document.getElementById("relFilter");
+  sel.innerHTML = `<option value="all">All</option>` + REL_ORDER.map(r => `<option value="${r}" ${S.rel === r ? "selected" : ""}>${REL_NAME[r]}</option>`).join("");
+  sel.onchange = () => { S.rel = sel.value; drawTable(); };
+  const rows = dd.examples.filter(e => S.rel === "all" || F[e.x].rel === S.rel);
+  const mark = (e, c) => e.ok[c] ? `<span class="ok">✓</span>` : `<span class="no">✗</span>`;
+  document.getElementById("swapTable").innerHTML = `<thead><tr><th>Key inserted</th><th>Into the prompt of</th><th>No swap</th><th>Own key</th><th>Rotated donor key</th><th>Random rotation</th></tr></thead><tbody>` +
+    rows.map(e => `<tr data-x="${e.x}"><td><b>${esc(F[e.x].subj)}</b> <span class="muted">→ ${esc(F[e.x].ans)}</span></td><td>${esc(F[e.y].subj)}</td>
+      <td class="mono">${esc(e.outs.none)}</td><td class="mono">${mark(e, "self")} ${esc(e.outs.self)}</td><td class="mono">${mark(e, "rotated")} ${esc(e.outs.rotated)}</td><td class="mono">${mark(e, "random_rotation")} ${esc(e.outs.random_rotation)}</td></tr>`).join("") + "</tbody>";
+  document.querySelectorAll("#swapTable tr[data-x]").forEach(tr => tr.onclick = () => {
+    S.sel = +tr.dataset.x; if (S.focus && S.focus !== F[S.sel].rel) S.focus = null;
+    drawPanel(); drawPlot(false); document.getElementById("plot").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+function markRow() {}
+
+function drawNotes() {
+  const dd = dir();
+  const nf = D.facts.length;
+  document.getElementById("notes").innerHTML = `
+    <h2 style="color:var(--ink)">How this was made</h2>
+    <p><b>Models.</b> Qwen2.5-1.5B (28 layers, 1,536 dimensions) and SmolLM2-1.7B (24 layers, 2,048 dimensions), both base models, fp16 on an M1 Pro. The post used 12 models from 1.5B to 27B; SmolLM2 is not one of them.</p>
+    <p><b>Facts.</b> ${nf} facts in 8 relations, each a one-line prompt such as <span class="mono">The capital of France is</span>. Every prompt starts with the same three unrelated sentences (water boils at 100 °C, Jupiter, the Pacific) so the base models answer in plain sentences instead of quiz format. Greedy decoding, 10 tokens, and a fact counts as known when the output starts with an accepted answer. Both models know ${dd.ids.length} of them; subjects are split 60/20/20 into fitting, layer choice and held-out.</p>
+    <p><b>Key.</b> The residual stream entering layer L at the last token of the subject. The map is z̃ = μ<sub>B</sub> + s·R(z − μ<sub>A</sub>), with R = UVᵀ from the SVD of the cross-covariance of the centered training keys and s the ratio of their Frobenius norms. The swap replaces that one hidden state in the recipient's prompt, before the layer runs.</p>
+    <p><b>Reading the map.</b> Two dimensions out of more than a thousand. In the PCA view the axes belong to the recipient, so the fitted rotation is drawn exactly as it acts, just flattened. The compression chart says how much of the key that flattening keeps.</p>
+    <p class="small">Source: <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Hazy Research, Plato's Key (25 Nov 2026)</a>. Code in <span class="mono">experiments/platos_key/</span>.</p>`;
+}
+
+document.getElementById("onlyTest").onchange = e => { S.onlyTest = e.target.checked; drawPlot(false); };
+document.getElementById("showLines").onchange = e => { S.lines = e.target.checked; drawPlot(false); };
+</script>

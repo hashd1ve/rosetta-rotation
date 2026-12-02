@@ -1,0 +1,2372 @@
+[
+{
+"id": 0,
+"out": " Paris.\nThe capital of France is Paris.\nThe",
+"ok": true
+},
+{
+"id": 1,
+"out": " Berlin.\nThe capital of Germany is Berlin.\nThe",
+"ok": true
+},
+{
+"id": 2,
+"out": " the capital of Italy.\nThe largest planet in the",
+"ok": false
+},
+{
+"id": 3,
+"out": " Madrid.\nThe capital of Spain is Madrid.\nThe",
+"ok": true
+},
+{
+"id": 4,
+"out": " the capital of Portugal.\nThe capital of Portugal is",
+"ok": false
+},
+{
+"id": 5,
+"out": " Athens.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 6,
+"out": " Vienna.\nThe capital of Austria is Vienna.\nThe",
+"ok": true
+},
+{
+"id": 7,
+"out": " Poland.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 8,
+"out": " Stockholm.\nThe capital of Sweden is Stockholm.\nThe",
+"ok": true
+},
+{
+"id": 9,
+"out": " Norway.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 10,
+"out": " Finland.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 11,
+"out": " Denmark.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 12,
+"out": " Dublin.\nThe capital of Ireland is Dublin.\nThe",
+"ok": true
+},
+{
+"id": 13,
+"out": " Moscow.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 14,
+"out": " Budapest.\nThe capital of Poland is Poland.\nThe",
+"ok": true
+},
+{
+"id": 15,
+"out": " Prague.\nThe capital of Poland is Poland.\nThe",
+"ok": true
+},
+{
+"id": 16,
+"out": " the capital of the Netherlands.\nThe largest planet in",
+"ok": false
+},
+{
+"id": 17,
+"out": " the capital of Belgium.\nThe capital of Belgium is",
+"ok": false
+},
+{
+"id": 18,
+"out": " Switzerland.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 19,
+"out": " Kiev.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 20,
+"out": " London.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 21,
+"out": " Tokyo.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 22,
+"out": " Beijing.\nThe largest country in the world is the",
+"ok": true
+},
+{
+"id": 23,
+"out": " the capital of the Indian subcontinent.\nThe capital",
+"ok": false
+},
+{
+"id": 24,
+"out": " Seoul.\nThe capital of South Korea is Seoul.\n",
+"ok": true
+},
+{
+"id": 25,
+"out": " the capital of Thailand.\nThe capital of Thailand is",
+"ok": false
+},
+{
+"id": 26,
+"out": " the capital of Vietnam.\nThe capital of Vietnam is",
+"ok": false
+},
+{
+"id": 27,
+"out": " Indonesia.\nThe capital of Indonesia is Indonesia.\nThe",
+"ok": false
+},
+{
+"id": 28,
+"out": " Istanbul.\nThe capital of Turkey is Istanbul.\nThe",
+"ok": false
+},
+{
+"id": 29,
+"out": " Iran.\nThe largest country in the world is the",
+"ok": false
+},
+{
+"id": 30,
+"out": " Baghdad.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 31,
+"out": " Saudi Arabia.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 32,
+"out": " the capital of Pakistan.\nThe capital of Pakistan is",
+"ok": false
+},
+{
+"id": 33,
+"out": " the capital of Afghanistan.\nThe largest planet in the",
+"ok": false
+},
+{
+"id": 34,
+"out": " the capital of Nepal.\nThe capital of Nepal is",
+"ok": false
+},
+{
+"id": 35,
+"out": " Manila.\nThe capital of the Philippines is Manila.\n",
+"ok": true
+},
+{
+"id": 36,
+"out": " located in the south of the country.\nThe largest",
+"ok": false
+},
+{
+"id": 37,
+"out": " Malaysia.\nThe capital of Malaysia is Malaysia.\nThe",
+"ok": false
+},
+{
+"id": 38,
+"out": " the capital of Bangladesh.\nThe capital of Bangladesh is",
+"ok": false
+},
+{
+"id": 39,
+"out": " the Nile.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 40,
+"out": " the capital of Kenya.\nThe capital of Kenya is",
+"ok": false
+},
+{
+"id": 41,
+"out": " the capital of Ethiopia.\nThe capital of Ethiopia is",
+"ok": false
+},
+{
+"id": 42,
+"out": " the capital of Morocco.\nThe capital of Morocco is",
+"ok": false
+},
+{
+"id": 43,
+"out": " Algeria.\nThe capital of Algeria is Algeria.\nThe",
+"ok": false
+},
+{
+"id": 44,
+"out": " Lagos.\nThe capital of Nigeria is Lagos.\nThe",
+"ok": false
+},
+{
+"id": 45,
+"out": " the capital of Ghana.\nThe capital of Ghana is",
+"ok": false
+},
+{
+"id": 46,
+"out": " Libya.\nThe capital of Libya is Libya.\nThe",
+"ok": false
+},
+{
+"id": 47,
+"out": " the capital of Tunisia.\nThe capital of Tunisia is",
+"ok": false
+},
+{
+"id": 48,
+"out": " Senegal.\nThe capital of Senegal is Sen",
+"ok": false
+},
+{
+"id": 49,
+"out": " the capital of the Democratic Republic of Congo.\nThe",
+"ok": false
+},
+{
+"id": 50,
+"out": " the capital of Uganda.\nThe capital of Uganda is",
+"ok": false
+},
+{
+"id": 51,
+"out": " the capital of Zimbabwe.\nThe capital of Zimbabwe is",
+"ok": false
+},
+{
+"id": 52,
+"out": " the capital of Zambia.\nThe capital of Zambia is",
+"ok": false
+},
+{
+"id": 53,
+"out": " the United States.\nThe largest planet in the solar",
+"ok": false
+},
+{
+"id": 54,
+"out": " the capital of the United States.\nThe largest planet",
+"ok": false
+},
+{
+"id": 55,
+"out": " the capital of Mexico.\nThe largest planet in the",
+"ok": false
+},
+{
+"id": 56,
+"out": " Cuba.\nThe capital of the United States is the",
+"ok": false
+},
+{
+"id": 57,
+"out": " the capital of Jamaica.\nThe capital of Jamaica is",
+"ok": false
+},
+{
+"id": 58,
+"out": " the capital of the United States.\nThe largest planet",
+"ok": false
+},
+{
+"id": 59,
+"out": " Costa Rica.\nThe capital of the United States is",
+"ok": false
+},
+{
+"id": 60,
+"out": " the capital of Guatemala.\nThe capital of Guatemala is",
+"ok": false
+},
+{
+"id": 61,
+"out": " the capital of the United States.\nThe capital of",
+"ok": false
+},
+{
+"id": 62,
+"out": " Buenos Aires.\nThe capital of Argentina is Buenos Aires",
+"ok": true
+},
+{
+"id": 63,
+"out": " Rio de Janeiro.\nThe capital of Brazil is Rio",
+"ok": false
+},
+{
+"id": 64,
+"out": " Chile.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 65,
+"out": " the capital of the United States.\nThe largest planet",
+"ok": false
+},
+{
+"id": 66,
+"out": " the capital of the country.\nThe capital of Colombia",
+"ok": false
+},
+{
+"id": 67,
+"out": " the capital of the country.\nThe capital of the",
+"ok": false
+},
+{
+"id": 68,
+"out": " Ecuador.\nThe capital of Ecuador is Ecuador.\nThe",
+"ok": false
+},
+{
+"id": 69,
+"out": " the capital of the Republic of Uruguay.\nThe capital",
+"ok": false
+},
+{
+"id": 70,
+"out": " the capital of Paraguay.\nThe capital of the",
+"ok": false
+},
+{
+"id": 71,
+"out": " Australia.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 72,
+"out": " New Zealand.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 73,
+"out": " the capital of Fiji.\nThe capital of Fiji is",
+"ok": false
+},
+{
+"id": 74,
+"out": " Papua New Guinea.\nThe largest planet in the solar",
+"ok": false
+},
+{
+"id": 75,
+"out": " the Canary Islands.\nThe capital of the country is",
+"ok": false
+},
+{
+"id": 76,
+"out": " the United States.\nThe capital of the United States",
+"ok": false
+},
+{
+"id": 77,
+"out": " Italy.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 78,
+"out": " Italy.\nThe largest city in Italy is Milan.\n",
+"ok": true
+},
+{
+"id": 79,
+"out": " Italy.\nThe largest city in Italy is Milan.\n",
+"ok": true
+},
+{
+"id": 80,
+"out": " Italy.\nThe largest city in Italy is Milan.\n",
+"ok": true
+},
+{
+"id": 81,
+"out": " Germany.\nThe largest city in the country of Germany",
+"ok": true
+},
+{
+"id": 82,
+"out": " Germany.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 83,
+"out": " Lorraine.\nThe largest city in the country of",
+"ok": false
+},
+{
+"id": 84,
+"out": " the Alps.\nThe largest city in the country of",
+"ok": false
+},
+{
+"id": 85,
+"out": " the United Kingdom.\nThe largest city in the country",
+"ok": true
+},
+{
+"id": 86,
+"out": " Manchester.\nThe largest city in the country of Manchester",
+"ok": false
+},
+{
+"id": 87,
+"out": " the United Kingdom.\nThe capital of the United Kingdom",
+"ok": true
+},
+{
+"id": 88,
+"out": " the United States.\nThe largest city in the country",
+"ok": false
+},
+{
+"id": 89,
+"out": " the Pacific Ocean.\nThe largest planet in the solar",
+"ok": false
+},
+{
+"id": 90,
+"out": " the Netherlands.\nThe capital of the Netherlands is the",
+"ok": true
+},
+{
+"id": 91,
+"out": " Croatia.\nThe capital of Croatia is Zagreb.\n",
+"ok": false
+},
+{
+"id": 92,
+"out": " Z\u00fcrich.\nZurich is a city",
+"ok": false
+},
+{
+"id": 93,
+"out": " Austria.\nThe largest city in the country of Poland",
+"ok": true
+},
+{
+"id": 94,
+"out": " Poland.\nThe largest city in Poland is Warsaw.\n",
+"ok": true
+},
+{
+"id": 95,
+"out": " Russia.\nThe largest city in the country of Russia",
+"ok": true
+},
+{
+"id": 96,
+"out": " the Netherlands.\nThe capital of the Netherlands is the",
+"ok": false
+},
+{
+"id": 97,
+"out": " Turkey.\nThe largest city in Turkey is Istanbul.\n",
+"ok": true
+},
+{
+"id": 98,
+"out": " Japan.\nThe largest city in the country of Japan",
+"ok": true
+},
+{
+"id": 99,
+"out": " Japan.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 100,
+"out": " India.\nThe capital of India is Mumbai.\nThe",
+"ok": true
+},
+{
+"id": 101,
+"out": " India.\nThe capital of India is Hyderabad.\nThe",
+"ok": true
+},
+{
+"id": 102,
+"out": " India.\nThe capital of India is Kharag",
+"ok": true
+},
+{
+"id": 103,
+"out": " China.\nThe largest city in the country of China",
+"ok": true
+},
+{
+"id": 104,
+"out": " China.\nThe capital of the country is Beijing.\n",
+"ok": true
+},
+{
+"id": 105,
+"out": " China.\nThe capital of the country is Beijing.\n",
+"ok": true
+},
+{
+"id": 106,
+"out": " Indonesia.\nThe capital of Indonesia is Jakarta.\nThe",
+"ok": false
+},
+{
+"id": 107,
+"out": " India.\nThe capital of India is Hyderabad.\nThe",
+"ok": false
+},
+{
+"id": 108,
+"out": " India.\nThe capital of India is Lahore",
+"ok": false
+},
+{
+"id": 109,
+"out": " Dubai.\nThe capital of Dubai is Dubai.\nThe",
+"ok": false
+},
+{
+"id": 110,
+"out": " India.\nThe capital of India is Chennai.\nThe",
+"ok": true
+},
+{
+"id": 111,
+"out": " Vietnam.\nThe capital of Vietnam is Ho Chi Minh",
+"ok": true
+},
+{
+"id": 112,
+"out": " Japan.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 113,
+"out": " the Casablanca.\nThe largest planet in",
+"ok": false
+},
+{
+"id": 114,
+"out": " Nigeria.\nThe capital of Nigeria is Lagos.\nThe",
+"ok": true
+},
+{
+"id": 115,
+"out": " the United States.\nThe largest city in the country",
+"ok": false
+},
+{
+"id": 116,
+"out": " Johannesburg.\nJohannesburg is",
+"ok": false
+},
+{
+"id": 117,
+"out": " the United Kingdom.\nThe capital of the country is",
+"ok": false
+},
+{
+"id": 118,
+"out": " Mauritania.\nThe largest city in the country of",
+"ok": false
+},
+{
+"id": 119,
+"out": " Indonesia.\nThe largest city in the country of Indonesia",
+"ok": false
+},
+{
+"id": 120,
+"out": " Canada.\nThe largest city in the country of Canada",
+"ok": true
+},
+{
+"id": 121,
+"out": " Canada.\nThe largest city in the country of Canada",
+"ok": true
+},
+{
+"id": 122,
+"out": " Canada.\nThe largest city in the country of Canada",
+"ok": true
+},
+{
+"id": 123,
+"out": " the United States.\nThe largest city in the country",
+"ok": true
+},
+{
+"id": 124,
+"out": " Los Angeles.\nThe capital of Los Angeles is Los",
+"ok": false
+},
+{
+"id": 125,
+"out": " New York.\nThe largest city in the country of",
+"ok": false
+},
+{
+"id": 126,
+"out": " San Francisco.\nThe largest city in the country of",
+"ok": false
+},
+{
+"id": 127,
+"out": " the United States.\nThe largest city in the country",
+"ok": true
+},
+{
+"id": 128,
+"out": " Guadalajara.\nThe capital city of Gu",
+"ok": false
+},
+{
+"id": 129,
+"out": " the Monterrey Islands.\nThe largest city in",
+"ok": false
+},
+{
+"id": 130,
+"out": " Canc\u00fan.\nThe largest city in the country",
+"ok": false
+},
+{
+"id": 131,
+"out": " Brazil.\nThe largest city in the country of Brazil",
+"ok": true
+},
+{
+"id": 132,
+"out": " Brazil.\nThe capital of Brazil is Rio de Janeiro",
+"ok": true
+},
+{
+"id": 133,
+"out": " the United States.\nThe largest city in the country",
+"ok": false
+},
+{
+"id": 134,
+"out": " the United States.\nThe largest planet in the solar",
+"ok": false
+},
+{
+"id": 135,
+"out": " Guayaquil.\nThe capital of Guayaquil",
+"ok": false
+},
+{
+"id": 136,
+"out": " Brazil.\nThe largest city in the country of Brazil",
+"ok": false
+},
+{
+"id": 137,
+"out": " the United States.\nThe largest city in the country",
+"ok": false
+},
+{
+"id": 138,
+"out": " Australia.\nThe largest city in Australia is Sydney.\n",
+"ok": true
+},
+{
+"id": 139,
+"out": " Australia.\nThe capital of Australia is Melbourne.\nThe",
+"ok": true
+},
+{
+"id": 140,
+"out": " Australia.\nThe largest city in Australia is Melbourne.\n",
+"ok": true
+},
+{
+"id": 141,
+"out": " Australia.\nThe capital of Australia is Sydney.\nThe",
+"ok": true
+},
+{
+"id": 142,
+"out": " Australia.\nThe capital of the country is Sydney.\n",
+"ok": false
+},
+{
+"id": 143,
+"out": " Paris.\nThe Moon is located in the southern hemisphere",
+"ok": true
+},
+{
+"id": 144,
+"out": " Paris.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 145,
+"out": " Paris.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 146,
+"out": " Arc de Triomphe.\nThe largest planet in",
+"ok": false
+},
+{
+"id": 147,
+"out": " Colosseum.\nThe Great Pyramid of G",
+"ok": false
+},
+{
+"id": 148,
+"out": " New Orleans.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 149,
+"out": " Los Angeles.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 150,
+"out": " New York.\nThe Moon is the largest moon in",
+"ok": false
+},
+{
+"id": 151,
+"out": " London.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 152,
+"out": " London.\nThe Moon is located in the southern hemisphere",
+"ok": true
+},
+{
+"id": 153,
+"out": " Sagrada, in the northern hemisphere.\nThe",
+"ok": false
+},
+{
+"id": 154,
+"out": " Prado.\nThe Great Pyramid of Giza is",
+"ok": false
+},
+{
+"id": 155,
+"out": " Alhambra.\nThe largest planet in the",
+"ok": false
+},
+{
+"id": 156,
+"out": " Berlin.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 157,
+"out": " Pisa.\nThe Moon is located in the southern",
+"ok": true
+},
+{
+"id": 158,
+"out": " Rome.\nThe Great Pyramid of Giza is located",
+"ok": false
+},
+{
+"id": 159,
+"out": " San Francisco.\nThe Moon is located in the southern",
+"ok": false
+},
+{
+"id": 160,
+"out": " Moscow.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 161,
+"out": " San Francisco.\nThe Red Square is located in the",
+"ok": false
+},
+{
+"id": 162,
+"out": " Kailua.\nThe largest planet in the solar",
+"ok": false
+},
+{
+"id": 163,
+"out": " Kailash.\nThe Red Mosque is located in",
+"ok": false
+},
+{
+"id": 164,
+"out": " Oahu.\nThe Moon is located in the southern",
+"ok": false
+},
+{
+"id": 165,
+"out": " New York.\nThe Moon is the largest planet in",
+"ok": false
+},
+{
+"id": 166,
+"out": " London.\nThe Moon is located in the southern hemisphere",
+"ok": false
+},
+{
+"id": 167,
+"out": " Rialto.\nThe Great Barrier Reef is located",
+"ok": false
+},
+{
+"id": 168,
+"out": " Cologne.\nThe Great Pyramid of Giza is located",
+"ok": true
+},
+{
+"id": 169,
+"out": " Edinburgh.\nThe Great Barrier Reef is located in the",
+"ok": true
+},
+{
+"id": 170,
+"out": " Kailash.\nThe Red Planet is the largest",
+"ok": false
+},
+{
+"id": 171,
+"out": " the Moon.\nThe Moon is the largest planet in",
+"ok": false
+},
+{
+"id": 172,
+"out": " Tokyo.\nThe Moon is located in the southern hemisphere",
+"ok": true
+},
+{
+"id": 173,
+"out": " Khabarovsk.\nThe largest planet in the",
+"ok": false
+},
+{
+"id": 174,
+"out": " Pisa.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 175,
+"out": " San Francisco.\nThe Great Barrier Reef is located in",
+"ok": false
+},
+{
+"id": 176,
+"out": " Delhi.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 177,
+"out": " Fort Collins.\nThe Red Fort is located in the",
+"ok": false
+},
+{
+"id": 178,
+"out": " San Francisco.\nThe Moon is located in the southern",
+"ok": false
+},
+{
+"id": 179,
+"out": " Kinkaku-ji.\nThe largest planet in",
+"ok": false
+},
+{
+"id": 180,
+"out": " New York.\nThe Great Pyramid is located in the",
+"ok": false
+},
+{
+"id": 181,
+"out": " San Francisco.\nThe Great Pyramid of Giza is",
+"ok": false
+},
+{
+"id": 182,
+"out": " Khabarovsk.\nThe largest planet in the",
+"ok": false
+},
+{
+"id": 183,
+"out": " New York.\nThe Moon is located in the southern",
+"ok": true
+},
+{
+"id": 184,
+"out": " New York.\nThe Great Pyramid of Giza is",
+"ok": true
+},
+{
+"id": 185,
+"out": " New York.\nThe largest planet in the solar system",
+"ok": true
+},
+{
+"id": 186,
+"out": " San Francisco.\nThe Great Pyramid of Giza is",
+"ok": true
+},
+{
+"id": 187,
+"out": " New York.\nThe Moon is located in the southern",
+"ok": false
+},
+{
+"id": 188,
+"out": " Los Angeles.\nThe Moon is located in the southern",
+"ok": true
+},
+{
+"id": 189,
+"out": " New York.\nThe Moon is located in the southern",
+"ok": false
+},
+{
+"id": 190,
+"out": " Lincoln.\nThe Great Pyramid of Giza is located",
+"ok": false
+},
+{
+"id": 191,
+"out": " Nantes.\nThe Moon is located in the southern",
+"ok": false
+},
+{
+"id": 192,
+"out": " New York.\nThe Moon is located in the southern",
+"ok": false
+},
+{
+"id": 193,
+"out": " Alamo, in the southern hemisphere.\nThe Great",
+"ok": false
+},
+{
+"id": 194,
+"out": " Christ.\nThe Moon is the largest planet in the",
+"ok": false
+},
+{
+"id": 195,
+"out": " Sugarloaf.\nThe Great Pyramid of Giza",
+"ok": false
+},
+{
+"id": 196,
+"out": " Sydney.\nThe largest planet in the solar system is",
+"ok": true
+},
+{
+"id": 197,
+"out": " Sydney.\nThe Great Barrier Reef is located in the",
+"ok": true
+},
+{
+"id": 198,
+"out": " New York.\nThe Moon is located in the southern",
+"ok": false
+},
+{
+"id": 199,
+"out": " the British author, Sir David Foster Wallace.\nThe",
+"ok": false
+},
+{
+"id": 200,
+"out": " the same author.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 201,
+"out": " Jane Eyre.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 202,
+"out": " William Shakespeare.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 203,
+"out": " the British astronomer Sir Isaac Newton.\nThe first",
+"ok": false
+},
+{
+"id": 204,
+"out": " William Shakespeare.\nThe first book of the series,",
+"ok": false
+},
+{
+"id": 205,
+"out": " the same person.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 206,
+"out": " Dracula.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 207,
+"out": " the British author, Sir Richard Branson.\nThe",
+"ok": false
+},
+{
+"id": 208,
+"out": " the author.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 209,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 210,
+"out": " William Shakespeare.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 211,
+"out": " John Milton.\nThe first book in the trilogy was",
+"ok": false
+},
+{
+"id": 212,
+"out": " Alice and her friend Alice.\nThe first book in",
+"ok": false
+},
+{
+"id": 213,
+"out": " the author.\nThe planet is named after the Greek",
+"ok": false
+},
+{
+"id": 214,
+"out": " William Shakespeare.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 215,
+"out": " the British astronomer Sir George R.R. Martin",
+"ok": false
+},
+{
+"id": 216,
+"out": " the British author, Sir Isaac Newton.\nThe first",
+"ok": false
+},
+{
+"id": 217,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 218,
+"out": " the British scientist, Sir Isaac Newton.\nThe first",
+"ok": false
+},
+{
+"id": 219,
+"out": " the British author, Sir Isaac Newton.\nThe first",
+"ok": false
+},
+{
+"id": 220,
+"out": " the same author.\nThe planet Venus is the largest",
+"ok": false
+},
+{
+"id": 221,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 222,
+"out": " John Gatsby.\nThe Great Gatsby is the",
+"ok": false
+},
+{
+"id": 223,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 224,
+"out": " William Shakespeare.\nThe Great Pyramid of Giza is",
+"ok": false
+},
+{
+"id": 225,
+"out": " Tom Sawyer.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 226,
+"out": " the British author, Sir William Shakespeare.\nThe first",
+"ok": false
+},
+{
+"id": 227,
+"out": " the author.\nThe planet Venus is the largest planet",
+"ok": false
+},
+{
+"id": 228,
+"out": " the author.\nThe Grapes of Wrath is the",
+"ok": false
+},
+{
+"id": 229,
+"out": " John Watson.\nThe first human to walk on the",
+"ok": false
+},
+{
+"id": 230,
+"out": " John D. Reilly and illustrated by John D",
+"ok": false
+},
+{
+"id": 231,
+"out": " the German physicist and chemist Wilhelm Wundt",
+"ok": false
+},
+{
+"id": 232,
+"out": " the British scientist, Sir Isaac Newton.\nThe first",
+"ok": false
+},
+{
+"id": 233,
+"out": " the author.\nThe planet is named after the Greek",
+"ok": false
+},
+{
+"id": 234,
+"out": " Tom's father Tom's father Tom's father Tom",
+"ok": false
+},
+{
+"id": 235,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 236,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 237,
+"out": " the British astronomer Sir Isaac Newton.\nThe first",
+"ok": false
+},
+{
+"id": 238,
+"out": " William Shakespeare.\nThe Great Pyramid of Giza is",
+"ok": false
+},
+{
+"id": 239,
+"out": " Anna Karenina.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 240,
+"out": " the British writer, Sir William Shakespeare.\nThe first",
+"ok": false
+},
+{
+"id": 241,
+"out": " the Russian writer and director of the Russian Academy of",
+"ok": false
+},
+{
+"id": 242,
+"out": " the same author.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 243,
+"out": " the same author.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 244,
+"out": " the same author.\nThe planet Venus is the largest",
+"ok": false
+},
+{
+"id": 245,
+"out": " the French writer and philosopher, Pierre de Fermat",
+"ok": false
+},
+{
+"id": 246,
+"out": " the French astronomer Pierre-Simon Laplace.\n",
+"ok": false
+},
+{
+"id": 247,
+"out": " the French mathematician and physicist.\nThe first planet",
+"ok": false
+},
+{
+"id": 248,
+"out": " the British scientist Sir Isaac Newton.\nThe first planet",
+"ok": false
+},
+{
+"id": 249,
+"out": " the French writer and philosopher, Jean-Baptiste",
+"ok": false
+},
+{
+"id": 250,
+"out": " John Grisham.\nThe first planet in the",
+"ok": false
+},
+{
+"id": 251,
+"out": " John Grisham.\nThe first planet in the",
+"ok": false
+},
+{
+"id": 252,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 253,
+"out": " the British scientist, Sir Isaac Newton.\nThe first",
+"ok": false
+},
+{
+"id": 254,
+"out": " the British scientist Sir David Attenborough.\nThe",
+"ok": false
+},
+{
+"id": 255,
+"out": " a scientist named Dr. John Germinal.\nThe",
+"ok": false
+},
+{
+"id": 256,
+"out": " the French writer and philosopher, Jacques Derrida",
+"ok": false
+},
+{
+"id": 257,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 258,
+"out": " the British astronomer Sir Isaac Newton.\nThe first",
+"ok": false
+},
+{
+"id": 259,
+"out": " the British scientist Sir David Cholera.\nThe",
+"ok": false
+},
+{
+"id": 260,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 261,
+"out": " the British author, Sir William Shakespeare.\nThe Great",
+"ok": false
+},
+{
+"id": 262,
+"out": " Siddhartha Siddhartha Siddhartha Sidd",
+"ok": false
+},
+{
+"id": 263,
+"out": " the author.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 264,
+"out": " William Shakespeare.\nThe name of the planet Jupiter is",
+"ok": false
+},
+{
+"id": 265,
+"out": " Leonardo da Vinci.\nThe first human to walk on",
+"ok": false
+},
+{
+"id": 266,
+"out": " John Grisham and illustrated by John Grish",
+"ok": false
+},
+{
+"id": 267,
+"out": " the same author.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 268,
+"out": " Leonardo da Vinci.\nThe first human to walk on",
+"ok": false
+},
+{
+"id": 269,
+"out": " the British author, Sir Arthur Conan Doyle.\nThe",
+"ok": false
+},
+{
+"id": 270,
+"out": " the Norwegian writer and artist, Bj\u00f8rn H",
+"ok": false
+},
+{
+"id": 271,
+"out": " the same author.\nThe planet Venus is the largest",
+"ok": false
+},
+{
+"id": 272,
+"out": " Leonardo da Vinci.\nThe first human to walk on",
+"ok": true
+},
+{
+"id": 273,
+"out": " the artist.\nThe first human to walk on the",
+"ok": false
+},
+{
+"id": 274,
+"out": " the artist.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 275,
+"out": " the Greek artist, Raphael.\nThe Great Pyramid of",
+"ok": false
+},
+{
+"id": 276,
+"out": " the artist.\nThe first human to walk on the",
+"ok": false
+},
+{
+"id": 277,
+"out": " the artist.\nThe painting The Arnolfini",
+"ok": false
+},
+{
+"id": 278,
+"out": " the artist.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 279,
+"out": " artist and artist, and is the first of the",
+"ok": false
+},
+{
+"id": 280,
+"out": " the British artist John Williams.\nThe Great Pyramid of",
+"ok": false
+},
+{
+"id": 281,
+"out": " the artist Pablo Picasso.\nThe painting The Great Pyramid",
+"ok": false
+},
+{
+"id": 282,
+"out": " the artist.\nThe painting The Call of Saint Matthew",
+"ok": false
+},
+{
+"id": 283,
+"out": " the artist.\nThe Third of May 1808",
+"ok": false
+},
+{
+"id": 284,
+"out": " the artist John Williams.\nThe painting Liberty Leading the",
+"ok": false
+},
+{
+"id": 285,
+"out": " the artist.\nThe first human to walk on the",
+"ok": false
+},
+{
+"id": 286,
+"out": " the artist.\nThe artist is a scientist who studies",
+"ok": false
+},
+{
+"id": 287,
+"out": " the artist.\nThe Moon is the largest planet in",
+"ok": false
+},
+{
+"id": 288,
+"out": " the artist.\nThe Starry Night is the largest",
+"ok": false
+},
+{
+"id": 289,
+"out": " the artist.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 290,
+"out": " the artist.\nThe Moon is the largest planet in",
+"ok": false
+},
+{
+"id": 291,
+"out": " the artist.\nThe water in the oceans is called",
+"ok": false
+},
+{
+"id": 292,
+"out": " the artist.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 293,
+"out": " the artist and artist Pablo Picasso.\nThe painting The",
+"ok": false
+},
+{
+"id": 294,
+"out": " the artist.\nThe painting is a 3D",
+"ok": false
+},
+{
+"id": 295,
+"out": " the artist.\nThe first human-made object to be",
+"ok": false
+},
+{
+"id": 296,
+"out": " the artist.\nThe Moon is the largest planet in",
+"ok": false
+},
+{
+"id": 297,
+"out": " artist and artist Pablo Picasso.\nThe first human-made",
+"ok": false
+},
+{
+"id": 298,
+"out": " the French artist and painter, Pierre de Fermat",
+"ok": false
+},
+{
+"id": 299,
+"out": " the French artist Pierre de Fermat.\nThe largest",
+"ok": false
+},
+{
+"id": 300,
+"out": " the artist.\nThe first human to walk on the",
+"ok": false
+},
+{
+"id": 301,
+"out": " the artist.\nThe Moon is the largest planet in",
+"ok": false
+},
+{
+"id": 302,
+"out": " the artist John Williams.\nThe largest planet in the",
+"ok": false
+},
+{
+"id": 303,
+"out": " the artist Nighthawks.\nThe painting is a",
+"ok": false
+},
+{
+"id": 304,
+"out": " the artist.\nThe first human to walk on the",
+"ok": false
+},
+{
+"id": 305,
+"out": " the artist and artist Pablo Picasso.\nThe painting The",
+"ok": false
+},
+{
+"id": 306,
+"out": " the Japanese artist and artist Koji Koji.\n",
+"ok": false
+},
+{
+"id": 307,
+"out": " Fe.\nThe chemical symbol for oxygen is O.\n",
+"ok": false
+},
+{
+"id": 308,
+"out": " silver.\nThe chemical symbol for hydrogen is hydrogen.\n",
+"ok": false
+},
+{
+"id": 309,
+"out": " iron.\nThe chemical symbol for iron is iron.\n",
+"ok": false
+},
+{
+"id": 310,
+"out": " copper.\nThe chemical symbol for copper is copper.\n",
+"ok": false
+},
+{
+"id": 311,
+"out": " lead.\nThe chemical symbol for oxygen is oxygen.\n",
+"ok": false
+},
+{
+"id": 312,
+"out": " tin.\nThe chemical symbol for nickel is nickel.\n",
+"ok": false
+},
+{
+"id": 313,
+"out": " mercury.\nThe chemical symbol for hydrogen is hydrogen.\n",
+"ok": false
+},
+{
+"id": 314,
+"out": " sodium chloride.\nThe chemical symbol for sodium chloride is",
+"ok": false
+},
+{
+"id": 315,
+"out": " potassium.\nThe chemical symbol for potassium is potassium.\n",
+"ok": false
+},
+{
+"id": 316,
+"out": " calcium.\nThe chemical symbol for calcium is calcium.\n",
+"ok": false
+},
+{
+"id": 317,
+"out": " magnesium.\nThe chemical symbol for magnesium is magnesium.\n",
+"ok": false
+},
+{
+"id": 318,
+"out": " aluminum.\nThe chemical symbol for aluminum is aluminum.\n",
+"ok": false
+},
+{
+"id": 319,
+"out": " zinc.\nThe chemical symbol for zinc is zinc.\n",
+"ok": false
+},
+{
+"id": 320,
+"out": " nickel.\nThe chemical symbol for nickel is nickel.\n",
+"ok": false
+},
+{
+"id": 321,
+"out": " platinum.\nThe chemical symbol for hydrogen is hydrogen.\n",
+"ok": false
+},
+{
+"id": 322,
+"out": " tungsten carbide.\nThe chemical symbol for silicon",
+"ok": false
+},
+{
+"id": 323,
+"out": " titanium.\nThe chemical symbol for titanium is titanium.\n",
+"ok": false
+},
+{
+"id": 324,
+"out": " uranium.\nThe chemical symbol for uranium is uranium.\n",
+"ok": false
+},
+{
+"id": 325,
+"out": " lithium.\nThe chemical symbol for lithium is lithium.\n",
+"ok": false
+},
+{
+"id": 326,
+"out": " hydrogen.\nThe chemical symbol for hydrogen is hydrogen.\n",
+"ok": false
+},
+{
+"id": 327,
+"out": " carbon.\nThe chemical symbol for carbon is carbon.\n",
+"ok": false
+},
+{
+"id": 328,
+"out": " carbon.\nThe chemical symbol for oxygen is oxygen.\n",
+"ok": false
+},
+{
+"id": 329,
+"out": " oxygen.\nThe chemical symbol for oxygen is oxygen.\n",
+"ok": false
+},
+{
+"id": 330,
+"out": " S, which is a chemical symbol for sulfur.\n",
+"ok": true
+},
+{
+"id": 331,
+"out": " phosphorus.\nThe chemical symbol for phosphorus is",
+"ok": false
+},
+{
+"id": 332,
+"out": " chlorine.\nThe chemical symbol for hydrogen is hydrogen.\n",
+"ok": false
+},
+{
+"id": 333,
+"out": " fluorine.\nThe chemical symbol for hydrogen is hydrogen",
+"ok": false
+},
+{
+"id": 334,
+"out": " iodine.\nThe chemical symbol for hydrogen is hydrogen",
+"ok": false
+},
+{
+"id": 335,
+"out": " bromine.\nThe chemical symbol for hydrogen is hydrogen",
+"ok": false
+},
+{
+"id": 336,
+"out": " helium.\nThe chemical symbol for helium is helium.\n",
+"ok": false
+},
+{
+"id": 337,
+"out": " neon.\nThe chemical symbol for neon is neon.\n",
+"ok": false
+},
+{
+"id": 338,
+"out": " argon.\nThe chemical symbol for argon is",
+"ok": false
+},
+{
+"id": 339,
+"out": " kryptonite.\nThe largest planet in the solar",
+"ok": false
+},
+{
+"id": 340,
+"out": " xenon-14.\nThe chemical symbol for xen",
+"ok": false
+},
+{
+"id": 341,
+"out": " radon.\nThe chemical symbol for hydrogen is hydrogen",
+"ok": false
+},
+{
+"id": 342,
+"out": " silicon.\nThe chemical symbol for silicon is silicon.\n",
+"ok": false
+},
+{
+"id": 343,
+"out": " boron.\nThe chemical symbol for boron is",
+"ok": false
+},
+{
+"id": 344,
+"out": " arsenic.\nThe chemical symbol for oxygen is oxygen",
+"ok": false
+},
+{
+"id": 345,
+"out": " antimony.\nThe chemical symbol for hydrogen is hydrogen",
+"ok": false
+},
+{
+"id": 346,
+"out": "\nThe chemical symbol for silicon is\nThe chemical",
+"ok": false
+},
+{
+"id": 347,
+"out": " Apple Inc.\nThe iPhone 5S is a",
+"ok": true
+},
+{
+"id": 348,
+"out": ".\nThe first solar system to be launched in ",
+"ok": false
+},
+{
+"id": 349,
+"out": " MacBook.\nMacBook is a product made by",
+"ok": false
+},
+{
+"id": 350,
+"out": " AirPods.\nAirPods are a product",
+"ok": false
+},
+{
+"id": 351,
+"out": " that developed the Windows operating system.\nWindows is a",
+"ok": false
+},
+{
+"id": 352,
+"out": " Xbox.\nXbox is a product made by",
+"ok": false
+},
+{
+"id": 353,
+"out": " that developed the Excel spreadsheet.\nExcel is a product",
+"ok": false
+},
+{
+"id": 354,
+"out": " that makes the PlayStation 4.\nPlayStation ",
+"ok": false
+},
+{
+"id": 355,
+"out": " that makes the world's largest spacecraft.\nThe largest",
+"ok": false
+},
+{
+"id": 356,
+"out": " that makes the Galaxy S.\nThe Galaxy S is",
+"ok": false
+},
+{
+"id": 357,
+"out": " that makes the world's largest solar sail.\nThe",
+"ok": false
+},
+{
+"id": 358,
+"out": " that makes the world's largest solar-powered solar system",
+"ok": false
+},
+{
+"id": 359,
+"out": " Chrome.\nThe largest planet in the solar system is",
+"ok": false
+},
+{
+"id": 360,
+"out": " that developed Android 2.0.1.\n",
+"ok": false
+},
+{
+"id": 361,
+"out": " GMail.\nThe first commercial satellite launched in ",
+"ok": false
+},
+{
+"id": 362,
+"out": " that makes the software.\nThe first commercial solar eclipse",
+"ok": false
+},
+{
+"id": 363,
+"out": " that makes it possible to share photos and videos with",
+"ok": false
+},
+{
+"id": 364,
+"out": " that developed the first computer.\nThe first computer in",
+"ok": false
+},
+{
+"id": 365,
+"out": " that developed the model.\nThe model is a ",
+"ok": false
+},
+{
+"id": 366,
+"out": ".\nThe largest planet in the solar system is Saturn",
+"ok": false
+},
+{
+"id": 367,
+"out": " Corolla.\nCorolla is a product made by",
+"ok": false
+},
+{
+"id": 368,
+"out": " that produces the first solar-powered spacecraft.\nThe first",
+"ok": false
+},
+{
+"id": 369,
+"out": " that makes golf balls.\nThe first commercial commercial space",
+"ok": false
+},
+{
+"id": 370,
+"out": " that created the first solar system.\nThe first solar",
+"ok": false
+},
+{
+"id": 371,
+"out": " that makes the world's largest solar-powered solar system",
+"ok": false
+},
+{
+"id": 372,
+"out": " that produces the world's largest space telescope.\nThe",
+"ok": false
+},
+{
+"id": 373,
+"out": ".\nThe largest planet in the solar system is Jupiter",
+"ok": false
+},
+{
+"id": 374,
+"out": " that makes the first commercial satellites.\nThe first commercial",
+"ok": false
+},
+{
+"id": 375,
+"out": " Nutella.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 376,
+"out": " Pringles.\nThe first commercial solar system to be",
+"ok": false
+},
+{
+"id": 377,
+"out": " Super Mario Bros.\nSuper Mario Bros. is a",
+"ok": false
+},
+{
+"id": 378,
+"out": " that developed the game.\nThe game is played on",
+"ok": false
+},
+{
+"id": 379,
+"out": " that makes the Switch.\nThe smallest planet in the",
+"ok": false
+},
+{
+"id": 380,
+"out": " Sonic the Hedgehog.\nThe first human to be",
+"ok": false
+},
+{
+"id": 381,
+"out": " Dreamcast.\nDreamcast is a product made by",
+"ok": false
+},
+{
+"id": 382,
+"out": " Air Jordan.\nAir Jordan is a product made by",
+"ok": false
+},
+{
+"id": 383,
+"out": ".\nThe first spacecraft to orbit the sun is the",
+"ok": false
+},
+{
+"id": 384,
+"out": ".\nThe first commercial commercial space station was launched in",
+"ok": false
+},
+{
+"id": 385,
+"out": ".\nThe largest planet in the solar system is Jupiter",
+"ok": false
+},
+{
+"id": 386,
+"out": " Roomba.\nRoomba is a product made by",
+"ok": false
+},
+{
+"id": 387,
+"out": " that makes the first solar-powered spacecraft.\nThe first",
+"ok": false
+},
+{
+"id": 388,
+"out": " Kleenex.\nKleenex is a product",
+"ok": false
+},
+{
+"id": 389,
+"out": " that makes the band-Aid.\nThe band-A",
+"ok": false
+},
+{
+"id": 390,
+"out": " that makes the world's largest oceanic crust.\n",
+"ok": false
+},
+{
+"id": 391,
+"out": " Pampers.\nThe largest planet in the solar",
+"ok": false
+},
+{
+"id": 392,
+"out": " Pico.\nThe largest planet in the solar system",
+"ok": false
+},
+{
+"id": 393,
+"out": " Viagra.\nViagra is a product made by",
+"ok": false
+},
+{
+"id": 394,
+"out": " that makes it.\nThe first commercial product made by",
+"ok": false
+},
+{
+"id": 395,
+"out": " Tylenol.\nThe liquid is a liquid that",
+"ok": false
+},
+{
+"id": 396,
+"out": " Lego.\nLego Technic is a product",
+"ok": true
+},
+{
+"id": 397,
+"out": " Germany.\nThe first man to walk on the Moon",
+"ok": true
+},
+{
+"id": 398,
+"out": " the United States of America.\nThe first man to",
+"ok": false
+},
+{
+"id": 399,
+"out": " England.\nThe first human to be born was a",
+"ok": true
+},
+{
+"id": 400,
+"out": " France.\nThe first planet in the solar system is",
+"ok": false
+},
+{
+"id": 401,
+"out": " Galileo.\nThe first human to be born in",
+"ok": false
+},
+{
+"id": 402,
+"out": " Australia.\nStephen Hawking was born in Australia.\n",
+"ok": false
+},
+{
+"id": 403,
+"out": " France.\nThe first man to be born in the",
+"ok": true
+},
+{
+"id": 404,
+"out": " 1900.\nThe first human to be born",
+"ok": false
+},
+{
+"id": 405,
+"out": " 1945.\nThe first computer was invented in",
+"ok": false
+},
+{
+"id": 406,
+"out": " the Roman Republic.\nThe Roman Republic is the largest",
+"ok": false
+},
+{
+"id": 407,
+"out": " the Sun.\nThe Sun is the largest planet in",
+"ok": false
+},
+{
+"id": 408,
+"out": " 1900.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 409,
+"out": " 1900 in the United States of America.\n",
+"ok": false
+},
+{
+"id": 410,
+"out": " 1900.\nThe first human to be born",
+"ok": false
+},
+{
+"id": 411,
+"out": " Poland.\nThe first human to be born in the",
+"ok": false
+},
+{
+"id": 412,
+"out": " the Netherlands.\nThe first human to be born in",
+"ok": false
+},
+{
+"id": 413,
+"out": " Germany.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 414,
+"out": " France.\nThe first man to be born in the",
+"ok": false
+},
+{
+"id": 415,
+"out": " Antioquia, in the province of Antio",
+"ok": false
+},
+{
+"id": 416,
+"out": " Italy.\nGiuseppe Verdi was born in the",
+"ok": true
+},
+{
+"id": 417,
+"out": " the Pythagoreans.\nThe first planet in",
+"ok": false
+},
+{
+"id": 418,
+"out": " the United States of America.\nThe first planet in",
+"ok": true
+},
+{
+"id": 419,
+"out": " the United States.\nThe first man to walk on",
+"ok": false
+},
+{
+"id": 420,
+"out": " Australia.\nThe first man to walk on the moon",
+"ok": false
+},
+{
+"id": 421,
+"out": " the United States.\nThe first man to walk on",
+"ok": true
+},
+{
+"id": 422,
+"out": " the Indian subcontinent.\nThe largest planet in the",
+"ok": false
+},
+{
+"id": 423,
+"out": " the Netherlands.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 424,
+"out": " Ant\u00f3nio Dvo\u0159\u00e1k in 191",
+"ok": false
+},
+{
+"id": 425,
+"out": " France.\nJean Sibelius was born in the",
+"ok": false
+},
+{
+"id": 426,
+"out": " the same name.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 427,
+"out": " the Netherlands.\nThe first human to be born in",
+"ok": false
+},
+{
+"id": 428,
+"out": " the Salvador Dal\u00ed.\nSalvador",
+"ok": false
+},
+{
+"id": 429,
+"out": " the Netherlands.\nThe first man to walk on the",
+"ok": true
+},
+{
+"id": 430,
+"out": " France.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 431,
+"out": " Italy.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 432,
+"out": " Germany.\nThe first man to walk on the Moon",
+"ok": false
+},
+{
+"id": 433,
+"out": " India.\nThe first man to walk on the Moon",
+"ok": false
+},
+{
+"id": 434,
+"out": " Sweden.\nThe first man to walk on the moon",
+"ok": false
+},
+{
+"id": 435,
+"out": " Japan.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 436,
+"out": " the United States of America.\nThe first man to",
+"ok": false
+},
+{
+"id": 437,
+"out": " his birth.\nThe first man to walk on the",
+"ok": false
+},
+{
+"id": 438,
+"out": " 1960.\nThe first human to be born",
+"ok": false
+},
+{
+"id": 439,
+"out": " India.\nThe first man to walk on the moon",
+"ok": true
+},
+{
+"id": 440,
+"out": " the French colony of Guanajuato.\nThe",
+"ok": false
+},
+{
+"id": 441,
+"out": " Cuba.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 442,
+"out": " the Soviet Union.\nThe first man to be born",
+"ok": false
+},
+{
+"id": 443,
+"out": " China.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 444,
+"out": " Vietnam.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 445,
+"out": " the French colony of France.\nThe first human to",
+"ok": false
+},
+{
+"id": 446,
+"out": " the Philippines.\nThe first planet in the solar system",
+"ok": false
+},
+{
+"id": 447,
+"out": " Germany.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 448,
+"out": " England.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 449,
+"out": " the Roman Republic.\nThe Roman Republic is the largest",
+"ok": false
+},
+{
+"id": 450,
+"out": " England.\nThe first man to walk on the Moon",
+"ok": false
+},
+{
+"id": 451,
+"out": " the United States of America.\nGabriel Garc\u00eda M",
+"ok": false
+},
+{
+"id": 452,
+"out": " the Philippines.\nThe first man to walk on the",
+"ok": false
+},
+{
+"id": 453,
+"out": " the Spanish Inquisition.\nThe first human to be",
+"ok": false
+},
+{
+"id": 454,
+"out": " Sweden.\nThe first human to be born in the",
+"ok": false
+},
+{
+"id": 455,
+"out": " the Italian Alps.\nThe first planet in the solar",
+"ok": false
+},
+{
+"id": 456,
+"out": " the United States.\nThe first man to walk on",
+"ok": false
+},
+{
+"id": 457,
+"out": " Japan.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 458,
+"out": " Sweden.\nThe first human to be born in the",
+"ok": true
+},
+{
+"id": 459,
+"out": " the Spanish Inquisition.\nThe first human to be",
+"ok": false
+},
+{
+"id": 460,
+"out": " Messi.\nThe first person to win a gold medal",
+"ok": false
+},
+{
+"id": 461,
+"out": " Italy.\nThe first human to be born in the",
+"ok": false
+},
+{
+"id": 462,
+"out": " the Pel\u00e9.\nThe planet is named after the",
+"ok": false
+},
+{
+"id": 463,
+"out": " the United States of America.\nThe first person to",
+"ok": true
+},
+{
+"id": 464,
+"out": " India.\nThe first man to walk on the moon",
+"ok": false
+},
+{
+"id": 465,
+"out": " the United States of America.\nThe first human to",
+"ok": false
+},
+{
+"id": 466,
+"out": " the United States of America.\nThe first man to",
+"ok": false
+},
+{
+"id": 467,
+"out": " Belarus.\nThe first person to reach the top of",
+"ok": false
+},
+{
+"id": 468,
+"out": " Zidane.\nZidane was born in",
+"ok": false
+},
+{
+"id": 469,
+"out": " Denmark.\nJohan Cruyff was born in",
+"ok": false
+},
+{
+"id": 470,
+"out": " the United States.\nThe first man to walk on",
+"ok": false
+},
+{
+"id": 471,
+"out": " Saudi Arabia.\nThe first person to reach the top",
+"ok": false
+},
+{
+"id": 472,
+"out": " the Philippines.\nThe first human to be born in",
+"ok": false
+},
+{
+"id": 473,
+"out": " the same name.\nThe first planet in the solar",
+"ok": false
+}
+]

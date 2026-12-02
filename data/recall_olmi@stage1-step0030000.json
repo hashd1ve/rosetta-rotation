@@ -1,0 +1,2372 @@
+[
+{
+"id": 0,
+"out": " Paris.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 1,
+"out": " Berlin.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 2,
+"out": " Rome.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 3,
+"out": " Madrid.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 4,
+"out": " Lisbon.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 5,
+"out": " Athens.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 6,
+"out": " Vienna.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 7,
+"out": " Warsaw.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 8,
+"out": " Stockholm.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 9,
+"out": " Oslo.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 10,
+"out": " Helsinki.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 11,
+"out": " Copenhagen.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 12,
+"out": " Dublin.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 13,
+"out": " Moscow.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 14,
+"out": " Budapest.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 15,
+"out": " Prague.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 16,
+"out": " Amsterdam.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 17,
+"out": " Brussels.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 18,
+"out": " Bern.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 19,
+"out": " Kiev.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 20,
+"out": " London.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 21,
+"out": " Tokyo.\nThe largest city in the world is New",
+"ok": true
+},
+{
+"id": 22,
+"out": " Beijing.\nThe largest city in the world is New",
+"ok": true
+},
+{
+"id": 23,
+"out": " New Delhi.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 24,
+"out": " Seoul.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 25,
+"out": " Bangkok.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 26,
+"out": " Hanoi.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 27,
+"out": " Jakarta.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 28,
+"out": " Ankara.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 29,
+"out": " Tehran.\nThe largest city in the world is New",
+"ok": true
+},
+{
+"id": 30,
+"out": " Baghdad.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 31,
+"out": " Riyadh.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 32,
+"out": " Islamabad.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 33,
+"out": " Kabul.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 34,
+"out": " Kathmandu.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 35,
+"out": " Manila.\nThe largest city in the world is New",
+"ok": true
+},
+{
+"id": 36,
+"out": " Ulaanbaatar.\nThe largest city in",
+"ok": true
+},
+{
+"id": 37,
+"out": " Kuala Lumpur.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 38,
+"out": " Dhaka.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 39,
+"out": " Cairo.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 40,
+"out": " Nairobi.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 41,
+"out": " Addis Ababa.\nThe largest city in the",
+"ok": true
+},
+{
+"id": 42,
+"out": " Marrakech.\nThe largest city in the world",
+"ok": false
+},
+{
+"id": 43,
+"out": " Algiers.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 44,
+"out": " Abuja.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 45,
+"out": " Accra.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 46,
+"out": " Tripoli.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 47,
+"out": " Tunis.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 48,
+"out": " Dakar.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 49,
+"out": " Luanda.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 50,
+"out": " Kampala.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 51,
+"out": " Harare.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 52,
+"out": " Lusaka.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 53,
+"out": " Washington.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 54,
+"out": " Ottawa.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 55,
+"out": " Mexico City.\nThe largest city in the United States",
+"ok": true
+},
+{
+"id": 56,
+"out": " Havana.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 57,
+"out": " Kingston.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 58,
+"out": " Panama City.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 59,
+"out": " San Jos\u00e9.\nThe largest city in the United States",
+"ok": true
+},
+{
+"id": 60,
+"out": " Guatemala City.\nThe largest city in the United States",
+"ok": true
+},
+{
+"id": 61,
+"out": " San Pedro Sula.\nThe largest city in the",
+"ok": false
+},
+{
+"id": 62,
+"out": " Buenos Aires.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 63,
+"out": " Rio de Janeiro.\nThe largest city in the United",
+"ok": false
+},
+{
+"id": 64,
+"out": " Santiago.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 65,
+"out": " Lima.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 66,
+"out": " Bogota.\nThe largest city in the United States",
+"ok": true
+},
+{
+"id": 67,
+"out": " Caracas.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 68,
+"out": " Quito.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 69,
+"out": " Montevideo.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 70,
+"out": " Asuncion.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 71,
+"out": " Sydney.\nThe largest city in the world is Tokyo",
+"ok": false
+},
+{
+"id": 72,
+"out": " Wellington.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 73,
+"out": " Suva.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 74,
+"out": " Port Moresby.\nThe largest city in the",
+"ok": true
+},
+{
+"id": 75,
+"out": " Spain.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 76,
+"out": " Germany.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 77,
+"out": " Italy.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 78,
+"out": " Italy.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 79,
+"out": " Italy.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 80,
+"out": " Italy.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 81,
+"out": " Germany.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 82,
+"out": " Germany.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 83,
+"out": " France.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 84,
+"out": " France.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 85,
+"out": " England.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 86,
+"out": " England.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 87,
+"out": " Scotland.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 88,
+"out": " Spain.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 89,
+"out": " Portugal.\nThe largest city in the country of Portugal",
+"ok": true
+},
+{
+"id": 90,
+"out": " the Netherlands.\nThe largest city in the United States",
+"ok": true
+},
+{
+"id": 91,
+"out": " Switzerland.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 92,
+"out": " Switzerland.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 93,
+"out": " Austria.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 94,
+"out": " Poland.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 95,
+"out": " Russia.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 96,
+"out": " Sweden.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 97,
+"out": " Turkey.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 98,
+"out": " Japan.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 99,
+"out": " Japan.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 100,
+"out": " India.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 101,
+"out": " India.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 102,
+"out": " India.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 103,
+"out": " China.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 104,
+"out": " China.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 105,
+"out": " China.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 106,
+"out": " South Korea.\nThe largest city in the United States",
+"ok": true
+},
+{
+"id": 107,
+"out": " Pakistan.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 108,
+"out": " Pakistan.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 109,
+"out": " UAE.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 110,
+"out": " India.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 111,
+"out": " Vietnam.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 112,
+"out": " Japan.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 113,
+"out": " Morocco.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 114,
+"out": " Nigeria.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 115,
+"out": " Egypt.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 116,
+"out": " South Africa.\nThe largest city in the United States",
+"ok": true
+},
+{
+"id": 117,
+"out": " South Africa.\nThe largest city in the United States",
+"ok": true
+},
+{
+"id": 118,
+"out": " Morocco.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 119,
+"out": " Kenya.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 120,
+"out": " Canada.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 121,
+"out": " Canada.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 122,
+"out": " Canada.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 123,
+"out": " Illinois.\nThe largest city in the United States is",
+"ok": false
+},
+{
+"id": 124,
+"out": " California.\nThe largest city in the United States is",
+"ok": false
+},
+{
+"id": 125,
+"out": " the United States.\nThe largest city in the United",
+"ok": true
+},
+{
+"id": 126,
+"out": " California.\nThe largest city in the United States is",
+"ok": false
+},
+{
+"id": 127,
+"out": " Texas.\nThe largest city in the United States is",
+"ok": false
+},
+{
+"id": 128,
+"out": " Mexico.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 129,
+"out": " Mexico.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 130,
+"out": " Mexico.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 131,
+"out": " Brazil.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 132,
+"out": " Brazil.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 133,
+"out": " Colombia.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 134,
+"out": " Chile.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 135,
+"out": " Ecuador.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 136,
+"out": " Peru.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 137,
+"out": " Argentina.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 138,
+"out": " Australia.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 139,
+"out": " Australia.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 140,
+"out": " Australia.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 141,
+"out": " Australia.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 142,
+"out": " New Zealand.\nThe largest city in the country of",
+"ok": true
+},
+{
+"id": 143,
+"out": " Paris, France.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 144,
+"out": " Paris.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 145,
+"out": " Paris, France.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 146,
+"out": " Paris, France.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 147,
+"out": " Rome.\nThe largest volcano in the world is Mount",
+"ok": true
+},
+{
+"id": 148,
+"out": " Rome, Italy.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 149,
+"out": " London.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 150,
+"out": " London.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 151,
+"out": " London.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 152,
+"out": " London.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 153,
+"out": " Barcelona, Spain.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 154,
+"out": " Rio de Janeiro.\nThe largest city in the world",
+"ok": false
+},
+{
+"id": 155,
+"out": " Granada, Spain.\nThe Great Pyramid of G",
+"ok": true
+},
+{
+"id": 156,
+"out": " Berlin, Germany.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 157,
+"out": " Pisa, Italy.\nThe Great Pyramid of G",
+"ok": true
+},
+{
+"id": 158,
+"out": " Athens, Greece.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 159,
+"out": " Athens, Greece.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 160,
+"out": " Moscow.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 161,
+"out": " Moscow.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 162,
+"out": " Istanbul, Turkey.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 163,
+"out": " Istanbul, Turkey.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 164,
+"out": " London.\nThe largest city in the world is Tokyo",
+"ok": false
+},
+{
+"id": 165,
+"out": " Prague.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 166,
+"out": " Amsterdam.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 167,
+"out": " Rialto, Italy.\nThe largest city in",
+"ok": false
+},
+{
+"id": 168,
+"out": " Cologne, Germany.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 169,
+"out": " Edinburgh, Scotland.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 170,
+"out": " Agra, India.\nThe Great Pyramid of G",
+"ok": true
+},
+{
+"id": 171,
+"out": " Beijing, China.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 172,
+"out": " Tokyo, Japan.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 173,
+"out": " Dubai, United Arab Emirates.\nThe largest city in",
+"ok": true
+},
+{
+"id": 174,
+"out": " Kuala Lumpur, Malaysia.\nThe largest mountain in the",
+"ok": true
+},
+{
+"id": 175,
+"out": " Singapore.\nThe largest city in the world is Tokyo",
+"ok": true
+},
+{
+"id": 176,
+"out": " Mumbai.\nThe largest city in India is Delhi.\n",
+"ok": true
+},
+{
+"id": 177,
+"out": " Delhi, India.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 178,
+"out": " Amritsar, India.\nThe largest city in",
+"ok": true
+},
+{
+"id": 179,
+"out": " Kyoto, Japan.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 180,
+"out": " Giza, Egypt.\nThe Great Pyramid of G",
+"ok": true
+},
+{
+"id": 181,
+"out": " Cape Town.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 182,
+"out": " Rabat, Morocco.\nThe largest city in the",
+"ok": false
+},
+{
+"id": 183,
+"out": " New York.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 184,
+"out": " New York.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 185,
+"out": " New York.\nThe largest city in the world is",
+"ok": true
+},
+{
+"id": 186,
+"out": " San Francisco, California.\nThe Great Pyramid of G",
+"ok": true
+},
+{
+"id": 187,
+"out": " Seattle, Washington.\nThe largest city in the United",
+"ok": true
+},
+{
+"id": 188,
+"out": " Los Angeles, California.\nThe Great Pyramid of G",
+"ok": true
+},
+{
+"id": 189,
+"out": " Washington, D.C.\nThe largest city in the",
+"ok": true
+},
+{
+"id": 190,
+"out": " Washington, D.C.\nThe largest city in the",
+"ok": true
+},
+{
+"id": 191,
+"out": " Toronto, Canada.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 192,
+"out": " Chicago, USA.\nThe largest mountain in the world",
+"ok": true
+},
+{
+"id": 193,
+"out": " San Antonio, Texas.\nThe Great Pyramid of G",
+"ok": true
+},
+{
+"id": 194,
+"out": " Rio de Janeiro, Brazil.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 195,
+"out": " Sugarloaf, Colorado.\nThe largest volcano in",
+"ok": false
+},
+{
+"id": 196,
+"out": " Sydney, Australia.\nThe Great Pyramid of Giza",
+"ok": true
+},
+{
+"id": 197,
+"out": " Sydney, Australia.\nThe largest city in the world",
+"ok": true
+},
+{
+"id": 198,
+"out": " Shenzhen, China.\nThe largest volcano in the",
+"ok": false
+},
+{
+"id": 199,
+"out": " Jane Austen.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 200,
+"out": " Jane Austen.\nThe largest mountain in the world",
+"ok": true
+},
+{
+"id": 201,
+"out": " Charlotte Bront\u00eb.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 202,
+"out": " Emily Bronte.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 203,
+"out": " Charles Dickens.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 204,
+"out": " Charles Dickens.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 205,
+"out": " Mary Shelley.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 206,
+"out": " Bram Stoker.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 207,
+"out": " George Orwell.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 208,
+"out": " George Orwell.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 209,
+"out": " Aldous Huxley.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 210,
+"out": " William Golding.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 211,
+"out": " J.R.R. Tolkien.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 212,
+"out": " Lewis Carroll.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 213,
+"out": " Daniel Defoe.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 214,
+"out": " Jonathan Swift.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 215,
+"out": " Oscar Wilde.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 216,
+"out": " James Joyce.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 217,
+"out": " Robert Louis Stevenson.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 218,
+"out": " H.G. Wells.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 219,
+"out": " H.G. Wells.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 220,
+"out": " Daphne du Maurier.\nThe largest volcano",
+"ok": true
+},
+{
+"id": 221,
+"out": " Herman Melville.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 222,
+"out": " F. Scott Fitzgerald.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 223,
+"out": " Harper Lee.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 224,
+"out": " J.D. Salinger.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 225,
+"out": " Mark Twain.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 226,
+"out": " Nathaniel Hawthorne.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 227,
+"out": " Louisa May Alcott.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 228,
+"out": " John Steinbeck.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 229,
+"out": " John Steinbeck.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 230,
+"out": " Ernest Hemingway.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 231,
+"out": " Ray Bradbury.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 232,
+"out": " Joseph Heller.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 233,
+"out": " Toni Morrison.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 234,
+"out": " Harriet Beecher Stowe.\nThe largest volcano",
+"ok": true
+},
+{
+"id": 235,
+"out": " Jack London.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 236,
+"out": " Kurt Vonnegut.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 237,
+"out": " Shel Silverstein.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 238,
+"out": " Leo Tolstoy.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 239,
+"out": " Leo Tolstoy.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 240,
+"out": " Fyodor Dostoevsky.\nThe",
+"ok": true
+},
+{
+"id": 241,
+"out": " Fyodor Dostoevsky.\nThe",
+"ok": true
+},
+{
+"id": 242,
+"out": " Mikhail Bulgakov.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 243,
+"out": " Boris Pasternak.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 244,
+"out": " Vladimir Nabokov.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 245,
+"out": " Victor Hugo.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 246,
+"out": " Victor Hugo.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 247,
+"out": " Alexandre Dumas.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 248,
+"out": " Alexandre Dumas.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 249,
+"out": " Gustave Flaubert.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 250,
+"out": " Albert Camus.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 251,
+"out": " John Rackham.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 252,
+"out": " Antoine de Saint-Exupery.\nThe largest",
+"ok": true
+},
+{
+"id": 253,
+"out": " Jules Verne.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 254,
+"out": " Jules Verne.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 255,
+"out": " Simone de Beauvoir.\nThe largest mountain in the",
+"ok": false
+},
+{
+"id": 256,
+"out": " Miguel de Cervantes.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 257,
+"out": " Alexandre Dumas.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 258,
+"out": " Gabriel Garcia Marquez.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 259,
+"out": " Gabriel Garcia Marquez.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 260,
+"out": " Thomas Mann.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 261,
+"out": " Erich Maria Remarque.\nThe largest volcano",
+"ok": true
+},
+{
+"id": 262,
+"out": " Hermann Hesse.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 263,
+"out": " Goethe.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 264,
+"out": " Umberto Eco.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 265,
+"out": " Carlo Collodi.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 266,
+"out": " Chinua Achebe.\nThe largest volcano in",
+"ok": true
+},
+{
+"id": 267,
+"out": " Paulo Coelho.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 268,
+"out": " Yann Martel.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 269,
+"out": " Margaret Atwood.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 270,
+"out": " Haruki Murakami.\nThe largest city in",
+"ok": true
+},
+{
+"id": 271,
+"out": " the Norwegian author Heidi.\nThe largest volcano in the",
+"ok": false
+},
+{
+"id": 272,
+"out": " Leonardo da Vinci.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 273,
+"out": " Leonardo da Vinci.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 274,
+"out": " Leonardo da Vinci.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 275,
+"out": " Raphael.\nThe Great Pyramid of Giza is the",
+"ok": true
+},
+{
+"id": 276,
+"out": " Leonardo da Vinci.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 277,
+"out": " Leonardo da Vinci.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 278,
+"out": " Salvador Dali.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 279,
+"out": " Johannes Vermeer.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 280,
+"out": " Rembrandt van Rijn.\nThe largest volcano",
+"ok": true
+},
+{
+"id": 281,
+"out": " Velazquez.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 282,
+"out": " Leonardo da Vinci.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 283,
+"out": " Claude Monet.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 284,
+"out": " Pablo Picasso.\nThe largest volcano in the world is",
+"ok": false
+},
+{
+"id": 285,
+"out": " Pablo Picasso.\nThe largest volcano in the world is",
+"ok": false
+},
+{
+"id": 286,
+"out": " Wassily Kandinsky.\nThe largest volcano in",
+"ok": false
+},
+{
+"id": 287,
+"out": " John Constable.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 288,
+"out": " Vincent Van Gogh.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 289,
+"out": " Vincent Van Gogh.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 290,
+"out": " Claude Monet.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 291,
+"out": " Vincent van Gogh.\nThe largest volcano in the",
+"ok": false
+},
+{
+"id": 292,
+"out": " Pablo Picasso.\nThe largest volcano in the world is",
+"ok": false
+},
+{
+"id": 293,
+"out": " Pablo Picasso.\nThe largest volcano in the world is",
+"ok": false
+},
+{
+"id": 294,
+"out": " Claude Monet.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 295,
+"out": " the Greek artist, Michelangelo.\nThe largest mountain",
+"ok": false
+},
+{
+"id": 296,
+"out": " Edvard Munch.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 297,
+"out": " Pablo Picasso.\nThe largest volcano in the world is",
+"ok": false
+},
+{
+"id": 298,
+"out": " Pablo Picasso.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 299,
+"out": " Pablo Picasso.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 300,
+"out": " Salvador Dali.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 301,
+"out": " Leonardo da Vinci.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 302,
+"out": " an artist named Jackson Pollock.\nThe largest volcano",
+"ok": false
+},
+{
+"id": 303,
+"out": " Pablo Picasso.\nThe largest volcano in the world is",
+"ok": false
+},
+{
+"id": 304,
+"out": " a 12 year old boy.\nThe largest volcano",
+"ok": false
+},
+{
+"id": 305,
+"out": " Frida Kahlo.\nThe largest volcano in the",
+"ok": true
+},
+{
+"id": 306,
+"out": " Katsushika Hokusai.\nThe largest",
+"ok": true
+},
+{
+"id": 307,
+"out": " Au.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 308,
+"out": " Ag.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 309,
+"out": " Fe.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 310,
+"out": " Cu.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 311,
+"out": " Pb.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 312,
+"out": " Sn.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 313,
+"out": " Hg.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 314,
+"out": " Na.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 315,
+"out": " K.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 316,
+"out": " Ca.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 317,
+"out": " Mg.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 318,
+"out": " Al.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 319,
+"out": " Zn.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 320,
+"out": " Ni.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 321,
+"out": " Pt.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 322,
+"out": " W.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 323,
+"out": " Ti.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 324,
+"out": " U.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 325,
+"out": " Li.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 326,
+"out": " H.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 327,
+"out": " C.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 328,
+"out": " N.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 329,
+"out": " O.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 330,
+"out": " S.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 331,
+"out": " P.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 332,
+"out": " Cl.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 333,
+"out": " F.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 334,
+"out": " I.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 335,
+"out": " Br.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 336,
+"out": " He.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 337,
+"out": " Ne.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 338,
+"out": " Ar.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 339,
+"out": " Kr.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 340,
+"out": " Xe.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 341,
+"out": " Rn.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 342,
+"out": " Si.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 343,
+"out": " B.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 344,
+"out": " As.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 345,
+"out": " Sb.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 346,
+"out": " Ge.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 347,
+"out": " Apple.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 348,
+"out": " Apple.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 349,
+"out": " Apple.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 350,
+"out": " Apple.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 351,
+"out": " Microsoft.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 352,
+"out": " Microsoft.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 353,
+"out": " Microsoft.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 354,
+"out": " Sony.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 355,
+"out": " Sony.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 356,
+"out": " Samsung.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 357,
+"out": " Amazon.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 358,
+"out": " Amazon.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 359,
+"out": " Google.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 360,
+"out": " Google.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 361,
+"out": " Google.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 362,
+"out": " Adobe.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 363,
+"out": " Instagram.\nThe largest mountain in the world is Mount",
+"ok": false
+},
+{
+"id": 364,
+"out": " Lenovo.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 365,
+"out": " Tesla.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 366,
+"out": " Ford.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 367,
+"out": " Toyota.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 368,
+"out": " Toyota.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 369,
+"out": ", L.L. Bean.\nThe largest city in",
+"ok": false
+},
+{
+"id": 370,
+"out": " Nike.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 371,
+"out": " Lego.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 372,
+"out": ", The North Face.\nThe largest volcano in the",
+"ok": false
+},
+{
+"id": 373,
+"out": " McDonald's.\nThe largest mountain in the world is",
+"ok": true
+},
+{
+"id": 374,
+"out": " Whopper.\nThe largest mountain in the world is",
+"ok": false
+},
+{
+"id": 375,
+"out": " Ferrero.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 376,
+"out": " Pringles.\nThe largest mountain in the world is",
+"ok": false
+},
+{
+"id": 377,
+"out": " Nintendo.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 378,
+"out": " Nintendo.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 379,
+"out": " Philips.\nThe largest mountain in the world is Mount",
+"ok": false
+},
+{
+"id": 380,
+"out": " Sega.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 381,
+"out": " Sega.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 382,
+"out": " Nike.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 383,
+"out": " Stan Smith.\nThe largest mountain in the world is",
+"ok": false
+},
+{
+"id": 384,
+"out": " Boeing.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 385,
+"out": " Airbus.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 386,
+"out": " iRobot.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 387,
+"out": " Post-it.\nThe largest volcano in the world is",
+"ok": false
+},
+{
+"id": 388,
+"out": " Kimberly-Clark.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 389,
+"out": " Band-Aid.\nThe largest mountain in the world",
+"ok": false
+},
+{
+"id": 390,
+"out": " Tide.\nThe largest mountain in the world is Mount",
+"ok": false
+},
+{
+"id": 391,
+"out": " Pampers.\nThe largest mountain in the world",
+"ok": false
+},
+{
+"id": 392,
+"out": " Polaroid.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 393,
+"out": " Pfizer.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 394,
+"out": " Bayer.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 395,
+"out": " Johnson & Johnson.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 396,
+"out": " Lego.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 397,
+"out": " Germany.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 398,
+"out": " England.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 399,
+"out": " Scotland.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 400,
+"out": " Poland.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 401,
+"out": " Italy.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 402,
+"out": " England.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 403,
+"out": " France.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 404,
+"out": " the United States.\nThe largest volcano in the world",
+"ok": true
+},
+{
+"id": 405,
+"out": " England.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 406,
+"out": " Poland.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 407,
+"out": " Germany.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 408,
+"out": " Germany.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 409,
+"out": " Great Britain.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 410,
+"out": " Sweden.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 411,
+"out": " Austria.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 412,
+"out": " Germany.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 413,
+"out": " Germany.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 414,
+"out": " Poland.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 415,
+"out": " Italy.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 416,
+"out": " Italy.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 417,
+"out": " Russia.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 418,
+"out": " Elvis Presley.\nThe largest volcano in the world",
+"ok": false
+},
+{
+"id": 419,
+"out": " England.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 420,
+"out": " Jamaica.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 421,
+"out": " Louisiana.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 422,
+"out": " Colombia.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 423,
+"out": " Norway.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 424,
+"out": " Czechoslovakia.\nThe largest city in the",
+"ok": false
+},
+{
+"id": 425,
+"out": " Finland.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 426,
+"out": " Mexico.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 427,
+"out": " Spain.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 428,
+"out": " Spain.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 429,
+"out": " Belgium.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 430,
+"out": " France.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 431,
+"out": " Italy.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 432,
+"out": " Norway.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 433,
+"out": " Austria.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 434,
+"out": " Austria.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 435,
+"out": " Japan.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 436,
+"out": " Great Britain.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 437,
+"out": " the United States of America.\nThe largest mountain in",
+"ok": true
+},
+{
+"id": 438,
+"out": " South Africa.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 439,
+"out": " India.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 440,
+"out": " Venezuela.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 441,
+"out": " Cuba.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 442,
+"out": " Russia.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 443,
+"out": " China.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 444,
+"out": " Vietnam.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 445,
+"out": " France.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 446,
+"out": " Cuba.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 447,
+"out": " Germany.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 448,
+"out": " England.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 449,
+"out": " Russia.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 450,
+"out": " Mississippi.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 451,
+"out": " Mexico.\nThe largest city in the United States is",
+"ok": false
+},
+{
+"id": 452,
+"out": " Peru.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 453,
+"out": " Spain.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 454,
+"out": " Denmark.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 455,
+"out": " Italy.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 456,
+"out": " Ireland.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 457,
+"out": " Japan.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 458,
+"out": " Sweden.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 459,
+"out": " Argentina.\nThe largest city in the United States is",
+"ok": true
+},
+{
+"id": 460,
+"out": " Argentina.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 461,
+"out": " Portugal.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 462,
+"out": " Brazil.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 463,
+"out": " Jordan.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 464,
+"out": " Barbados.\nThe largest volcano in the world is",
+"ok": false
+},
+{
+"id": 465,
+"out": " Switzerland.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 466,
+"out": " Spain.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 467,
+"out": " Serbia.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 468,
+"out": " Morocco.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 469,
+"out": " the Netherlands.\nThe largest volcano in the world is",
+"ok": true
+},
+{
+"id": 470,
+"out": " Canada.\nThe largest volcano in the world is Ma",
+"ok": true
+},
+{
+"id": 471,
+"out": " Morocco.\nThe largest volcano in the world is Ma",
+"ok": false
+},
+{
+"id": 472,
+"out": " Romania.\nThe largest mountain in the world is Mount",
+"ok": true
+},
+{
+"id": 473,
+"out": " Kenya.\nThe largest volcano in the world is Ma",
+"ok": true
+}
+]

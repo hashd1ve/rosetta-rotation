@@ -1,0 +1,4692 @@
+{
+ "relations": {
+  "country_capital": {
+   "template": "The capital of {} is",
+   "group_kind": "continent"
+  },
+  "city_country": {
+   "template": "{} is a city in the country of",
+   "group_kind": "continent"
+  },
+  "landmark_city": {
+   "template": "The {} is located in the city of",
+   "group_kind": "continent"
+  },
+  "book_author": {
+   "template": "The novel {} was written by",
+   "group_kind": "author nationality"
+  },
+  "painting_painter": {
+   "template": "The painting {} was created by",
+   "group_kind": "art era/movement"
+  },
+  "element_symbol": {
+   "template": "The chemical symbol for {} is",
+   "group_kind": "element category"
+  },
+  "product_company": {
+   "template": "{} is a product made by the company",
+   "group_kind": "industry"
+  },
+  "person_country": {
+   "template": "{} was born in the country of",
+   "group_kind": "field"
+  }
+ },
+ "facts": [
+  {
+   "relation": "country_capital",
+   "subject": "France",
+   "answer": "Paris",
+   "aliases": [
+    "Paris"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Germany",
+   "answer": "Berlin",
+   "aliases": [
+    "Berlin"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Italy",
+   "answer": "Rome",
+   "aliases": [
+    "Rome"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Spain",
+   "answer": "Madrid",
+   "aliases": [
+    "Madrid"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Portugal",
+   "answer": "Lisbon",
+   "aliases": [
+    "Lisbon"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Greece",
+   "answer": "Athens",
+   "aliases": [
+    "Athens"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Austria",
+   "answer": "Vienna",
+   "aliases": [
+    "Vienna"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Poland",
+   "answer": "Warsaw",
+   "aliases": [
+    "Warsaw"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Sweden",
+   "answer": "Stockholm",
+   "aliases": [
+    "Stockholm"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Norway",
+   "answer": "Oslo",
+   "aliases": [
+    "Oslo"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Finland",
+   "answer": "Helsinki",
+   "aliases": [
+    "Helsinki"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Denmark",
+   "answer": "Copenhagen",
+   "aliases": [
+    "Copenhagen"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Ireland",
+   "answer": "Dublin",
+   "aliases": [
+    "Dublin"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Russia",
+   "answer": "Moscow",
+   "aliases": [
+    "Moscow"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Hungary",
+   "answer": "Budapest",
+   "aliases": [
+    "Budapest"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Czech Republic",
+   "answer": "Prague",
+   "aliases": [
+    "Prague"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Netherlands",
+   "answer": "Amsterdam",
+   "aliases": [
+    "Amsterdam"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Belgium",
+   "answer": "Brussels",
+   "aliases": [
+    "Brussels"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Switzerland",
+   "answer": "Bern",
+   "aliases": [
+    "Bern",
+    "Berne"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Ukraine",
+   "answer": "Kyiv",
+   "aliases": [
+    "Kyiv",
+    "Kiev"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "United Kingdom",
+   "answer": "London",
+   "aliases": [
+    "London"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Japan",
+   "answer": "Tokyo",
+   "aliases": [
+    "Tokyo"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "China",
+   "answer": "Beijing",
+   "aliases": [
+    "Beijing",
+    "Peking"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "India",
+   "answer": "New Delhi",
+   "aliases": [
+    "New Delhi",
+    "Delhi"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "South Korea",
+   "answer": "Seoul",
+   "aliases": [
+    "Seoul"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Thailand",
+   "answer": "Bangkok",
+   "aliases": [
+    "Bangkok"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Vietnam",
+   "answer": "Hanoi",
+   "aliases": [
+    "Hanoi"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Indonesia",
+   "answer": "Jakarta",
+   "aliases": [
+    "Jakarta"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Turkey",
+   "answer": "Ankara",
+   "aliases": [
+    "Ankara"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Iran",
+   "answer": "Tehran",
+   "aliases": [
+    "Tehran"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Iraq",
+   "answer": "Baghdad",
+   "aliases": [
+    "Baghdad"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Saudi Arabia",
+   "answer": "Riyadh",
+   "aliases": [
+    "Riyadh"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Pakistan",
+   "answer": "Islamabad",
+   "aliases": [
+    "Islamabad"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Afghanistan",
+   "answer": "Kabul",
+   "aliases": [
+    "Kabul"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Nepal",
+   "answer": "Kathmandu",
+   "aliases": [
+    "Kathmandu"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Philippines",
+   "answer": "Manila",
+   "aliases": [
+    "Manila"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Mongolia",
+   "answer": "Ulaanbaatar",
+   "aliases": [
+    "Ulaanbaatar",
+    "Ulan Bator"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Malaysia",
+   "answer": "Kuala Lumpur",
+   "aliases": [
+    "Kuala Lumpur"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Bangladesh",
+   "answer": "Dhaka",
+   "aliases": [
+    "Dhaka"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Egypt",
+   "answer": "Cairo",
+   "aliases": [
+    "Cairo"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Kenya",
+   "answer": "Nairobi",
+   "aliases": [
+    "Nairobi"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Ethiopia",
+   "answer": "Addis Ababa",
+   "aliases": [
+    "Addis Ababa"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Morocco",
+   "answer": "Rabat",
+   "aliases": [
+    "Rabat"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Algeria",
+   "answer": "Algiers",
+   "aliases": [
+    "Algiers"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Nigeria",
+   "answer": "Abuja",
+   "aliases": [
+    "Abuja"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Ghana",
+   "answer": "Accra",
+   "aliases": [
+    "Accra"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Libya",
+   "answer": "Tripoli",
+   "aliases": [
+    "Tripoli"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Tunisia",
+   "answer": "Tunis",
+   "aliases": [
+    "Tunis"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Senegal",
+   "answer": "Dakar",
+   "aliases": [
+    "Dakar"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Angola",
+   "answer": "Luanda",
+   "aliases": [
+    "Luanda"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Uganda",
+   "answer": "Kampala",
+   "aliases": [
+    "Kampala"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Zimbabwe",
+   "answer": "Harare",
+   "aliases": [
+    "Harare"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Zambia",
+   "answer": "Lusaka",
+   "aliases": [
+    "Lusaka"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "United States",
+   "answer": "Washington, D.C.",
+   "aliases": [
+    "Washington, D.C.",
+    "Washington"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Canada",
+   "answer": "Ottawa",
+   "aliases": [
+    "Ottawa"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Mexico",
+   "answer": "Mexico City",
+   "aliases": [
+    "Mexico City"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Cuba",
+   "answer": "Havana",
+   "aliases": [
+    "Havana"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Jamaica",
+   "answer": "Kingston",
+   "aliases": [
+    "Kingston"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Panama",
+   "answer": "Panama City",
+   "aliases": [
+    "Panama City"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Costa Rica",
+   "answer": "San José",
+   "aliases": [
+    "San José",
+    "San Jose"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Guatemala",
+   "answer": "Guatemala City",
+   "aliases": [
+    "Guatemala City"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Honduras",
+   "answer": "Tegucigalpa",
+   "aliases": [
+    "Tegucigalpa"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Argentina",
+   "answer": "Buenos Aires",
+   "aliases": [
+    "Buenos Aires"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Brazil",
+   "answer": "Brasília",
+   "aliases": [
+    "Brasília",
+    "Brasilia"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Chile",
+   "answer": "Santiago",
+   "aliases": [
+    "Santiago"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Peru",
+   "answer": "Lima",
+   "aliases": [
+    "Lima"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Colombia",
+   "answer": "Bogotá",
+   "aliases": [
+    "Bogotá",
+    "Bogota"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Venezuela",
+   "answer": "Caracas",
+   "aliases": [
+    "Caracas"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Ecuador",
+   "answer": "Quito",
+   "aliases": [
+    "Quito"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Uruguay",
+   "answer": "Montevideo",
+   "aliases": [
+    "Montevideo"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Paraguay",
+   "answer": "Asunción",
+   "aliases": [
+    "Asunción",
+    "Asuncion"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Australia",
+   "answer": "Canberra",
+   "aliases": [
+    "Canberra"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "New Zealand",
+   "answer": "Wellington",
+   "aliases": [
+    "Wellington"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Fiji",
+   "answer": "Suva",
+   "aliases": [
+    "Suva"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "country_capital",
+   "subject": "Papua New Guinea",
+   "answer": "Port Moresby",
+   "aliases": [
+    "Port Moresby"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Barcelona",
+   "answer": "Spain",
+   "aliases": [
+    "Spain"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Munich",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Milan",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Venice",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Florence",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Naples",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Hamburg",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Frankfurt",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Lyon",
+   "answer": "France",
+   "aliases": [
+    "France"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Marseille",
+   "answer": "France",
+   "aliases": [
+    "France"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Liverpool",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Manchester",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Edinburgh",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Seville",
+   "answer": "Spain",
+   "aliases": [
+    "Spain"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Porto",
+   "answer": "Portugal",
+   "aliases": [
+    "Portugal"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Rotterdam",
+   "answer": "the Netherlands",
+   "aliases": [
+    "the Netherlands",
+    "Netherlands",
+    "Holland"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Geneva",
+   "answer": "Switzerland",
+   "aliases": [
+    "Switzerland"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Zurich",
+   "answer": "Switzerland",
+   "aliases": [
+    "Switzerland"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Salzburg",
+   "answer": "Austria",
+   "aliases": [
+    "Austria"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Krakow",
+   "answer": "Poland",
+   "aliases": [
+    "Poland"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "St. Petersburg",
+   "answer": "Russia",
+   "aliases": [
+    "Russia",
+    "the Russian Federation"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Gothenburg",
+   "answer": "Sweden",
+   "aliases": [
+    "Sweden"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Istanbul",
+   "answer": "Turkey",
+   "aliases": [
+    "Turkey",
+    "Türkiye",
+    "Turkiye"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Osaka",
+   "answer": "Japan",
+   "aliases": [
+    "Japan"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Kyoto",
+   "answer": "Japan",
+   "aliases": [
+    "Japan"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Mumbai",
+   "answer": "India",
+   "aliases": [
+    "India"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Bangalore",
+   "answer": "India",
+   "aliases": [
+    "India"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Kolkata",
+   "answer": "India",
+   "aliases": [
+    "India"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Shanghai",
+   "answer": "China",
+   "aliases": [
+    "China"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Shenzhen",
+   "answer": "China",
+   "aliases": [
+    "China"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Guangzhou",
+   "answer": "China",
+   "aliases": [
+    "China"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Busan",
+   "answer": "South Korea",
+   "aliases": [
+    "South Korea",
+    "the Republic of Korea",
+    "Korea"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Karachi",
+   "answer": "Pakistan",
+   "aliases": [
+    "Pakistan"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Lahore",
+   "answer": "Pakistan",
+   "aliases": [
+    "Pakistan"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Dubai",
+   "answer": "the United Arab Emirates",
+   "aliases": [
+    "the United Arab Emirates",
+    "United Arab Emirates",
+    "UAE",
+    "the UAE"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Chennai",
+   "answer": "India",
+   "aliases": [
+    "India"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Ho Chi Minh City",
+   "answer": "Vietnam",
+   "aliases": [
+    "Vietnam"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Yokohama",
+   "answer": "Japan",
+   "aliases": [
+    "Japan"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Casablanca",
+   "answer": "Morocco",
+   "aliases": [
+    "Morocco"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Lagos",
+   "answer": "Nigeria",
+   "aliases": [
+    "Nigeria"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Alexandria",
+   "answer": "Egypt",
+   "aliases": [
+    "Egypt"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Johannesburg",
+   "answer": "South Africa",
+   "aliases": [
+    "South Africa"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Cape Town",
+   "answer": "South Africa",
+   "aliases": [
+    "South Africa"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Marrakech",
+   "answer": "Morocco",
+   "aliases": [
+    "Morocco"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Mombasa",
+   "answer": "Kenya",
+   "aliases": [
+    "Kenya"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Toronto",
+   "answer": "Canada",
+   "aliases": [
+    "Canada"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Vancouver",
+   "answer": "Canada",
+   "aliases": [
+    "Canada"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Montreal",
+   "answer": "Canada",
+   "aliases": [
+    "Canada"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Chicago",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Los Angeles",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "New York",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "San Francisco",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Houston",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Guadalajara",
+   "answer": "Mexico",
+   "aliases": [
+    "Mexico"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Monterrey",
+   "answer": "Mexico",
+   "aliases": [
+    "Mexico"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Cancún",
+   "answer": "Mexico",
+   "aliases": [
+    "Mexico"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "São Paulo",
+   "answer": "Brazil",
+   "aliases": [
+    "Brazil"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Rio de Janeiro",
+   "answer": "Brazil",
+   "aliases": [
+    "Brazil"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Medellín",
+   "answer": "Colombia",
+   "aliases": [
+    "Colombia"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Valparaíso",
+   "answer": "Chile",
+   "aliases": [
+    "Chile"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Guayaquil",
+   "answer": "Ecuador",
+   "aliases": [
+    "Ecuador"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Cusco",
+   "answer": "Peru",
+   "aliases": [
+    "Peru"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Rosario",
+   "answer": "Argentina",
+   "aliases": [
+    "Argentina"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Sydney",
+   "answer": "Australia",
+   "aliases": [
+    "Australia"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Melbourne",
+   "answer": "Australia",
+   "aliases": [
+    "Australia"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Brisbane",
+   "answer": "Australia",
+   "aliases": [
+    "Australia"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Perth",
+   "answer": "Australia",
+   "aliases": [
+    "Australia"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "city_country",
+   "subject": "Auckland",
+   "answer": "New Zealand",
+   "aliases": [
+    "New Zealand"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Eiffel Tower",
+   "answer": "Paris",
+   "aliases": [
+    "Paris"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Louvre",
+   "answer": "Paris",
+   "aliases": [
+    "Paris"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Notre-Dame",
+   "answer": "Paris",
+   "aliases": [
+    "Paris"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Arc de Triomphe",
+   "answer": "Paris",
+   "aliases": [
+    "Paris"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Colosseum",
+   "answer": "Rome",
+   "aliases": [
+    "Rome"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Trevi Fountain",
+   "answer": "Rome",
+   "aliases": [
+    "Rome"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Big Ben",
+   "answer": "London",
+   "aliases": [
+    "London"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Tower Bridge",
+   "answer": "London",
+   "aliases": [
+    "London"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Buckingham Palace",
+   "answer": "London",
+   "aliases": [
+    "London"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Tower of London",
+   "answer": "London",
+   "aliases": [
+    "London"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Sagrada Familia",
+   "answer": "Barcelona",
+   "aliases": [
+    "Barcelona"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Prado Museum",
+   "answer": "Madrid",
+   "aliases": [
+    "Madrid"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Alhambra",
+   "answer": "Granada",
+   "aliases": [
+    "Granada"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Brandenburg Gate",
+   "answer": "Berlin",
+   "aliases": [
+    "Berlin"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Leaning Tower of Pisa",
+   "answer": "Pisa",
+   "aliases": [
+    "Pisa"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Acropolis",
+   "answer": "Athens",
+   "aliases": [
+    "Athens"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Parthenon",
+   "answer": "Athens",
+   "aliases": [
+    "Athens"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Kremlin",
+   "answer": "Moscow",
+   "aliases": [
+    "Moscow"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Red Square",
+   "answer": "Moscow",
+   "aliases": [
+    "Moscow"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Hagia Sophia",
+   "answer": "Istanbul",
+   "aliases": [
+    "Istanbul"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Blue Mosque",
+   "answer": "Istanbul",
+   "aliases": [
+    "Istanbul"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Atomium",
+   "answer": "Brussels",
+   "aliases": [
+    "Brussels"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Charles Bridge",
+   "answer": "Prague",
+   "aliases": [
+    "Prague"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Anne Frank House",
+   "answer": "Amsterdam",
+   "aliases": [
+    "Amsterdam"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Rialto Bridge",
+   "answer": "Venice",
+   "aliases": [
+    "Venice"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Cologne Cathedral",
+   "answer": "Cologne",
+   "aliases": [
+    "Cologne",
+    "Köln"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Edinburgh Castle",
+   "answer": "Edinburgh",
+   "aliases": [
+    "Edinburgh"
+   ],
+   "group": "Europe"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Taj Mahal",
+   "answer": "Agra",
+   "aliases": [
+    "Agra"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Forbidden City",
+   "answer": "Beijing",
+   "aliases": [
+    "Beijing"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Tokyo Tower",
+   "answer": "Tokyo",
+   "aliases": [
+    "Tokyo"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Burj Khalifa",
+   "answer": "Dubai",
+   "aliases": [
+    "Dubai"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Petronas Towers",
+   "answer": "Kuala Lumpur",
+   "aliases": [
+    "Kuala Lumpur"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Marina Bay Sands",
+   "answer": "Singapore",
+   "aliases": [
+    "Singapore"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Gateway of India",
+   "answer": "Mumbai",
+   "aliases": [
+    "Mumbai"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Red Fort",
+   "answer": "Delhi",
+   "aliases": [
+    "Delhi",
+    "New Delhi"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Golden Temple",
+   "answer": "Amritsar",
+   "aliases": [
+    "Amritsar"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Kinkaku-ji",
+   "answer": "Kyoto",
+   "aliases": [
+    "Kyoto"
+   ],
+   "group": "Asia"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Great Pyramid",
+   "answer": "Giza",
+   "aliases": [
+    "Giza",
+    "Cairo"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Table Mountain",
+   "answer": "Cape Town",
+   "aliases": [
+    "Cape Town"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Hassan II Mosque",
+   "answer": "Casablanca",
+   "aliases": [
+    "Casablanca"
+   ],
+   "group": "Africa"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Statue of Liberty",
+   "answer": "New York City",
+   "aliases": [
+    "New York City",
+    "New York"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Empire State Building",
+   "answer": "New York City",
+   "aliases": [
+    "New York City",
+    "New York"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Times Square",
+   "answer": "New York City",
+   "aliases": [
+    "New York City",
+    "New York"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Golden Gate Bridge",
+   "answer": "San Francisco",
+   "aliases": [
+    "San Francisco"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Space Needle",
+   "answer": "Seattle",
+   "aliases": [
+    "Seattle"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Hollywood Sign",
+   "answer": "Los Angeles",
+   "aliases": [
+    "Los Angeles"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "White House",
+   "answer": "Washington, D.C.",
+   "aliases": [
+    "Washington, D.C.",
+    "Washington"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Lincoln Memorial",
+   "answer": "Washington, D.C.",
+   "aliases": [
+    "Washington, D.C.",
+    "Washington"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "CN Tower",
+   "answer": "Toronto",
+   "aliases": [
+    "Toronto"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Willis Tower",
+   "answer": "Chicago",
+   "aliases": [
+    "Chicago"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Alamo",
+   "answer": "San Antonio",
+   "aliases": [
+    "San Antonio"
+   ],
+   "group": "North America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Christ the Redeemer",
+   "answer": "Rio de Janeiro",
+   "aliases": [
+    "Rio de Janeiro",
+    "Rio"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Sugarloaf Mountain",
+   "answer": "Rio de Janeiro",
+   "aliases": [
+    "Rio de Janeiro",
+    "Rio"
+   ],
+   "group": "South America"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Sydney Opera House",
+   "answer": "Sydney",
+   "aliases": [
+    "Sydney"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Sydney Harbour Bridge",
+   "answer": "Sydney",
+   "aliases": [
+    "Sydney"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "landmark_city",
+   "subject": "Sky Tower",
+   "answer": "Auckland",
+   "aliases": [
+    "Auckland"
+   ],
+   "group": "Oceania"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Pride and Prejudice",
+   "answer": "Jane Austen",
+   "aliases": [
+    "Jane Austen",
+    "Austen"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Emma",
+   "answer": "Jane Austen",
+   "aliases": [
+    "Jane Austen",
+    "Austen"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Jane Eyre",
+   "answer": "Charlotte Brontë",
+   "aliases": [
+    "Charlotte Brontë",
+    "Brontë",
+    "Bronte",
+    "Charlotte Bronte"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Wuthering Heights",
+   "answer": "Emily Brontë",
+   "aliases": [
+    "Emily Brontë",
+    "Brontë",
+    "Bronte",
+    "Emily Bronte"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Great Expectations",
+   "answer": "Charles Dickens",
+   "aliases": [
+    "Charles Dickens",
+    "Dickens"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "A Tale of Two Cities",
+   "answer": "Charles Dickens",
+   "aliases": [
+    "Charles Dickens",
+    "Dickens"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Frankenstein",
+   "answer": "Mary Shelley",
+   "aliases": [
+    "Mary Shelley",
+    "Shelley"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Dracula",
+   "answer": "Bram Stoker",
+   "aliases": [
+    "Bram Stoker",
+    "Stoker"
+   ],
+   "group": "Irish"
+  },
+  {
+   "relation": "book_author",
+   "subject": "1984",
+   "answer": "George Orwell",
+   "aliases": [
+    "George Orwell",
+    "Orwell"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Animal Farm",
+   "answer": "George Orwell",
+   "aliases": [
+    "George Orwell",
+    "Orwell"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Brave New World",
+   "answer": "Aldous Huxley",
+   "aliases": [
+    "Aldous Huxley",
+    "Huxley"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Lord of the Flies",
+   "answer": "William Golding",
+   "aliases": [
+    "William Golding",
+    "Golding"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Hobbit",
+   "answer": "J. R. R. Tolkien",
+   "aliases": [
+    "J. R. R. Tolkien",
+    "Tolkien",
+    "J.R.R. Tolkien",
+    "JRR Tolkien",
+    "J. R. R Tolkien"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Alice's Adventures in Wonderland",
+   "answer": "Lewis Carroll",
+   "aliases": [
+    "Lewis Carroll",
+    "Carroll"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Robinson Crusoe",
+   "answer": "Daniel Defoe",
+   "aliases": [
+    "Daniel Defoe",
+    "Defoe"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Gulliver's Travels",
+   "answer": "Jonathan Swift",
+   "aliases": [
+    "Jonathan Swift",
+    "Swift"
+   ],
+   "group": "Irish"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Picture of Dorian Gray",
+   "answer": "Oscar Wilde",
+   "aliases": [
+    "Oscar Wilde",
+    "Wilde"
+   ],
+   "group": "Irish"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Ulysses",
+   "answer": "James Joyce",
+   "aliases": [
+    "James Joyce",
+    "Joyce"
+   ],
+   "group": "Irish"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Treasure Island",
+   "answer": "Robert Louis Stevenson",
+   "aliases": [
+    "Robert Louis Stevenson",
+    "Stevenson"
+   ],
+   "group": "Scottish"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Time Machine",
+   "answer": "H. G. Wells",
+   "aliases": [
+    "H. G. Wells",
+    "Wells",
+    "H.G. Wells",
+    "HG Wells"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The War of the Worlds",
+   "answer": "H. G. Wells",
+   "aliases": [
+    "H. G. Wells",
+    "Wells",
+    "H.G. Wells",
+    "HG Wells"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Rebecca",
+   "answer": "Daphne du Maurier",
+   "aliases": [
+    "Daphne du Maurier",
+    "du Maurier",
+    "Du Maurier"
+   ],
+   "group": "English"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Moby-Dick",
+   "answer": "Herman Melville",
+   "aliases": [
+    "Herman Melville",
+    "Melville"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Great Gatsby",
+   "answer": "F. Scott Fitzgerald",
+   "aliases": [
+    "F. Scott Fitzgerald",
+    "Fitzgerald",
+    "F.Scott Fitzgerald",
+    "Scott Fitzgerald"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "To Kill a Mockingbird",
+   "answer": "Harper Lee",
+   "aliases": [
+    "Harper Lee",
+    "Lee"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Catcher in the Rye",
+   "answer": "J. D. Salinger",
+   "aliases": [
+    "J. D. Salinger",
+    "Salinger",
+    "J.D. Salinger",
+    "JD Salinger"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Adventures of Tom Sawyer",
+   "answer": "Mark Twain",
+   "aliases": [
+    "Mark Twain",
+    "Twain"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Scarlet Letter",
+   "answer": "Nathaniel Hawthorne",
+   "aliases": [
+    "Nathaniel Hawthorne",
+    "Hawthorne"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Little Women",
+   "answer": "Louisa May Alcott",
+   "aliases": [
+    "Louisa May Alcott",
+    "Alcott"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Grapes of Wrath",
+   "answer": "John Steinbeck",
+   "aliases": [
+    "John Steinbeck",
+    "Steinbeck"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Of Mice and Men",
+   "answer": "John Steinbeck",
+   "aliases": [
+    "John Steinbeck",
+    "Steinbeck"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Old Man and the Sea",
+   "answer": "Ernest Hemingway",
+   "aliases": [
+    "Ernest Hemingway",
+    "Hemingway"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Fahrenheit 451",
+   "answer": "Ray Bradbury",
+   "aliases": [
+    "Ray Bradbury",
+    "Bradbury"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Catch-22",
+   "answer": "Joseph Heller",
+   "aliases": [
+    "Joseph Heller",
+    "Heller"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Beloved",
+   "answer": "Toni Morrison",
+   "aliases": [
+    "Toni Morrison",
+    "Morrison"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Uncle Tom's Cabin",
+   "answer": "Harriet Beecher Stowe",
+   "aliases": [
+    "Harriet Beecher Stowe",
+    "Stowe"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Call of the Wild",
+   "answer": "Jack London",
+   "aliases": [
+    "Jack London",
+    "London"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Slaughterhouse-Five",
+   "answer": "Kurt Vonnegut",
+   "aliases": [
+    "Kurt Vonnegut",
+    "Vonnegut"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Charlotte's Web",
+   "answer": "E. B. White",
+   "aliases": [
+    "E. B. White",
+    "White",
+    "E.B. White",
+    "EB White"
+   ],
+   "group": "American"
+  },
+  {
+   "relation": "book_author",
+   "subject": "War and Peace",
+   "answer": "Leo Tolstoy",
+   "aliases": [
+    "Leo Tolstoy",
+    "Tolstoy",
+    "Lev Tolstoy"
+   ],
+   "group": "Russian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Anna Karenina",
+   "answer": "Leo Tolstoy",
+   "aliases": [
+    "Leo Tolstoy",
+    "Tolstoy",
+    "Lev Tolstoy"
+   ],
+   "group": "Russian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Crime and Punishment",
+   "answer": "Fyodor Dostoevsky",
+   "aliases": [
+    "Fyodor Dostoevsky",
+    "Dostoevsky",
+    "Dostoyevsky",
+    "Fyodor Dostoyevsky",
+    "Fyodor Dostoevski"
+   ],
+   "group": "Russian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Brothers Karamazov",
+   "answer": "Fyodor Dostoevsky",
+   "aliases": [
+    "Fyodor Dostoevsky",
+    "Dostoevsky",
+    "Dostoyevsky",
+    "Fyodor Dostoyevsky",
+    "Fyodor Dostoevski"
+   ],
+   "group": "Russian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Master and Margarita",
+   "answer": "Mikhail Bulgakov",
+   "aliases": [
+    "Mikhail Bulgakov",
+    "Bulgakov"
+   ],
+   "group": "Russian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Doctor Zhivago",
+   "answer": "Boris Pasternak",
+   "aliases": [
+    "Boris Pasternak",
+    "Pasternak"
+   ],
+   "group": "Russian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Lolita",
+   "answer": "Vladimir Nabokov",
+   "aliases": [
+    "Vladimir Nabokov",
+    "Nabokov"
+   ],
+   "group": "Russian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Les Misérables",
+   "answer": "Victor Hugo",
+   "aliases": [
+    "Victor Hugo",
+    "Hugo"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Hunchback of Notre-Dame",
+   "answer": "Victor Hugo",
+   "aliases": [
+    "Victor Hugo",
+    "Hugo"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Count of Monte Cristo",
+   "answer": "Alexandre Dumas",
+   "aliases": [
+    "Alexandre Dumas",
+    "Dumas"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Three Musketeers",
+   "answer": "Alexandre Dumas",
+   "aliases": [
+    "Alexandre Dumas",
+    "Dumas"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Madame Bovary",
+   "answer": "Gustave Flaubert",
+   "aliases": [
+    "Gustave Flaubert",
+    "Flaubert"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Stranger",
+   "answer": "Albert Camus",
+   "aliases": [
+    "Albert Camus",
+    "Camus"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Plague",
+   "answer": "Albert Camus",
+   "aliases": [
+    "Albert Camus",
+    "Camus"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Little Prince",
+   "answer": "Antoine de Saint-Exupéry",
+   "aliases": [
+    "Antoine de Saint-Exupéry",
+    "Saint-Exupéry",
+    "Saint-Exupery",
+    "Antoine de Saint-Exupery"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Around the World in Eighty Days",
+   "answer": "Jules Verne",
+   "aliases": [
+    "Jules Verne",
+    "Verne"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Twenty Thousand Leagues Under the Sea",
+   "answer": "Jules Verne",
+   "aliases": [
+    "Jules Verne",
+    "Verne"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Germinal",
+   "answer": "Émile Zola",
+   "aliases": [
+    "Émile Zola",
+    "Zola",
+    "Emile Zola"
+   ],
+   "group": "French"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Don Quixote",
+   "answer": "Miguel de Cervantes",
+   "aliases": [
+    "Miguel de Cervantes",
+    "Cervantes"
+   ],
+   "group": "Spanish"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Shadow of the Wind",
+   "answer": "Carlos Ruiz Zafón",
+   "aliases": [
+    "Carlos Ruiz Zafón",
+    "Ruiz Zafón",
+    "Zafón",
+    "Carlos Ruiz Zafon",
+    "Zafon"
+   ],
+   "group": "Spanish"
+  },
+  {
+   "relation": "book_author",
+   "subject": "One Hundred Years of Solitude",
+   "answer": "Gabriel García Márquez",
+   "aliases": [
+    "Gabriel García Márquez",
+    "García Márquez",
+    "Garcia Marquez",
+    "Gabriel Garcia Marquez",
+    "Márquez",
+    "Marquez"
+   ],
+   "group": "Colombian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Love in the Time of Cholera",
+   "answer": "Gabriel García Márquez",
+   "aliases": [
+    "Gabriel García Márquez",
+    "García Márquez",
+    "Garcia Marquez",
+    "Gabriel Garcia Marquez",
+    "Márquez",
+    "Marquez"
+   ],
+   "group": "Colombian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Magic Mountain",
+   "answer": "Thomas Mann",
+   "aliases": [
+    "Thomas Mann",
+    "Mann"
+   ],
+   "group": "German"
+  },
+  {
+   "relation": "book_author",
+   "subject": "All Quiet on the Western Front",
+   "answer": "Erich Maria Remarque",
+   "aliases": [
+    "Erich Maria Remarque",
+    "Remarque"
+   ],
+   "group": "German"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Siddhartha",
+   "answer": "Hermann Hesse",
+   "aliases": [
+    "Hermann Hesse",
+    "Hesse"
+   ],
+   "group": "German"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Sorrows of Young Werther",
+   "answer": "Johann Wolfgang von Goethe",
+   "aliases": [
+    "Johann Wolfgang von Goethe",
+    "Goethe"
+   ],
+   "group": "German"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Name of the Rose",
+   "answer": "Umberto Eco",
+   "aliases": [
+    "Umberto Eco",
+    "Eco"
+   ],
+   "group": "Italian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Adventures of Pinocchio",
+   "answer": "Carlo Collodi",
+   "aliases": [
+    "Carlo Collodi",
+    "Collodi"
+   ],
+   "group": "Italian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Things Fall Apart",
+   "answer": "Chinua Achebe",
+   "aliases": [
+    "Chinua Achebe",
+    "Achebe"
+   ],
+   "group": "Nigerian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Alchemist",
+   "answer": "Paulo Coelho",
+   "aliases": [
+    "Paulo Coelho",
+    "Coelho"
+   ],
+   "group": "Brazilian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Life of Pi",
+   "answer": "Yann Martel",
+   "aliases": [
+    "Yann Martel",
+    "Martel"
+   ],
+   "group": "Canadian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "The Handmaid's Tale",
+   "answer": "Margaret Atwood",
+   "aliases": [
+    "Margaret Atwood",
+    "Atwood"
+   ],
+   "group": "Canadian"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Norwegian Wood",
+   "answer": "Haruki Murakami",
+   "aliases": [
+    "Haruki Murakami",
+    "Murakami"
+   ],
+   "group": "Japanese"
+  },
+  {
+   "relation": "book_author",
+   "subject": "Heidi",
+   "answer": "Johanna Spyri",
+   "aliases": [
+    "Johanna Spyri",
+    "Spyri"
+   ],
+   "group": "Swiss"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Mona Lisa",
+   "answer": "Leonardo da Vinci",
+   "aliases": [
+    "Leonardo da Vinci",
+    "Leonardo",
+    "da Vinci"
+   ],
+   "group": "Renaissance"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Last Supper",
+   "answer": "Leonardo da Vinci",
+   "aliases": [
+    "Leonardo da Vinci",
+    "Leonardo",
+    "da Vinci"
+   ],
+   "group": "Renaissance"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Birth of Venus",
+   "answer": "Sandro Botticelli",
+   "aliases": [
+    "Sandro Botticelli",
+    "Botticelli"
+   ],
+   "group": "Renaissance"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The School of Athens",
+   "answer": "Raphael",
+   "aliases": [
+    "Raphael",
+    "Raffaello"
+   ],
+   "group": "Renaissance"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Creation of Adam",
+   "answer": "Michelangelo",
+   "aliases": [
+    "Michelangelo",
+    "Michelangelo Buonarroti"
+   ],
+   "group": "Renaissance"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Arnolfini Portrait",
+   "answer": "Jan van Eyck",
+   "aliases": [
+    "Jan van Eyck",
+    "van Eyck"
+   ],
+   "group": "Renaissance"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Garden of Earthly Delights",
+   "answer": "Hieronymus Bosch",
+   "aliases": [
+    "Hieronymus Bosch",
+    "Bosch"
+   ],
+   "group": "Renaissance"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Girl with a Pearl Earring",
+   "answer": "Johannes Vermeer",
+   "aliases": [
+    "Johannes Vermeer",
+    "Vermeer",
+    "Jan Vermeer"
+   ],
+   "group": "Baroque"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Night Watch",
+   "answer": "Rembrandt",
+   "aliases": [
+    "Rembrandt",
+    "Rembrandt van Rijn",
+    "Rembrandt Harmenszoon van Rijn"
+   ],
+   "group": "Baroque"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Las Meninas",
+   "answer": "Diego Velázquez",
+   "aliases": [
+    "Diego Velázquez",
+    "Velázquez",
+    "Velazquez",
+    "Diego Velazquez"
+   ],
+   "group": "Baroque"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Calling of Saint Matthew",
+   "answer": "Caravaggio",
+   "aliases": [
+    "Caravaggio",
+    "Michelangelo Merisi da Caravaggio"
+   ],
+   "group": "Baroque"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Third of May 1808",
+   "answer": "Francisco Goya",
+   "aliases": [
+    "Francisco Goya",
+    "Goya",
+    "Francisco de Goya"
+   ],
+   "group": "Romanticism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Liberty Leading the People",
+   "answer": "Eugène Delacroix",
+   "aliases": [
+    "Eugène Delacroix",
+    "Delacroix",
+    "Eugene Delacroix"
+   ],
+   "group": "Romanticism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Raft of the Medusa",
+   "answer": "Théodore Géricault",
+   "aliases": [
+    "Théodore Géricault",
+    "Géricault",
+    "Gericault",
+    "Theodore Gericault"
+   ],
+   "group": "Romanticism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Wanderer above the Sea of Fog",
+   "answer": "Caspar David Friedrich",
+   "aliases": [
+    "Caspar David Friedrich",
+    "Friedrich"
+   ],
+   "group": "Romanticism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Hay Wain",
+   "answer": "John Constable",
+   "aliases": [
+    "John Constable",
+    "Constable"
+   ],
+   "group": "Romanticism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Starry Night",
+   "answer": "Vincent van Gogh",
+   "aliases": [
+    "Vincent van Gogh",
+    "van Gogh",
+    "Vincent"
+   ],
+   "group": "Impressionism/Post-Impressionism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Sunflowers",
+   "answer": "Vincent van Gogh",
+   "aliases": [
+    "Vincent van Gogh",
+    "van Gogh",
+    "Vincent"
+   ],
+   "group": "Impressionism/Post-Impressionism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Impression, Sunrise",
+   "answer": "Claude Monet",
+   "aliases": [
+    "Claude Monet",
+    "Monet"
+   ],
+   "group": "Impressionism/Post-Impressionism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Water Lilies",
+   "answer": "Claude Monet",
+   "aliases": [
+    "Claude Monet",
+    "Monet"
+   ],
+   "group": "Impressionism/Post-Impressionism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Luncheon of the Boating Party",
+   "answer": "Pierre-Auguste Renoir",
+   "aliases": [
+    "Pierre-Auguste Renoir",
+    "Renoir",
+    "Auguste Renoir"
+   ],
+   "group": "Impressionism/Post-Impressionism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Card Players",
+   "answer": "Paul Cézanne",
+   "aliases": [
+    "Paul Cézanne",
+    "Cézanne",
+    "Cezanne",
+    "Paul Cezanne"
+   ],
+   "group": "Impressionism/Post-Impressionism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "A Sunday Afternoon on the Island of La Grande Jatte",
+   "answer": "Georges Seurat",
+   "aliases": [
+    "Georges Seurat",
+    "Seurat"
+   ],
+   "group": "Impressionism/Post-Impressionism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Olympia",
+   "answer": "Édouard Manet",
+   "aliases": [
+    "Édouard Manet",
+    "Manet",
+    "Edouard Manet"
+   ],
+   "group": "Impressionism/Post-Impressionism"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Scream",
+   "answer": "Edvard Munch",
+   "aliases": [
+    "Edvard Munch",
+    "Munch"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Kiss",
+   "answer": "Gustav Klimt",
+   "aliases": [
+    "Gustav Klimt",
+    "Klimt"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Guernica",
+   "answer": "Pablo Picasso",
+   "aliases": [
+    "Pablo Picasso",
+    "Picasso"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Les Demoiselles d'Avignon",
+   "answer": "Pablo Picasso",
+   "aliases": [
+    "Pablo Picasso",
+    "Picasso"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Persistence of Memory",
+   "answer": "Salvador Dalí",
+   "aliases": [
+    "Salvador Dalí",
+    "Dalí",
+    "Dali",
+    "Salvador Dali"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Son of Man",
+   "answer": "René Magritte",
+   "aliases": [
+    "René Magritte",
+    "Magritte",
+    "Rene Magritte"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "American Gothic",
+   "answer": "Grant Wood",
+   "aliases": [
+    "Grant Wood",
+    "Wood"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Nighthawks",
+   "answer": "Edward Hopper",
+   "aliases": [
+    "Edward Hopper",
+    "Hopper"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "Campbell's Soup Cans",
+   "answer": "Andy Warhol",
+   "aliases": [
+    "Andy Warhol",
+    "Warhol"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Two Fridas",
+   "answer": "Frida Kahlo",
+   "aliases": [
+    "Frida Kahlo",
+    "Kahlo"
+   ],
+   "group": "Modern"
+  },
+  {
+   "relation": "painting_painter",
+   "subject": "The Great Wave off Kanagawa",
+   "answer": "Hokusai",
+   "aliases": [
+    "Hokusai",
+    "Katsushika Hokusai"
+   ],
+   "group": "Ukiyo-e"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "gold",
+   "answer": "Au",
+   "aliases": [
+    "Au"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "silver",
+   "answer": "Ag",
+   "aliases": [
+    "Ag"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "iron",
+   "answer": "Fe",
+   "aliases": [
+    "Fe"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "copper",
+   "answer": "Cu",
+   "aliases": [
+    "Cu"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "lead",
+   "answer": "Pb",
+   "aliases": [
+    "Pb"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "tin",
+   "answer": "Sn",
+   "aliases": [
+    "Sn"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "mercury",
+   "answer": "Hg",
+   "aliases": [
+    "Hg"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "sodium",
+   "answer": "Na",
+   "aliases": [
+    "Na"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "potassium",
+   "answer": "K",
+   "aliases": [
+    "K"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "calcium",
+   "answer": "Ca",
+   "aliases": [
+    "Ca"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "magnesium",
+   "answer": "Mg",
+   "aliases": [
+    "Mg"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "aluminum",
+   "answer": "Al",
+   "aliases": [
+    "Al"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "zinc",
+   "answer": "Zn",
+   "aliases": [
+    "Zn"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "nickel",
+   "answer": "Ni",
+   "aliases": [
+    "Ni"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "platinum",
+   "answer": "Pt",
+   "aliases": [
+    "Pt"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "tungsten",
+   "answer": "W",
+   "aliases": [
+    "W"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "titanium",
+   "answer": "Ti",
+   "aliases": [
+    "Ti"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "uranium",
+   "answer": "U",
+   "aliases": [
+    "U"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "lithium",
+   "answer": "Li",
+   "aliases": [
+    "Li"
+   ],
+   "group": "metal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "hydrogen",
+   "answer": "H",
+   "aliases": [
+    "H"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "carbon",
+   "answer": "C",
+   "aliases": [
+    "C"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "nitrogen",
+   "answer": "N",
+   "aliases": [
+    "N"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "oxygen",
+   "answer": "O",
+   "aliases": [
+    "O"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "sulfur",
+   "answer": "S",
+   "aliases": [
+    "S"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "phosphorus",
+   "answer": "P",
+   "aliases": [
+    "P"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "chlorine",
+   "answer": "Cl",
+   "aliases": [
+    "Cl"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "fluorine",
+   "answer": "F",
+   "aliases": [
+    "F"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "iodine",
+   "answer": "I",
+   "aliases": [
+    "I"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "bromine",
+   "answer": "Br",
+   "aliases": [
+    "Br"
+   ],
+   "group": "nonmetal"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "helium",
+   "answer": "He",
+   "aliases": [
+    "He"
+   ],
+   "group": "noble gas"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "neon",
+   "answer": "Ne",
+   "aliases": [
+    "Ne"
+   ],
+   "group": "noble gas"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "argon",
+   "answer": "Ar",
+   "aliases": [
+    "Ar"
+   ],
+   "group": "noble gas"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "krypton",
+   "answer": "Kr",
+   "aliases": [
+    "Kr"
+   ],
+   "group": "noble gas"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "xenon",
+   "answer": "Xe",
+   "aliases": [
+    "Xe"
+   ],
+   "group": "noble gas"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "radon",
+   "answer": "Rn",
+   "aliases": [
+    "Rn"
+   ],
+   "group": "noble gas"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "silicon",
+   "answer": "Si",
+   "aliases": [
+    "Si"
+   ],
+   "group": "metalloid"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "boron",
+   "answer": "B",
+   "aliases": [
+    "B"
+   ],
+   "group": "metalloid"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "arsenic",
+   "answer": "As",
+   "aliases": [
+    "As"
+   ],
+   "group": "metalloid"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "antimony",
+   "answer": "Sb",
+   "aliases": [
+    "Sb"
+   ],
+   "group": "metalloid"
+  },
+  {
+   "relation": "element_symbol",
+   "subject": "germanium",
+   "answer": "Ge",
+   "aliases": [
+    "Ge"
+   ],
+   "group": "metalloid"
+  },
+  {
+   "relation": "product_company",
+   "subject": "iPhone",
+   "answer": "Apple",
+   "aliases": [
+    "Apple"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "iPad",
+   "answer": "Apple",
+   "aliases": [
+    "Apple"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "MacBook",
+   "answer": "Apple",
+   "aliases": [
+    "Apple"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "AirPods",
+   "answer": "Apple",
+   "aliases": [
+    "Apple"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Windows",
+   "answer": "Microsoft",
+   "aliases": [
+    "Microsoft"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Xbox",
+   "answer": "Microsoft",
+   "aliases": [
+    "Microsoft"
+   ],
+   "group": "games"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Excel",
+   "answer": "Microsoft",
+   "aliases": [
+    "Microsoft"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "PlayStation",
+   "answer": "Sony",
+   "aliases": [
+    "Sony"
+   ],
+   "group": "games"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Walkman",
+   "answer": "Sony",
+   "aliases": [
+    "Sony"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Galaxy S",
+   "answer": "Samsung",
+   "aliases": [
+    "Samsung",
+    "Samsung Electronics"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Kindle",
+   "answer": "Amazon",
+   "aliases": [
+    "Amazon",
+    "Amazon.com"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Alexa",
+   "answer": "Amazon",
+   "aliases": [
+    "Amazon",
+    "Amazon.com"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Chrome",
+   "answer": "Google",
+   "aliases": [
+    "Google",
+    "Alphabet"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Android",
+   "answer": "Google",
+   "aliases": [
+    "Google",
+    "Alphabet"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Gmail",
+   "answer": "Google",
+   "aliases": [
+    "Google",
+    "Alphabet"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Photoshop",
+   "answer": "Adobe",
+   "aliases": [
+    "Adobe"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Instagram",
+   "answer": "Meta",
+   "aliases": [
+    "Meta",
+    "Facebook"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "ThinkPad",
+   "answer": "Lenovo",
+   "aliases": [
+    "Lenovo"
+   ],
+   "group": "tech"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Model S",
+   "answer": "Tesla",
+   "aliases": [
+    "Tesla"
+   ],
+   "group": "cars"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Mustang",
+   "answer": "Ford",
+   "aliases": [
+    "Ford"
+   ],
+   "group": "cars"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Corolla",
+   "answer": "Toyota",
+   "aliases": [
+    "Toyota"
+   ],
+   "group": "cars"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Prius",
+   "answer": "Toyota",
+   "aliases": [
+    "Toyota"
+   ],
+   "group": "cars"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Golf",
+   "answer": "Volkswagen",
+   "aliases": [
+    "Volkswagen",
+    "VW"
+   ],
+   "group": "cars"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Civic",
+   "answer": "Honda",
+   "aliases": [
+    "Honda"
+   ],
+   "group": "cars"
+  },
+  {
+   "relation": "product_company",
+   "subject": "911",
+   "answer": "Porsche",
+   "aliases": [
+    "Porsche"
+   ],
+   "group": "cars"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Wrangler",
+   "answer": "Jeep",
+   "aliases": [
+    "Jeep"
+   ],
+   "group": "cars"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Big Mac",
+   "answer": "McDonald's",
+   "aliases": [
+    "McDonald's",
+    "McDonalds"
+   ],
+   "group": "food"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Whopper",
+   "answer": "Burger King",
+   "aliases": [
+    "Burger King"
+   ],
+   "group": "food"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Nutella",
+   "answer": "Ferrero",
+   "aliases": [
+    "Ferrero"
+   ],
+   "group": "food"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Pringles",
+   "answer": "Kellogg's",
+   "aliases": [
+    "Kellogg's",
+    "Kellogg",
+    "Kelloggs"
+   ],
+   "group": "food"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Super Mario",
+   "answer": "Nintendo",
+   "aliases": [
+    "Nintendo"
+   ],
+   "group": "games"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Game Boy",
+   "answer": "Nintendo",
+   "aliases": [
+    "Nintendo"
+   ],
+   "group": "games"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Switch",
+   "answer": "Nintendo",
+   "aliases": [
+    "Nintendo"
+   ],
+   "group": "games"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Sonic the Hedgehog",
+   "answer": "Sega",
+   "aliases": [
+    "Sega"
+   ],
+   "group": "games"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Dreamcast",
+   "answer": "Sega",
+   "aliases": [
+    "Sega"
+   ],
+   "group": "games"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Air Jordan",
+   "answer": "Nike",
+   "aliases": [
+    "Nike"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Stan Smith",
+   "answer": "Adidas",
+   "aliases": [
+    "Adidas"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Boeing 747",
+   "answer": "Boeing",
+   "aliases": [
+    "Boeing"
+   ],
+   "group": "aviation"
+  },
+  {
+   "relation": "product_company",
+   "subject": "A380",
+   "answer": "Airbus",
+   "aliases": [
+    "Airbus"
+   ],
+   "group": "aviation"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Roomba",
+   "answer": "iRobot",
+   "aliases": [
+    "iRobot"
+   ],
+   "group": "consumer"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Post-it",
+   "answer": "3M",
+   "aliases": [
+    "3M"
+   ],
+   "group": "consumer"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Kleenex",
+   "answer": "Kimberly-Clark",
+   "aliases": [
+    "Kimberly-Clark"
+   ],
+   "group": "consumer"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Band-Aid",
+   "answer": "Johnson & Johnson",
+   "aliases": [
+    "Johnson & Johnson",
+    "Johnson and Johnson",
+    "J&J"
+   ],
+   "group": "consumer"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Tide",
+   "answer": "Procter & Gamble",
+   "aliases": [
+    "Procter & Gamble",
+    "Procter and Gamble",
+    "P&G"
+   ],
+   "group": "consumer"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Pampers",
+   "answer": "Procter & Gamble",
+   "aliases": [
+    "Procter & Gamble",
+    "Procter and Gamble",
+    "P&G"
+   ],
+   "group": "consumer"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Polaroid",
+   "answer": "Polaroid",
+   "aliases": [
+    "Polaroid"
+   ],
+   "group": "consumer"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Viagra",
+   "answer": "Pfizer",
+   "aliases": [
+    "Pfizer"
+   ],
+   "group": "pharma"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Aspirin",
+   "answer": "Bayer",
+   "aliases": [
+    "Bayer"
+   ],
+   "group": "pharma"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Tylenol",
+   "answer": "Johnson & Johnson",
+   "aliases": [
+    "Johnson & Johnson",
+    "Johnson and Johnson",
+    "J&J"
+   ],
+   "group": "pharma"
+  },
+  {
+   "relation": "product_company",
+   "subject": "Lego Technic",
+   "answer": "Lego",
+   "aliases": [
+    "Lego",
+    "The Lego Group",
+    "LEGO"
+   ],
+   "group": "consumer"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Albert Einstein",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Isaac Newton",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Charles Darwin",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Marie Curie",
+   "answer": "Poland",
+   "aliases": [
+    "Poland"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Galileo Galilei",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Stephen Hawking",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Louis Pasteur",
+   "answer": "France",
+   "aliases": [
+    "France"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Thomas Edison",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Alan Turing",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Nicolaus Copernicus",
+   "answer": "Poland",
+   "aliases": [
+    "Poland"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Johannes Kepler",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Max Planck",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Michael Faraday",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Alfred Nobel",
+   "answer": "Sweden",
+   "aliases": [
+    "Sweden"
+   ],
+   "group": "science"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Wolfgang Amadeus Mozart",
+   "answer": "Austria",
+   "aliases": [
+    "Austria"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Ludwig van Beethoven",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Johann Sebastian Bach",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Frédéric Chopin",
+   "answer": "Poland",
+   "aliases": [
+    "Poland"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Antonio Vivaldi",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Giuseppe Verdi",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Pyotr Ilyich Tchaikovsky",
+   "answer": "Russia",
+   "aliases": [
+    "Russia",
+    "the Russian Federation"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Elvis Presley",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "John Lennon",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Bob Marley",
+   "answer": "Jamaica",
+   "aliases": [
+    "Jamaica"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Louis Armstrong",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Shakira",
+   "answer": "Colombia",
+   "aliases": [
+    "Colombia"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Edvard Grieg",
+   "answer": "Norway",
+   "aliases": [
+    "Norway"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Antonín Dvořák",
+   "answer": "the Czech Republic",
+   "aliases": [
+    "the Czech Republic",
+    "Czech Republic",
+    "Czechia"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Jean Sibelius",
+   "answer": "Finland",
+   "aliases": [
+    "Finland"
+   ],
+   "group": "music"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Frida Kahlo",
+   "answer": "Mexico",
+   "aliases": [
+    "Mexico"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Pablo Picasso",
+   "answer": "Spain",
+   "aliases": [
+    "Spain"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Salvador Dalí",
+   "answer": "Spain",
+   "aliases": [
+    "Spain"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Vincent van Gogh",
+   "answer": "the Netherlands",
+   "aliases": [
+    "the Netherlands",
+    "Netherlands",
+    "Holland"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Claude Monet",
+   "answer": "France",
+   "aliases": [
+    "France"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Leonardo da Vinci",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Edvard Munch",
+   "answer": "Norway",
+   "aliases": [
+    "Norway"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Andy Warhol",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Gustav Klimt",
+   "answer": "Austria",
+   "aliases": [
+    "Austria"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Katsushika Hokusai",
+   "answer": "Japan",
+   "aliases": [
+    "Japan"
+   ],
+   "group": "art"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Winston Churchill",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Abraham Lincoln",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Nelson Mandela",
+   "answer": "South Africa",
+   "aliases": [
+    "South Africa"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Mahatma Gandhi",
+   "answer": "India",
+   "aliases": [
+    "India"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Simón Bolívar",
+   "answer": "Venezuela",
+   "aliases": [
+    "Venezuela"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Fidel Castro",
+   "answer": "Cuba",
+   "aliases": [
+    "Cuba"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Vladimir Lenin",
+   "answer": "Russia",
+   "aliases": [
+    "Russia",
+    "the Russian Federation"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Mao Zedong",
+   "answer": "China",
+   "aliases": [
+    "China"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Ho Chi Minh",
+   "answer": "Vietnam",
+   "aliases": [
+    "Vietnam"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Charles de Gaulle",
+   "answer": "France",
+   "aliases": [
+    "France"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Che Guevara",
+   "answer": "Argentina",
+   "aliases": [
+    "Argentina"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Angela Merkel",
+   "answer": "Germany",
+   "aliases": [
+    "Germany"
+   ],
+   "group": "politics"
+  },
+  {
+   "relation": "person_country",
+   "subject": "William Shakespeare",
+   "answer": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "the United Kingdom",
+    "UK",
+    "the UK",
+    "England",
+    "Britain",
+    "Great Britain",
+    "Scotland",
+    "Wales"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Leo Tolstoy",
+   "answer": "Russia",
+   "aliases": [
+    "Russia",
+    "the Russian Federation"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Mark Twain",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Gabriel García Márquez",
+   "answer": "Colombia",
+   "aliases": [
+    "Colombia"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Pablo Neruda",
+   "answer": "Chile",
+   "aliases": [
+    "Chile"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Miguel de Cervantes",
+   "answer": "Spain",
+   "aliases": [
+    "Spain"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Hans Christian Andersen",
+   "answer": "Denmark",
+   "aliases": [
+    "Denmark"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Dante Alighieri",
+   "answer": "Italy",
+   "aliases": [
+    "Italy"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Oscar Wilde",
+   "answer": "Ireland",
+   "aliases": [
+    "Ireland",
+    "the Republic of Ireland"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Haruki Murakami",
+   "answer": "Japan",
+   "aliases": [
+    "Japan"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Astrid Lindgren",
+   "answer": "Sweden",
+   "aliases": [
+    "Sweden"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Jorge Luis Borges",
+   "answer": "Argentina",
+   "aliases": [
+    "Argentina"
+   ],
+   "group": "literature"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Lionel Messi",
+   "answer": "Argentina",
+   "aliases": [
+    "Argentina"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Cristiano Ronaldo",
+   "answer": "Portugal",
+   "aliases": [
+    "Portugal"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Pelé",
+   "answer": "Brazil",
+   "aliases": [
+    "Brazil"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Michael Jordan",
+   "answer": "United States",
+   "aliases": [
+    "United States",
+    "the United States",
+    "USA",
+    "the USA",
+    "US",
+    "the US",
+    "America"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Usain Bolt",
+   "answer": "Jamaica",
+   "aliases": [
+    "Jamaica"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Roger Federer",
+   "answer": "Switzerland",
+   "aliases": [
+    "Switzerland"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Rafael Nadal",
+   "answer": "Spain",
+   "aliases": [
+    "Spain"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Novak Djokovic",
+   "answer": "Serbia",
+   "aliases": [
+    "Serbia"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Zinedine Zidane",
+   "answer": "France",
+   "aliases": [
+    "France"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Johan Cruyff",
+   "answer": "the Netherlands",
+   "aliases": [
+    "the Netherlands",
+    "Netherlands",
+    "Holland"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Wayne Gretzky",
+   "answer": "Canada",
+   "aliases": [
+    "Canada"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Mohamed Salah",
+   "answer": "Egypt",
+   "aliases": [
+    "Egypt"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Nadia Comăneci",
+   "answer": "Romania",
+   "aliases": [
+    "Romania"
+   ],
+   "group": "sports"
+  },
+  {
+   "relation": "person_country",
+   "subject": "Eliud Kipchoge",
+   "answer": "Kenya",
+   "aliases": [
+    "Kenya"
+   ],
+   "group": "sports"
+  }
+ ]
+}
