@@ -86,6 +86,20 @@ header.hero { display: grid; gap: 22px; }
 .choice b { color: var(--ink); font-size: 0.95rem; }
 .choice[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .verdict { font: 0.9rem var(--f-ui); color: var(--ink-2); min-height: 1.4em; }
+/* The opening example: three steps read left to right (top to bottom on phones). */
+.steps { display: grid; gap: 12px; }
+.step { display: grid; gap: 10px; align-content: start; font: 0.92rem/1.5 var(--f-ui); color: var(--ink-2); }
+.step p { margin: 0; }
+.step h3 { font: 700 1.05rem var(--f-ui); color: var(--ink); display: flex; gap: 10px; align-items: baseline; }
+.step h3 .n { font: 800 1.5rem/1 var(--f-display); color: var(--ink-3); }
+.step .prompt { font-size: 0.95rem; padding: 12px 14px; }
+.steps .arrow { font: 1.5rem/1 var(--f-ui); color: var(--ink-3); justify-self: start; padding-left: 8px; transform: rotate(90deg); }
+@media (min-width: 900px) {
+  .steps { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 10px; }
+  .step { grid-row: 1 / span 3; grid-template-rows: subgrid; }
+  .steps .arrow { grid-row: 2; align-self: center; transform: none; padding: 0; }
+}
+.hookfoot { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
 .ok { color: var(--good); font-weight: 700; } .no { color: var(--ink-3); font-weight: 700; }
 button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -137,11 +151,13 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <p class="lede">Three language models, trained by three different labs, never saw each other. We take one model's idea of a word, turn it by one fixed rotation, and hand it to another model. The other model understands it.</p>
 </header>
 
-<section class="wide hook card" aria-label="Try it">
-  <div class="row" style="justify-content: space-between;"><span class="kicker">Try it</span><div class="pills" id="hookPills"></div></div>
-  <div class="prompt" id="hookPrompt"></div>
-  <div class="choices" id="hookChoices"></div>
-  <div class="verdict" id="hookVerdict"></div>
+<section class="wide hook card" aria-label="The trick in one example">
+  <span class="kicker">The trick, in one example</span>
+  <div class="steps" id="hookSteps"></div>
+  <div class="hookfoot">
+    <div class="verdict" id="hookVerdict"></div>
+    <div class="row"><span class="ui muted">More pairs (Qwen's word → SmolLM2's sentence):</span><div class="pills" id="hookPills"></div></div>
+  </div>
 </section>
 
 <section class="col">
@@ -412,23 +428,33 @@ function redraw() {
 }
 
 // ---------- hook ----------
-let hookIdx = 0, hookMode = "rotated";
+let hookIdx = 0;
 function drawHook() {
-  const H = D.hook;
+  const H = D.hook, e = H[hookIdx], x = fact(e.x), y = fact(e.y);
+  const q = t => `“${esc(String(t).replace(/\.$/, ""))}”`;
+  const sent = (f, cls) => { const [a, b] = f.tpl.split("{}"); return `${esc(a)}<span class="${cls}">${esc(f.subj)}</span>${esc(b)}`; };
+  $("hookSteps").innerHTML = `
+    <div class="step">
+      <h3><span class="n">1</span><span>Ask <span class="m-smol">SmolLM2</span> a question</span></h3>
+      <div class="prompt">${sent(y, "")} <span class="ans">${esc(e.none)}</span></div>
+      <p>The normal answer.</p>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step">
+      <h3><span class="n">2</span><span>Borrow a word from <span class="m-qwen">Qwen</span></span></h3>
+      <div class="prompt">${sent(x, "subj")}</div>
+      <p>Qwen is a different model, from a different lab. Inside, it turns ${q(x.subj)} into a long list of numbers. We turn that list with one fixed rotation and slip it into SmolLM2, in place of its own numbers for ${q(y.subj)}.</p>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step">
+      <h3><span class="n">3</span><span>Ask SmolLM2 again</span></h3>
+      <div class="prompt">${sent(y, "subj")} <span class="ans" id="hookAns"></span></div>
+      <p><span class="ok">✓</span> The sentence still says ${q(y.subj)}, but SmolLM2 answers for ${q(x.subj)}. It understood numbers that came from another model.</p>
+    </div>`;
+  typeOut($("hookAns"), e.rotated);
+  $("hookVerdict").innerHTML = `<span class="no">✗</span> <b>Control:</b> turn the same numbers by a random rotation instead, and SmolLM2 says ${q(e.random)}. The rotation has to be the right one. How to find it is chapter 4.`;
   const pills = $("hookPills"); pills.innerHTML = "";
-  H.forEach((e, i) => { const b = document.createElement("button"); b.className = "pill"; b.type = "button"; b.textContent = `${fact(e.y).subj} ← ${fact(e.x).subj}`; b.setAttribute("aria-pressed", String(i === hookIdx)); b.onclick = () => { hookIdx = i; drawHook(); }; pills.appendChild(b); });
-  const e = H[hookIdx], x = fact(e.x), y = fact(e.y);
-  const modes = [["none", "Read it normally", `SmolLM2 sees "${y.subj}".`], ["rotated", `Swap in Qwen's "${x.subj}"`, "Qwen's key, rotated into SmolLM2."], ["random", "Same, random rotation", "The control: wrong turn."]];
-  const ch = $("hookChoices"); ch.innerHTML = "";
-  modes.forEach(([k, t, s]) => { const b = document.createElement("button"); b.className = "choice"; b.type = "button"; b.setAttribute("aria-pressed", String(k === hookMode)); b.innerHTML = `<b>${esc(t)}</b><span>${esc(s)}</span>`; b.onclick = () => { hookMode = k; drawHook(); }; ch.appendChild(b); });
-  const ans = e[hookMode];
-  const [a, b] = y.tpl.split("{}");
-  const shown = hookMode === "none" ? esc(y.subj) : `<span style="text-decoration: line-through; opacity: .5">${esc(y.subj)}</span> <span class="subj">${hookMode === "rotated" ? "Qwen's " : "?"}${hookMode === "rotated" ? esc(x.subj) : ""}</span>`;
-  $("hookPrompt").innerHTML = `${esc(a)}${shown}${esc(b)} <span class="ans" id="hookAns"></span>`;
-  typeOut($("hookAns"), ans);
-  const good = hookMode === "rotated";
-  $("hookVerdict").innerHTML = hookMode === "none" ? `SmolLM2 answers for ${esc(y.subj)}, as expected.` :
-    good ? `<span class="ok">✓</span> SmolLM2 answered <b>${esc(x.ans)}</b>, for a key that came from a different model.` : `<span class="no">✗</span> A random rotation turns the key into nonsense for SmolLM2.`;
+  H.forEach((h, i) => { const b = document.createElement("button"); b.className = "pill"; b.type = "button"; b.textContent = `${fact(h.x).subj} → ${fact(h.y).subj}`; b.setAttribute("aria-pressed", String(i === hookIdx)); b.onclick = () => { hookIdx = i; drawHook(); }; pills.appendChild(b); });
 }
 function typeOut(el, text) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
