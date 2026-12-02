@@ -194,6 +194,14 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 .toc a:hover, .toc a.on { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .toc li.part { margin-top: 10px; font: 0.72rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.04em; }
 @media (min-width: 1360px) { .toc { display: block; } .wide { max-width: 900px; } }
+/* animated figures */
+.relay { display: grid; gap: 18px; align-items: center; }
+@media (min-width: 760px) { .relay { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.relayside { display: grid; gap: 12px; align-content: start; font: 0.92rem/1.5 var(--f-ui); }
+.relayside .prompt { font-size: 0.95rem; padding: 12px 14px; }
+.relaynow { font: 400 1.35rem/1.35 var(--f-display); min-height: 3.6em; }
+.drift span.now { outline: 1.5px solid var(--ink); outline-offset: 1px; }
+.mapread { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font: 0.85rem var(--f-ui); }
 </style>
 
 <nav class="toc" aria-label="Contents"><div class="kicker">Contents</div><ol id="tocList"></ol></nav>
@@ -239,8 +247,10 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <p>A language model reads text in small pieces, roughly words, and passes each piece up through a stack of layers. At every layer, every word is held as a list of numbers (1,280 to 2,048 of them, depending on the model), and each layer rewrites those numbers a little. Each word can also read the words before it, which is how information travels along the sentence to the last word, where the next word gets predicted.</p>
     <p>Give a model "The capital of France is". Somewhere between a third and halfway up, the numbers sitting on "France" carry enough about France for the layers above to fetch "Paris". Following the Hazy Research post, we call this list the <b>key</b>: it is what unlocks the fact. For a name of several words, such as "Czech Republic", the key sits on the last one. Most of this page is about moving keys from one model to another.</p>
   </div>
-  <figure class="wide card"><div id="keyDiagram"></div>
-    <figcaption>Each column is a word, each row a layer. The highlighted cell is the key: the word "France", partway up. The layers above, at the last word, read it to produce the answer.</figcaption></figure>
+  <figure class="wide card">
+    <div class="row"><button type="button" class="pill" id="keyReplay">↻ Replay</button><button type="button" class="pill" id="keySwap">Swap in Qwen's key for “Spain”</button></div>
+    <div id="keyDiagram"></div>
+    <figcaption id="keyCap"></figcaption></figure>
 </section>
 
 <!-- 2 -->
@@ -391,7 +401,13 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <p id="telText"></p>
   </div>
   <figure class="wide card"><div id="telChart"></div><div class="legend" id="telLegend"></div><figcaption id="telCap"></figcaption></figure>
-  <div class="col"><p id="telText2"></p><div class="qa" id="telStories"></div></div>
+  <div class="col"><p id="telText2"></p></div>
+  <figure class="wide card" id="relayFig">
+    <div class="row"><button type="button" class="pill" id="relayPlay">▶ Play</button><div class="pills" id="relayPick"></div></div>
+    <div class="relay"><div id="relayPlot"></div>
+      <div class="relayside"><div class="prompt" id="relayQ"></div><div class="relaynow" id="relayNow"></div><div class="drift" id="relayStrip"></div></div></div>
+    <figcaption>One fact at a time: the key goes Qwen → SmolLM2 → Olmicro → Qwen, ten times, and after each lap we ask Qwen the question. Dashed answers are wrong. Pick another fact above.</figcaption>
+  </figure>
 </section>
 
 <!-- 10 noise -->
@@ -401,6 +417,11 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <h2 id="noiseTitle"></h2>
     <p id="noiseText"></p>
   </div>
+  <figure class="wide card">
+    <div class="row"><span class="ui">Dimensions</span><div class="seg" id="angSeg"></div></div>
+    <div id="angChart"></div>
+    <figcaption id="angCap"></figcaption>
+  </figure>
   <figure class="wide card"><div id="noiseChart"></div><div class="legend" id="noiseLegend"></div><figcaption id="noiseCap"></figcaption></figure>
   <div class="col"><p id="noiseText2"></p></div>
 </section>
@@ -450,7 +471,13 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
   <div class="col"><p id="ckptText2"></p></div>
   <div class="wide"><div class="three" id="ckptCards"></div></div>
   <div class="col"><p id="ckptText4"></p></div>
-  <figure class="wide card" id="ckptGeoFig"><div id="ckptGeo"></div><div class="legend" id="ckptGeoLegend"></div><figcaption id="ckptGeoCap"></figcaption></figure>
+  <figure class="wide card" id="mapGrowFig">
+    <div class="row"><button type="button" class="pill" id="mapPlay">▶ Play training</button><div class="seg" id="mapSeg"></div></div>
+    <div class="mapread" id="mapRead"></div>
+    <div id="mapGrow"></div>
+    <div class="legend" id="mapGrowLegend"></div>
+    <figcaption>A fresh geography ruler for every snapshot, reading Olmicro's own keys; each place is scored by a ruler trained on the other four fifths. Before training most dots pile up around Europe, near the average of all the places, with the rest scattered at random. Within the first few percent of training they spread out toward their continents.</figcaption>
+  </figure>
   <div class="col"><p id="ckptText3"></p></div>
 </section>
 
@@ -531,7 +558,7 @@ fetch("data.json").then(r => r.json()).then(d => { D = d; draw(); addEventListen
 function debounce(f, t) { let h; return () => { clearTimeout(h); h = setTimeout(f, t); }; }
 function fillValues() { document.querySelectorAll("[data-v]").forEach(el => { const v = get(D, el.dataset.v); el.textContent = v == null ? "–" : (F[el.dataset.f] || String)(v); }); }
 
-function draw() { fillValues(); drawHook(); initToy(); redraw(); drawTables(); drawText(); rotAutoplay(); buildToc(); }
+function draw() { fillValues(); drawHook(); initToy(); initKey(); initRelay(); initMapGrow(); redraw(); drawTables(); drawText(); rotAutoplay(); buildToc(); }
 function buildToc() {
   const list = $("tocList");
   const secs = [...document.querySelectorAll(".wrap > section")].filter(s => !s.classList.contains("hook") && s.querySelector(".kicker"));
@@ -547,7 +574,7 @@ function buildToc() {
 }
 function redraw() {
   const safe = f => { try { f(); } catch (e) { console.error(e); } };
-  [drawKey, drawBarcodes, drawSim, drawToy, drawRotation, drawResults, drawDepth, drawComp, drawGeo, drawPeople, drawTime, drawMix, drawTel, drawNoise, drawCkpt, drawCkptGeo, drawBorrow, drawRelBars].forEach(safe);
+  [drawKey, drawBarcodes, drawSim, drawToy, drawRotation, drawResults, drawDepth, drawComp, drawGeo, drawPeople, drawTime, drawMix, drawTel, drawNoise, drawAngles, drawRelay, drawCkpt, drawMapGrow, drawBorrow, drawRelBars].forEach(safe);
 }
 
 // ---------- hook ----------
@@ -582,29 +609,6 @@ function drawHook() {
 function typeOut(el, text) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
   el.textContent = ""; let i = 0; const t = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(t); }, 28);
-}
-
-// ---------- 1: key diagram ----------
-function drawKey() {
-  const host = $("keyDiagram"); host.innerHTML = "";
-  const words = ["The", "capital", "of", "France", "is"], layers = 9;
-  const w = W("keyDiagram"), cw = Math.min(110, (w - 90) / words.length), ch = 26, h = layers * ch + 70;
-  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "Grid of words by layers with the key highlighted");
-  const x0 = (w - cw * words.length) / 2 + 30;
-  const g = svg.append("g");
-  for (let l = 0; l < layers; l++) for (let i = 0; i < words.length; i++) {
-    const isKey = i === 3 && l === 3, isOut = i === 4 && l === layers - 1;
-    g.append("rect").attr("x", x0 + i * cw + 4).attr("y", 10 + (layers - 1 - l) * ch + 3).attr("width", cw - 8).attr("height", ch - 6).attr("rx", 5)
-      .attr("fill", isKey ? "var(--key)" : isOut ? "var(--panel)" : "var(--soft)").attr("stroke", isKey || isOut ? "var(--ink)" : "none").attr("stroke-width", 1.2);
-  }
-  words.forEach((t, i) => svg.append("text").attr("class", "lab").attr("x", x0 + i * cw + cw / 2).attr("y", 10 + layers * ch + 18).attr("text-anchor", "middle").text(t));
-  svg.append("text").attr("class", "lab").attr("x", x0 + 5 * cw + 6).attr("y", 10 + 0 * ch + 18).text("→ Paris");
-  svg.append("text").attr("class", "lab2").attr("x", x0 - 12).attr("y", 10 + (layers - 1) * ch + 18).attr("text-anchor", "end").text("layer 1");
-  svg.append("text").attr("class", "lab2").attr("x", x0 - 12).attr("y", 10 + 18).attr("text-anchor", "end").text("top");
-  svg.append("text").attr("class", "lab").attr("x", x0 + 3 * cw + cw / 2).attr("y", 10 + (layers - 1 - 3) * ch + 18 + 4).attr("text-anchor", "middle").style("stroke", "none").style("fill", "#12141a").text("key");
-  const ax = x0 + 3 * cw + cw - 4, ay = 10 + (layers - 1 - 3) * ch + ch / 2, bx = x0 + 4 * cw + cw / 2, by = 10 + 0.5 * ch + 8;
-  svg.append("path").attr("d", `M${ax},${ay} C${ax + 40},${ay} ${bx},${ay - 60} ${bx},${by + 6}`).attr("fill", "none").attr("stroke", "var(--ink-2)").attr("stroke-width", 1.6).attr("stroke-dasharray", "4 3").attr("marker-end", "url(#arr)");
-  svg.append("defs").append("marker").attr("id", "arr").attr("viewBox", "0 0 10 10").attr("refX", 5).attr("refY", 5).attr("markerWidth", 6).attr("markerHeight", 6).attr("orient", "auto-start-reverse").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "var(--ink-2)");
 }
 
 // ---------- 2: barcodes ----------
@@ -970,14 +974,6 @@ function drawTel() {
              { name: "nearest Qwen key is still the right word", color: "var(--olmi)", data: L.map(l => [l.lap, l.same_subject]) },
              { name: "similarity to the original key (cosine)", color: "var(--ink-3)", dash: "5 4", data: L.map(l => [l.lap, l.cos]) }],
     legendId: "telLegend" });
-  $("telStories").innerHTML = T.stories.map(st => {
-    const x = fact(st.x);
-    const runs = [];
-    st.outs.forEach((o, k) => { const t = o.replace(/\.$/, "").replace(/, Russia$/, "").slice(0, 24); const last = runs[runs.length - 1];
-      if (last && last.t === t && last.hit === st.hit[k]) last.n++; else runs.push({ t, hit: st.hit[k], n: 1, k }); });
-    const chips = runs.map(r => `<span class="${r.hit ? "" : "lost"}" title="from lap ${r.k}">${esc(r.t)}${r.n > 1 ? ` <em>×${r.n}</em>` : ""}</span>`).join("<em>→</em>");
-    return `<div class="card story"><div><b>${esc(x.subj)}</b> <span class="muted">· right answer ${esc(x.ans)} · laps 0 to 10, dashed = wrong</span></div><div class="drift">${chips}</div></div>`;
-  }).join("");
 }
 
 // ---------- 12: noise ----------
@@ -1011,18 +1007,6 @@ function drawCkpt() {
     legendId: "ckptLegend" });
 }
 
-function drawCkptGeo() {
-  const C = D.ckpt_geo; if (!C) { $("ckptGeoFig").hidden = true; return; }
-  const rows = C.filter(r => r.rev !== "main").map(r => ({ ...r, s: Math.max(300, stepOf(r.rev)) }));
-  const base = D.geo ? D.geo.space.mean_baseline.median_km : 6000;
-  lineChart("ckptGeo", { label: "Map error in Olmicro's keys during training", h: 230,
-    x: d3.scaleLog().domain([300, d3.max(rows, r => r.s) * 1.1]), fmtX: v => v <= 300 ? "random start" : `step ${d3.format(",")(v)}`, fmtY: v => F.int(v) + " km",
-    y: d3.scaleLinear().domain([0, Math.max(base, d3.max(rows, r => r.km)) * 1.05]), yfmt: v => d3.format(",")(v) + " km",
-    xAxis: xx => d3.axisBottom(xx).tickValues(rows.map(r => r.s)).tickFormat(v => v <= 300 ? "init" : d3.format(".2~s")(v)).tickSize(0), xlabel: "training steps (log scale)",
-    series: [{ name: "median error of the map read from Olmicro's keys", color: "var(--olmi)", data: rows.map(r => [r.s, r.km]) }],
-    refs: [{ name: "always guess the average place", color: "var(--ink-3)", dash: "5 4", y: base }], legendId: "ckptGeoLegend" });
-}
-
 // ---------- 14: borrowed ----------
 function drawBorrow() {
   const B = D.borrow; if (!B) { $("chBorrow").hidden = true; return; }
@@ -1040,6 +1024,237 @@ function drawRelBars() {
   const pr = D.per_relation;
   barsH("relBars", [{ title: "", bars: REL.filter(r => pr[r]).sort((a, b) => pr[b].acc - pr[a].acc).map(r => ({ label: RELN[r], value: pr[r].acc, color: relColor(r), n: pr[r].n })) }], { label: "Swap success by kind of fact", lw: 110 });
 }
+// ---------- shared helpers for the animated figures ----------
+const STAGE1_STEPS = 308433;
+function trainPct(rev) { return stepOf(rev) / STAGE1_STEPS * 100; }
+function pctLabel(v) { return v < 0.95 ? v.toFixed(1) + "%" : v.toFixed(0) + "%"; }
+function onceVisible(el, fn, threshold = 0.5) {
+  const io = new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); fn(); } }, { threshold });
+  io.observe(el);
+}
+
+// ---------- 1: the key, step by step (a schematic, not data) ----------
+let keyMode = null, keySwapped = false;
+function initKey() {
+  keyMode = reduceMotion ? "final" : "unlit";
+  $("keyReplay").onclick = () => { keyMode = "animate"; drawKey(); };
+  $("keySwap").onclick = () => { keySwapped = !keySwapped; keyMode = reduceMotion ? "final" : "swap"; drawKey(); };
+  if (!reduceMotion) onceVisible($("keyDiagram"), () => { if (keyMode === "unlit") { keyMode = "animate"; drawKey(); } });
+}
+function drawKey() {
+  if (keyMode === null) keyMode = "final";
+  const mode = keyMode; if (mode !== "unlit") keyMode = "final";
+  const wave = mode === "animate", swap = mode === "swap", unlit = mode === "unlit";
+  const host = $("keyDiagram"); host.innerHTML = "";
+  const words = ["The", "capital", "of", "France", "is"], layers = 9, KW = 3, KL = 3;
+  const w = W("keyDiagram"), narrow = w < 560, right = narrow ? 0 : 270;
+  const cw = Math.min(104, (w - 60 - right) / words.length), ch = 26, h = layers * ch + 46;
+  const x0 = narrow ? 52 : (w - (cw * words.length + right)) / 2 + 30;
+  const cx = i => x0 + i * cw, cy = l => 8 + (layers - 1 - l) * ch;
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img")
+    .attr("aria-label", "Schematic: a grid of words by layers; the key on France is read at the last word to produce the answer");
+  svg.append("defs").append("marker").attr("id", "arr").attr("viewBox", "0 0 10 10").attr("refX", 5).attr("refY", 5).attr("markerWidth", 6).attr("markerHeight", 6)
+    .attr("orient", "auto-start-reverse").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "var(--ink-2)");
+  const cells = [];
+  for (let l = 0; l < layers; l++) for (let i = 0; i < words.length; i++) cells.push({ i, l });
+  const rects = svg.append("g").selectAll("rect").data(cells).join("rect")
+    .attr("x", d => cx(d.i) + 3).attr("y", d => cy(d.l) + 3).attr("width", cw - 6).attr("height", ch - 6).attr("rx", 3)
+    .attr("fill", "var(--line)").attr("stroke", "none").attr("opacity", unlit || wave ? 0.25 : 1);
+  if (wave) rects.transition().delay(d => d.l * 110 + d.i * 35).duration(260).attr("opacity", 1);
+  words.forEach((t, i) => svg.append("text").attr("class", "lab").attr("x", cx(i) + cw / 2).attr("y", 8 + layers * ch + 18).attr("text-anchor", "middle").text(t));
+  svg.append("text").attr("class", "lab2").attr("x", x0 - 8).attr("y", cy(0) + 17).attr("text-anchor", "end").text("layer 1");
+  svg.append("text").attr("class", "lab2").attr("x", x0 - 8).attr("y", cy(layers - 1) + 17).attr("text-anchor", "end").text("top");
+  const fillNow = keySwapped ? "var(--qwen)" : "var(--key)", fillBefore = keySwapped ? "var(--key)" : "var(--qwen)";
+  const key = rects.filter(d => d.i === KW && d.l === KL).attr("stroke", "var(--ink)").attr("stroke-width", 1.2);
+  const keyLab = svg.append("text").attr("class", "lab").attr("x", cx(KW) + cw / 2).attr("y", cy(KL) + 17).attr("text-anchor", "middle")
+    .style("stroke", "none").style("fill", keySwapped ? "#ffffff" : "#12141a").text("key");
+  const note = svg.append("text").attr("class", "lab2").attr("x", cx(words.length) + 10).attr("y", cy(KL) + 17)
+    .text(narrow ? (keySwapped ? "← Qwen's “Spain”" : "← the key") : (keySwapped ? "← Qwen's key for “Spain”, rotated" : "← the key: what it holds about “France”"));
+  const ax = cx(KW) + cw - 3, ay = cy(KL) + ch / 2, bx = cx(4) + cw / 2, by = cy(layers - 1) + ch - 2;
+  const path = svg.append("path").attr("d", `M${ax},${ay} C${ax + 44},${ay} ${bx},${ay - 46} ${bx},${by + 4}`)
+    .attr("fill", "none").attr("stroke", "var(--ink-2)").attr("stroke-width", 1.6).attr("stroke-dasharray", "4 3").attr("marker-end", "url(#arr)");
+  const out = rects.filter(d => d.i === 4 && d.l === layers - 1);
+  const ans = narrow
+    ? svg.append("text").attr("class", "lab").attr("x", cx(4) + cw / 2).attr("y", cy(layers - 1) + 17).attr("text-anchor", "middle").style("stroke", "none").text(keySwapped ? "Madrid" : "Paris")
+    : svg.append("text").attr("class", "lab").attr("x", cx(words.length) + 10).attr("y", cy(layers - 1) + 17).text(keySwapped ? "→ Madrid" : "→ Paris");
+  if (narrow) note.attr("display", "none");
+  const pulse = svg.append("circle").attr("r", 5.5).attr("fill", fillNow).attr("stroke", "var(--panel)").attr("stroke-width", 1.5).attr("opacity", 0);
+  if (unlit) {
+    key.attr("fill", "var(--line)").attr("stroke", "none"); [keyLab, note, path, ans].forEach(s => s.attr("opacity", 0));
+  } else if (wave || swap) {
+    const t0 = wave ? 1150 : 0;
+    key.attr("fill", wave ? "var(--line)" : fillBefore).transition().delay(t0).duration(450).attr("fill", fillNow);
+    if (wave) { keyLab.attr("opacity", 0).transition().delay(t0 + 150).duration(300).attr("opacity", 1); out.attr("stroke", "none"); }
+    note.attr("opacity", 0).transition().delay(t0 + 250).duration(400).attr("opacity", 1);
+    path.attr("opacity", wave ? 0 : 1).transition().delay(t0 + 500).duration(300).attr("opacity", 1);
+    ans.attr("opacity", 0);
+    const len = path.node().getTotalLength();
+    pulse.transition().delay(t0 + 650).duration(0).attr("opacity", 1)
+      .transition().duration(900).ease(d3.easeCubicInOut)
+      .attrTween("cx", () => t => path.node().getPointAtLength(t * len).x)
+      .attrTween("cy", () => t => path.node().getPointAtLength(t * len).y)
+      .transition().duration(250).attr("opacity", 0);
+    out.transition().delay(t0 + 1500).duration(300).attr("stroke", "var(--ink)").attr("stroke-width", 1.2);
+    ans.transition().delay(t0 + 1550).duration(350).attr("opacity", 1);
+  } else {
+    key.attr("fill", fillNow); out.attr("stroke", "var(--ink)").attr("stroke-width", 1.2);
+  }
+  $("keySwap").textContent = keySwapped ? "Put the original key back" : "Swap in Qwen's key for “Spain”";
+  $("keyCap").innerHTML = keySwapped
+    ? `A schematic of the swap. The sentence still says "France", but the key in its place now comes from Qwen's "Spain", rotated, and the model answers Madrid. This is the experiment from the top of the page.`
+    : `A schematic. Each column is a word, each row a layer. The highlighted cell is the key: the word "France", partway up. The layers above, at the last word, read it to produce the answer.`;
+}
+
+// ---------- 9a: the telephone game, one fact at a time ----------
+let relayIdx = 0, relayLap = 0, relayTimer = null;
+function relayNodes() {
+  const w = W("relayPlot"), h = Math.round(Math.min(w * 0.82, 330)), r = Math.min(w, h) * 0.34, cx = w / 2, cy = h / 2 + 12;
+  return { w, h, P: { qwen: [cx, cy - r], smol: [cx + r * 0.866, cy + r * 0.5], olmi: [cx - r * 0.866, cy + r * 0.5] } };
+}
+function initRelay() {
+  if (!D.telephone) return;
+  $("relayPlay").onclick = () => relayTimer ? relayStop() : relayPlay();
+  if (reduceMotion) relayLap = 10; else onceVisible($("relayPlot"), relayPlay);
+}
+function drawRelay() {
+  const T = D.telephone; if (!T) { $("relayFig").hidden = true; return; }
+  const pick = $("relayPick"); pick.innerHTML = "";
+  T.stories.forEach((st, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = fact(st.x).subj;
+    b.setAttribute("aria-pressed", String(i === relayIdx)); b.onclick = () => { relayStop(); relayIdx = i; relayLap = 0; drawRelay(); if (!reduceMotion) relayPlay(); else { relayLap = 10; relayRender(); } }; pick.appendChild(b); });
+  const host = $("relayPlot"); host.innerHTML = "";
+  const { w, h, P } = relayNodes();
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "A key travelling around Qwen, SmolLM2 and Olmicro");
+  svg.append("defs").append("marker").attr("id", "arr2").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7)
+    .attr("orient", "auto").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "var(--ink-3)");
+  const R = 30;
+  [["qwen", "smol"], ["smol", "olmi"], ["olmi", "qwen"]].forEach(([a, b]) => {
+    const [x1, y1] = P[a], [x2, y2] = P[b], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+    svg.append("line").attr("x1", x1 + ux * (R + 4)).attr("y1", y1 + uy * (R + 4)).attr("x2", x2 - ux * (R + 6)).attr("y2", y2 - uy * (R + 6))
+      .attr("stroke", "var(--ink-3)").attr("stroke-width", 1.4).attr("marker-end", "url(#arr2)");
+  });
+  Object.entries(P).forEach(([m, [x, y]]) => {
+    svg.append("circle").attr("cx", x).attr("cy", y).attr("r", R).attr("fill", "var(--panel)").attr("stroke", MC[m]).attr("stroke-width", 2.5);
+    svg.append("text").attr("class", "lab").attr("x", x).attr("y", y + 4).attr("text-anchor", "middle").style("fill", MC[m]).text(D.short[m]);
+  });
+  svg.append("text").attr("id", "relayLapText").attr("x", w / 2).attr("y", h / 2 + 22).attr("text-anchor", "middle")
+    .style("font", "400 1.5rem var(--f-display)").style("fill", "var(--ink)");
+  svg.append("circle").attr("id", "relayPulse").attr("r", 7).attr("fill", "var(--key)").attr("stroke", "var(--panel)").attr("stroke-width", 2).attr("opacity", 0);
+  relayRender();
+}
+function relayRender() {
+  const st = D.telephone.stories[relayIdx], x = fact(st.x);
+  const clean = o => o.replace(/\.$/, "").replace(/, Russia$/, "").slice(0, 28);
+  const mark = ok => ok ? `<span class="ok">✓</span>` : `<span class="no">✗</span>`;
+  $("relayQ").innerHTML = `${promptOf(st.x)} <span class="muted">· right answer: ${esc(x.ans)}</span>`;
+  $("relayNow").innerHTML = relayLap === 0
+    ? `Start: with its own key, Qwen says <b>${esc(clean(st.outs[0]))}</b> ${mark(st.hit[0])}`
+    : `After lap ${relayLap} (${relayLap * 3} translations), Qwen says <b>${esc(clean(st.outs[relayLap]))}</b> ${mark(st.hit[relayLap])}`;
+  $("relayStrip").innerHTML = st.outs.slice(0, relayLap + 1).map((o, k) => `<span class="${st.hit[k] ? "" : "lost"}${k === relayLap ? " now" : ""}" title="lap ${k}">${k}: ${esc(clean(o))}</span>`).join("");
+  d3.select("#relayLapText").text(relayLap === 0 ? "start" : `lap ${relayLap}`);
+}
+function relayStop() { if (relayTimer) relayTimer.stop(); relayTimer = null; d3.select("#relayPulse").attr("opacity", 0); $("relayPlay").textContent = relayLap >= 10 ? "↻ Replay" : "▶ Play"; }
+function relayPlay() {
+  relayStop(); if (relayLap >= 10) relayLap = 0; relayRender();
+  $("relayPlay").textContent = "❚❚ Pause";
+  const legMs = 430, lapMs = legMs * 3 + 320, startLap = relayLap;
+  relayTimer = d3.timer(el => {
+    const done = Math.floor(el / lapMs), into = el - done * lapMs, lapNow = Math.min(10, startLap + done);
+    if (lapNow !== relayLap) { relayLap = lapNow; relayRender(); }
+    if (relayLap >= 10) { relayStop(); return; }
+    const { P } = relayNodes(), path = [P.qwen, P.smol, P.olmi, P.qwen];
+    const leg = Math.min(2, Math.floor(into / legMs)), f = d3.easeCubicInOut(Math.min(1, (into - leg * legMs) / legMs));
+    const a = path[leg], b = path[leg + 1];
+    d3.select("#relayPulse").attr("opacity", into < 3 * legMs ? 1 : 0).attr("cx", a[0] + (b[0] - a[0]) * f).attr("cy", a[1] + (b[1] - a[1]) * f);
+  });
+}
+
+// ---------- 10a: random arrows in many dimensions (computed live, not data) ----------
+const ANG_DIMS = [2, 3, 10, 100, 1536], angCache = {};
+const angN = d => d <= 100 ? 20000 : 2000;
+let angDim = 2;
+function mulberry(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function randomAngles(d) {
+  if (angCache[d]) return angCache[d];
+  const rnd = mulberry(d * 7919), gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
+  const n = angN(d), out = new Float64Array(n);
+  for (let k = 0; k < n; k++) {
+    let ab = 0, aa = 0, bb = 0;
+    for (let j = 0; j < d; j++) { const a = gauss(), b = gauss(); ab += a * b; aa += a * a; bb += b * b; }
+    out[k] = Math.acos(Math.max(-1, Math.min(1, ab / Math.sqrt(aa * bb)))) * 180 / Math.PI;
+  }
+  return (angCache[d] = out);
+}
+function drawAngles(animate = false) {
+  const seg = $("angSeg"); seg.innerHTML = "";
+  ANG_DIMS.forEach(d => { const b = document.createElement("button"); b.type = "button"; b.textContent = d3.format(",")(d); b.setAttribute("aria-pressed", String(d === angDim));
+    b.onclick = () => { angDim = d; drawAngles(true); }; seg.appendChild(b); });
+  const A = randomAngles(angDim), bins = d3.bin().domain([0, 180]).thresholds(d3.range(0, 181, 3))(A);
+  const host = $("angChart"), w = W("angChart"), h = 230, m = { l: 14, r: 14, t: 28, b: 30 };
+  let svg = d3.select(host).select("svg");
+  if (svg.empty() || +svg.attr("data-w") !== w) {
+    host.innerHTML = "";
+    svg = d3.select(host).append("svg").attr("data-w", w).attr("role", "img").attr("aria-label", "Histogram of angles between random pairs of arrows");
+    svg.append("g").attr("class", "bars"); svg.append("g").attr("class", "axis"); svg.append("g").attr("class", "mark");
+  }
+  svg.attr("viewBox", `0 0 ${w} ${h}`);
+  const x = d3.scaleLinear().domain([0, 180]).range([m.l, w - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(bins, b => b.length)]).range([h - m.b, m.t]);
+  svg.select(".axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues([0, 45, 90, 135, 180]).tickFormat(v => v + "°").tickSize(0)).call(g => g.select(".domain").attr("stroke", "var(--line)"));
+  const T = animate && !reduceMotion ? d3.transition().duration(650).ease(d3.easeCubicInOut) : null;
+  const bars = svg.select(".bars").selectAll("rect").data(bins, (b, i) => i).join(e => e.append("rect").attr("y", h - m.b).attr("height", 0));
+  bars.attr("x", b => x(b.x0) + 1).attr("width", b => Math.max(1, x(b.x1) - x(b.x0) - 2)).attr("rx", 1.5).attr("fill", "var(--qwen)");
+  (T ? bars.transition(T) : bars).attr("y", b => y(b.length)).attr("height", b => h - m.b - y(b.length));
+  const mk = svg.select(".mark"); mk.selectAll("*").remove();
+  mk.append("line").attr("x1", x(90)).attr("x2", x(90)).attr("y1", 16).attr("y2", h - m.b).attr("stroke", "var(--ink-2)").attr("stroke-dasharray", "3 3");
+  mk.append("text").attr("class", "lab2").attr("x", x(90) + 6).attr("y", 13).text("right angle");
+  const near = A.filter(a => Math.abs(a - 90) <= 5).length / A.length;
+  $("angCap").innerHTML = `Angles between ${d3.format(",")(angN(angDim))} pairs of random arrows in <b>${d3.format(",")(angDim)}</b> dimensions, computed in your browser. Within 5° of a right angle: <b>${F.pct(near)}</b> of pairs. In 2 dimensions every angle is equally likely; in 1,536 nearly every pair is close to a right angle, so a random nudge barely moves a key along any direction the model reads.`;
+}
+
+// ---------- 13a: the world map forming during training ----------
+let mapStep = 0, mapTimer = null, mapProj = null;
+function mapSnapLabel(r) { return r.rev === "main" ? "final" : stepOf(r.rev) === 0 ? "before training" : pctLabel(trainPct(r.rev)); }
+function initMapGrow() {
+  const C = D.ckpt_geo; if (!C || !C[0].latlon || !D.geo) return;
+  $("mapPlay").onclick = () => mapTimer ? mapStop() : mapPlay();
+  if (reduceMotion) mapStep = C.length - 1; else onceVisible($("mapGrow"), mapPlay, 0.4);
+}
+function drawMapGrow() {
+  const C = D.ckpt_geo; if (!C || !C[0].latlon || !D.geo) { $("mapGrowFig").hidden = true; return; }
+  const { svg, proj } = mapFrame("mapGrow"); mapProj = proj;
+  svg.attr("aria-label", "Places predicted from Olmicro's keys at each training snapshot");
+  const T = D.geo.space.true, rel = D.geo.place_rel;
+  svg.append("g").attr("class", "mgl");
+  svg.append("g").selectAll("circle").data(T).join("circle").attr("cx", t => proj([t[1], t[0]])[0]).attr("cy", t => proj([t[1], t[0]])[1]).attr("r", 1.7).attr("fill", "var(--ink-2)");
+  svg.append("g").attr("class", "mgp").selectAll("circle").data(T.map((t, i) => i)).join("circle").attr("r", 3.8).attr("fill", i => relColor(rel[i])).attr("stroke", "var(--panel)").attr("stroke-width", 0.8)
+    .on("mousemove", (ev, i) => showTip(ev, `<b>${esc(D.geo.place_subj[i])}</b> · ${RELN[rel[i]]}`)).on("mouseleave", hideTip);
+  $("mapGrowLegend").innerHTML = `<span><span class="dot" style="background:var(--ink-2);width:5px;height:5px"></span>where the place really is</span>` +
+    ["country_capital", "city_country", "landmark_city"].map(r => `<span><span class="dot" style="background:${relColor(r)}"></span>${RELN[r]}, where Olmicro's keys put them</span>`).join("");
+  mapSet(mapStep, false);
+}
+function mapSet(k, animate) {
+  const C = D.ckpt_geo, r = C[k], T = D.geo.space.true, w = W("mapGrow");
+  mapStep = k;
+  const seg = $("mapSeg"); seg.innerHTML = "";
+  C.forEach((c, j) => { const b = document.createElement("button"); b.type = "button"; b.textContent = mapSnapLabel(c); b.setAttribute("aria-pressed", String(j === k));
+    b.onclick = () => { mapStop(); mapSet(j, true); }; seg.appendChild(b); });
+  const mh = Math.round(w * 0.42), keep = ([x, y]) => [Math.max(3, Math.min(w - 3, x)), Math.max(3, Math.min(mh - 3, y))];  // guesses off the map stay on its edge
+  const P = r.latlon.map(ll => keep(mapProj([ll[1], ll[0]]))), Q = T.map(t => mapProj([t[1], t[0]]));
+  const svg = d3.select("#mapGrow svg"), tr = s => animate && !reduceMotion ? s.transition().duration(1000).ease(d3.easeCubicInOut) : s;
+  const ln = svg.select(".mgl").selectAll("line").data(P.map((p, i) => i)).join("line").attr("stroke", "var(--ink-3)").attr("stroke-width", 0.6);
+  tr(ln).attr("x1", i => Q[i][0]).attr("y1", i => Q[i][1]).attr("x2", i => P[i][0]).attr("y2", i => P[i][1]).attr("opacity", i => Math.abs(P[i][0] - Q[i][0]) < w / 2 ? 0.2 : 0);
+  tr(svg.select(".mgp").selectAll("circle")).attr("cx", i => P[i][0]).attr("cy", i => P[i][1]);
+  const base = D.geo.space.mean_baseline.median_km;
+  $("mapRead").innerHTML = `<span class="kicker">${mapSnapLabel(r) === "final" ? "Finished model" : mapSnapLabel(r) === "before training" ? "Before training" : "After " + mapSnapLabel(r) + " of training"}</span><span class="num" style="font-size:1.7rem">${F.int(r.km)} km</span><span class="muted">median error · always guessing the average place: ${F.int(base)} km</span>`;
+}
+function mapStop() { if (mapTimer) clearTimeout(mapTimer); mapTimer = null; $("mapPlay").textContent = "▶ Play training"; }
+function mapPlay() {
+  mapStop(); const n = D.ckpt_geo.length; let k = mapStep >= n - 1 ? 0 : mapStep;
+  mapSet(k, false); $("mapPlay").textContent = "❚❚ Pause";
+  const next = () => { k += 1; if (k >= n) { mapStop(); return; } mapSet(k, true); mapTimer = setTimeout(next, 1500); };
+  mapTimer = setTimeout(next, 1100);
+}
+
 function drawText() {
   if (D.mix) {
     const ms = D.mixStats;
@@ -1057,7 +1272,7 @@ function drawText() {
   if (D.noise) {
     const N = D.noise, c = N.curve, at1 = c.find(d => d.eps === 1);
     $("noiseTitle").textContent = "A key still works with noise as large as itself";
-    $("noiseText").innerHTML = `We took Qwen's own keys, which get ${F.pct(c[0].acc)} of these answers right untouched, and added random noise. Noise as large as the key itself (measured from the average key), a second arrow of the same length pointing in a random direction, still leaves the answer right <b>${F.pct(at1.acc)}</b> of the time. The number of dimensions is the likely explanation. In 1,536 dimensions, a random direction is almost at right angles to any particular direction, including the ones the model relies on, so most of the noise goes unnoticed.`;
+    $("noiseText").innerHTML = `We took Qwen's own keys, which get ${F.pct(c[0].acc)} of these answers right untouched, and added random noise. Noise as large as the key itself (measured from the average key), a second arrow of the same length pointing in a random direction, still leaves the answer right <b>${F.pct(at1.acc)}</b> of the time. The number of dimensions is the likely explanation. In 1,536 dimensions, a random direction is almost at right angles to any particular direction, including the ones the model relies on, so most of the noise goes unnoticed. The figure below lets you see this for yourself.`;
     const s_ = N.translated.smol;
     $("noiseText2").innerHTML = `SmolLM2's keys translated into Qwen miss their Qwen counterparts by about the same amount, a full key-length, yet they work only <b>${F.pct(s_.acc)}</b> of the time, worse than random noise of the same size. Their error is not random. <b>${F.pct(s_.err_share_top64)}</b> of it falls in the 64 directions along which Qwen's keys differ most from one another, against ${F.pct(s_.noise_share_top64)} for random noise. The rotation gets some of the broad strokes wrong, and errors along those directions seem to cost more than errors elsewhere.`;
     $("noiseCap").innerHTML = `Facts Qwen and SmolLM2 both know, kept out of the fitting; ${N.n} prompts. Noise size is the length of the added arrow divided by the key's distance from the average key.`;
@@ -1075,7 +1290,6 @@ function drawText() {
       <div><span class="ok">✓</span> Qwen with Olmicro's key: <span class="mono">${esc(c.qwen)}</span></div></div>`; }).join("");
     $("ckptText4").innerHTML = `Take the first card. At 1% of its training, Olmicro makes a mistake many people make: it says the capital of Canada is Toronto. Hand its key for "Canada" to Qwen, and Qwen says Ottawa. The young model's key already tells Qwen which country is meant, well enough for Qwen to supply the capital, before the young model can answer correctly itself.`;
     $("ckptText3").innerHTML = D.ckpt_geo ? (() => { const g = D.ckpt_geo, gi = r => g.find(x => x.rev === r); return `The world map shows up just as early. Read from Olmicro's own keys, the map's error falls from ${F.int(gi("stage1-step0000000").km)} km before training, no better than guessing, to ${F.int(gi("stage1-step0001000").km)} km after 0.3% of training and ${F.int(gi("stage1-step0010000").km)} km after 3%. From there on it stays between about 1,900 and 2,100 km. Dates come a little later. At 0.3% of training the year ruler is no better than guessing (a typical error of ${Math.round(gi("stage1-step0001000").years)} years, against ${D.geo ? Math.round(D.geo.time.mean_baseline.median_abs) : 70} for always guessing the average year); by 1% it is down to ${Math.round(gi("stage1-step0003000").years)}, close to the finished model's ${Math.round(gi("main").years)}.`; })() : "";
-    $("ckptGeoCap").innerHTML = `A fresh geography ruler for every snapshot, trained and tested on Olmicro's own keys (layer 6); each place is scored by a ruler trained on the other four fifths.`;
   }
   if (D.borrow) {
     const B = D.borrowStats;
