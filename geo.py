@@ -146,6 +146,8 @@ def main():
 
     # --- 2. world map and timeline at the swap layers: own probe, and Qwen's probe through the rotation ---
     GEO_RELS = {"country_capital", "city_country", "landmark_city"}
+    # The map rotation also leaves out birthplaces: their answers are countries, and people's keys carry geography.
+    SPACE_EXCL = GEO_RELS | {"person_country"}
     TIME_RELS = {"person_country", "book_author", "painting_painter"}
 
 
@@ -155,7 +157,7 @@ def main():
         return G.procrustes(K[donor][ids, L[donor]], K["qwen"][ids, LQ]), G.random_rotation(K[donor][ids, L[donor]], K["qwen"][ids, LQ]), len(ids)
 
 
-    for kind, ids, Y, score, excl in (("space", PLACE, to_xyz(PLACE), space_err, GEO_RELS),
+    for kind, ids, Y, score, excl in (("space", PLACE, to_xyz(PLACE), space_err, SPACE_EXCL),
                                       ("time", TIME, years(TIME), time_err, TIME_RELS)):
         Xq = center_by_relation(K["qwen"][ids, LQ].astype(np.float64), ids)
         apply = {}
@@ -184,6 +186,13 @@ def main():
                 r = np.corrcoef(np.argsort(np.argsort(P[:, 0])), np.argsort(np.argsort(Y[:, 0])))[0, 1]
                 return {"pred": np.round(P[:, 0], 1).tolist(), "median_abs": float(np.median(e)), "spearman": float(r)}
         res["qwen_own"] = pack(pq)
+        if kind == "space":  # the looser fit, with birthplaces allowed, for comparison
+            loose, n_loose = {}, 0
+            for d in ("smol", "olmi"):
+                m, _, n_loose = rotation_from(d, GEO_RELS)
+                loose[d] = center_by_relation(m(K[d][ids, L[d]]).astype(np.float64), ids)
+            _, oth = cv_predict(Xq, Y, score, loose)
+            res["with_birthplaces"] = {"n_fit": n_loose, **{d: pack(oth[d])["median_km"] for d in ("smol", "olmi")}}
         for d in ("smol", "olmi"):
             res[f"{d}_own"] = pack(own[d])
             res[f"{d}_via_qwen_probe"] = pack(other[f"{d}_rotated"])

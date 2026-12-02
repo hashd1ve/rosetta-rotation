@@ -21,9 +21,9 @@ Held-out test swaps, n = 176–178 per direction. Olmicro is a hybrid: 16 of its
 
 ## What else is on the page
 
-- **A world map in the keys, readable across models.** A linear probe on Qwen's keys places cities and landmarks a median 2,130 km from where they are (guessing the mean place: 5,990 km). The same probe reads SmolLM2's keys at 3,600 km through a rotation fitted on facts with no places in them (random rotation: 5,850 km). Dates transfer fully (Spearman 0.60 own vs 0.60 rotated).
-- **The shared language appears early in training.** With Olmicro's training checkpoints, transfer to Qwen is 2% at initialization and 41% after about 1% of training (final model: 54%). It even works for facts the checkpoint itself still gets wrong: the early model says Canada's capital is Toronto, and its key for "Canada" makes Qwen say Ottawa.
-- **A telephone game that does not decay.** Qwen → SmolLM2 → Olmicro → Qwen keeps 80% of answers right after one lap, more than a single direct hop (55%), and still 69% after ten laps.
+- **A rough world map in the keys, partly readable across models.** A linear probe on Qwen's keys places cities and landmarks a median 2,130 km from where they are (guessing the mean place: 5,990 km). Through a rotation fitted with no places and no birthplaces in it, the same probe reads Olmicro's keys at 3,920 km and SmolLM2's at 4,650 km (random rotation: 5,430 and 5,860 km). Dates transfer fully (Spearman 0.60 own vs 0.60 rotated).
+- **Most of the shared shape forms early in training.** With Olmicro's training checkpoints, transfer to Qwen is 2% at initialization and 41% after about 1% of training (final model: 54%). The keys even work for facts the checkpoint itself still gets wrong: the early model says Canada's capital is Toronto, and its key for "Canada" lets Qwen, which knows the answer, say Ottawa.
+- **A telephone game that barely decays.** Qwen → SmolLM2 → Olmicro → Qwen keeps 80% of answers right after one lap (90% with Qwen's untouched key), more than a single direct hop (56%), and still 69% after ten laps.
 - **Blending two keys** sometimes gives a sensible third answer (8%): halfway between Panama and the Czech Republic, Qwen says Madrid.
 - **Translation error is not noise.** Random noise as large as the key itself leaves 76% correct; a translated key with an error of the same size gets 52%, because its error sits in the directions that tell words apart.
 

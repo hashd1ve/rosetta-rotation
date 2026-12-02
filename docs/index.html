@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23e0a030%22/%3E%3C/svg%3E">
 <title>The Rosetta Rotation</title>
-<meta name="description" content="Three small language models from three labs. Take one model's internal representation of a word, rotate it once, hand it to another model, and it understands. A visual, hands-on tour with charts.">
+<meta name="description" content="Three small language models from three labs write words in unrelated numbers, yet one fixed rotation lets each read the others' keys. A visual tour of why it works, what travels with a word, and where it breaks.">
 <meta property="og:title" content="The Rosetta Rotation">
-<meta property="og:description" content="Three small language models from three labs. Take one model's internal representation of a word, rotate it once, hand it to another model, and it understands. A visual, hands-on tour with charts.">
+<meta property="og:description" content="Three small language models from three labs write words in unrelated numbers, yet one fixed rotation lets each read the others' keys. A visual tour of why it works, what travels with a word, and where it breaks.">
 <meta property="og:type" content="article">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -99,6 +99,13 @@ header.hero { display: grid; gap: 22px; }
   .step { grid-row: 1 / span 3; grid-template-rows: subgrid; }
   .steps .arrow { grid-row: 2; align-self: center; transform: none; padding: 0; }
 }
+/* Part headers and the 2D toy. */
+.act { gap: 8px; border-top: 2px solid var(--ink); padding-top: 20px; }
+.act h2 { font-size: clamp(2rem, 5vw, 3rem); }
+.act p { color: var(--ink-2); font-size: 1.12rem; }
+.toyctl input[type=range] { flex: 1 1 220px; width: auto; }
+.gapbar { display: inline-block; width: 90px; height: 6px; border-radius: 3px; background: var(--soft); vertical-align: middle; margin-left: 6px; overflow: hidden; }
+.gapbar span { display: block; height: 100%; background: var(--ink-2); }
 .hookfoot { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
 .ok { color: var(--good); font-weight: 700; } .no { color: var(--ink-3); font-weight: 700; }
 button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -148,11 +155,12 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
 <header class="hero col">
   <div class="kicker">A visual tour · three small language models on a laptop</div>
   <h1>The Rosetta Rotation</h1>
-  <p class="lede">Three language models, trained by three different labs, never saw each other. We take one model's idea of a word, turn it by one fixed rotation, and hand it to another model. The other model understands it.</p>
+  <p class="lede">Inside a language model, every word becomes a long list of numbers. Two models built by different labs, trained on different mixes of text, end up with completely different lists for the same word. They might as well be written in two alphabets.</p>
+  <p class="lede">So here is an experiment that should fail. Take the numbers one model uses for "Spain", hand them to a second model that has never met the first, and ask it a question. You would expect gibberish. Instead, after one geometric step, worked out once from a few hundred words both models know, the second model often answers as if it had read "Spain" itself.</p>
 </header>
 
-<section class="wide hook card" aria-label="The trick in one example">
-  <span class="kicker">The trick, in one example</span>
+<section class="wide hook card" aria-label="The experiment in one example">
+  <span class="kicker">The experiment, in one example</span>
   <div class="steps" id="hookSteps"></div>
   <div class="hookfoot">
     <div class="verdict" id="hookVerdict"></div>
@@ -161,7 +169,14 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
 </section>
 
 <section class="col">
-  <p>Every result on this page was measured, not drawn by hand. The models are <span class="m-qwen">Qwen2.5-1.5B</span> (Alibaba), <span class="m-smol">SmolLM2-1.7B</span> (Hugging Face) and <span class="m-olmi">Olmicro-1.4B</span> (Ai2), all small enough to run on a laptop. The idea comes from a <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Hazy Research post</a>. The later chapters go places that post did not.</p>
+  <p>The three models are <span class="m-qwen">Qwen2.5-1.5B</span> (Alibaba), <span class="m-smol">SmolLM2-1.7B</span> (Hugging Face) and <span class="m-olmi">Olmicro-1.4B</span> (Ai2). All three are small enough to run on a laptop, and every number and chart on this page comes from running them on one. The experiment comes from <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato's Key</a>, a recent post by Hazy Research. We reproduced it at small scale and then extended it.</p>
+  <p>Part I shows the trick and why it works. Part II asks what else travels with a word: places, dates, meanings in between. Part III tries to break it. Part IV goes back in time to watch the shared shape form while a model trains, and ends with a model getting help from another model's key.</p>
+</section>
+
+<section class="col act">
+  <div class="kicker">Part I</div>
+  <h2>The trick</h2>
+  <p>Why one model can read another model's numbers.</p>
 </section>
 
 <!-- 1 -->
@@ -169,11 +184,11 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <div class="col">
     <div class="kicker">1 · The key</div>
     <h2>Inside a model, a word becomes a list of numbers</h2>
-    <p>A language model reads a sentence one word at a time, and passes each word up through a stack of layers. At every layer, every word is a list of about 1,500 numbers. Read "The capital of France is", and somewhere a third of the way up, the numbers sitting on "France" act like a library card. The layers above use that card to pull "Paris" out of the model's memory.</p>
-    <p>We call that list of numbers the <b>key</b>. The whole trick on this page is to swap keys.</p>
+    <p>A language model reads text in small pieces, roughly words, and passes each piece up through a stack of layers. At every layer, every word is held as a list of numbers (1,280 to 2,048 of them, depending on the model), and each layer rewrites those numbers a little. Each word can also read the words before it, which is how information travels along the sentence to the last word, where the next word gets predicted.</p>
+    <p>Give a model "The capital of France is". Somewhere between a third and halfway up, the numbers sitting on "France" carry enough about France for the layers above to fetch "Paris". Following the Hazy Research post, we call this list the <b>key</b>: it is what unlocks the fact. For a name of several words, such as "Czech Republic", the key sits on the last one. Most of this page is about moving keys from one model to another.</p>
   </div>
   <figure class="wide card"><div id="keyDiagram"></div>
-    <figcaption>Each column is a word, each row a layer. The highlighted cell is the key: the word "France", about a third of the way up. Later layers at the last word read it to produce the answer.</figcaption></figure>
+    <figcaption>Each column is a word, each row a layer. The highlighted cell is the key: the word "France", partway up. The layers above, at the last word, read it to produce the answer.</figcaption></figure>
 </section>
 
 <!-- 2 -->
@@ -181,7 +196,7 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <div class="col">
     <div class="kicker">2 · Different alphabets</div>
     <h2>Two models write "France" in numbers that look unrelated</h2>
-    <p>Here are the first 64 numbers of the key for "France" in each model. They don't line up. The models don't even use the same length: <span data-v="shape.dims.qwen" data-f="int"></span> numbers for <span class="m-qwen">Qwen</span>, <span data-v="shape.dims.smol" data-f="int"></span> for <span class="m-smol">SmolLM2</span>, <span data-v="shape.dims.olmi" data-f="int"></span> for <span class="m-olmi">Olmicro</span>. Number by number, the keys of the same word in two models correlate at <b data-v="shape.raw_corr" data-f="r3"></b>. That is noise.</p>
+    <p>Here are the first 64 numbers of the key for "France" in each of the three models. Nothing lines up. The lists are not even the same length: <span data-v="shape.dims.qwen" data-f="int"></span> numbers for <span class="m-qwen">Qwen</span>, <span data-v="shape.dims.smol" data-f="int"></span> for <span class="m-smol">SmolLM2</span>, <span data-v="shape.dims.olmi" data-f="int"></span> for <span class="m-olmi">Olmicro</span>. Take one word, line up Qwen's 1,536 numbers against the first 1,536 of SmolLM2's, and measure how well they rise and fall together. That measure is the correlation: 1 means perfectly in step, 0 means no relation. Averaged over all our words, it comes out at <b data-v="shape.raw_corr" data-f="r3"></b>, indistinguishable from zero.</p>
   </div>
   <figure class="wide card"><div id="barcodes"></div>
     <figcaption>Blue is negative, orange positive, grey near zero. Same word, three models.</figcaption></figure>
@@ -192,14 +207,15 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <div class="col">
     <div class="kicker">3 · Same shape</div>
     <h2>But they agree on what is close to what</h2>
-    <p>Forget the numbers themselves and ask a different question: which words have similar keys? Each square below compares two words. Darker means more alike. The two grids come from two models that share no numbers, and yet they are almost the same picture: Spain sits next to France, silver next to gold, Beethoven next to Mozart.</p>
+    <p>Comparing the numbers directly gets us nowhere. It helps to think of a key as a point. A list of two numbers can be drawn as a point on a page; a list of 1,536 numbers is a point in a space with 1,536 directions, impossible to draw but just as real. Two keys are similar when their points lie in the same direction from the centre. That gives a question that does not care which alphabet a model uses: which words have similar keys? Each square below compares two words; the darker it is, the more alike their keys. The left grid comes from Qwen, the right one from SmolLM2.</p>
+    <p>The two pictures are very similar. In both, Spain sits next to France, silver next to gold, Beethoven next to Mozart. Lists of nearest neighbours tell the same story for all three models.</p>
   </div>
   <figure class="wide card"><div class="two"><div id="simQ"></div><div id="simS"></div></div>
     <figcaption id="simCap"></figcaption></figure>
   <div class="col">
     <figure class="card"><div class="tscroll"><table id="nnTable"></table></div>
-      <figcaption>The closest keys to five words, in each model. Three labs, three training runs, the same neighbourhoods.</figcaption></figure>
-    <p class="callout">The coordinates are private. The shape is shared.</p>
+      <figcaption>The closest keys to five words, in each model. The neighbour lists largely agree across all three.</figcaption></figure>
+    <p class="callout">Each model writes its keys in its own alphabet, but the words sit in the same shape.</p>
     <details class="nerd"><summary>For data scientists</summary><div id="nerdShape"></div></details>
   </div>
 </section>
@@ -208,9 +224,23 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
 <section class="chap">
   <div class="col">
     <div class="kicker">4 · The rotation</div>
-    <h2>If the shapes match, a single turn lines them up</h2>
-    <p>Picture two copies of the same constellation, one tilted. You don't need to learn anything clever to match them: you find the one rotation that lays one on top of the other. Here the constellation has hundreds of dimensions instead of two, but the recipe is the same, and it is one line of linear algebra: a singular value decomposition, run once on 256 known facts. No training, no gradient descent.</p>
-    <p>Below, each grey dot is one of <span class="m-smol">SmolLM2</span>'s keys. They are the target and never move. Each coloured ring is <span class="m-qwen">Qwen</span>'s key for the same word, and only the rings move. It plays once on its own; click a step to see it again.</p>
+    <h2>If the shapes match, one turn lines them up</h2>
+    <p>Two people who never met each draw a map of the same city. One puts north at the top; the other tilts the page. Every street sits in the same place relative to every other street. Only the orientation differs. To line the maps up, you don't need to understand the city: you turn one until the landmarks you both know sit on top of each other.</p>
+    <p>Try it on a toy version, with eight words and two dimensions.</p>
+  </div>
+  <figure class="wide card">
+    <div id="toyPlot"></div>
+    <div class="row toyctl">
+      <label class="ui" for="toyTurn">Turn the rings</label>
+      <input type="range" id="toyTurn" min="-180" max="180" step="1" value="0">
+      <button type="button" class="pill" id="toyBest">Find the best turn</button>
+    </div>
+    <div class="legend" id="toyLegend"></div>
+    <figcaption>A toy, not data: two hand-made maps of the same eight words, one tilted. Each grey line is the gap between a ring and the dot of the same word.</figcaption>
+  </figure>
+  <div class="col">
+    <p>In two dimensions you can find the angle by hand. Real keys have 1,536 and 2,048 dimensions, and there are far too many ways to turn to try them one by one. But the turn that brings known pairs closest together has a textbook formula. Give it pairs of keys for a few hundred words, the same word in both models, and it returns the rotation in a single calculation, without the step-by-step training used for neural networks. Then the rotation is frozen and used on words it has never seen. SmolLM2's keys are longer than Qwen's, so the rotation places Qwen's 1,536 directions inside SmolLM2's 2,048; going the other way, 512 directions are dropped.</p>
+    <p>Here is the real thing, flattened onto the page. Each grey dot is one of <span class="m-smol">SmolLM2</span>'s keys. They are the target and never move. Each coloured ring is <span class="m-qwen">Qwen</span>'s key for the same word. The animation plays once on its own; click a step to replay it.</p>
   </div>
   <figure class="wide card">
     <div class="row"><div class="seg" id="rotSeg"></div></div>
@@ -219,7 +249,7 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
     <figcaption id="rotCap"></figcaption>
   </figure>
   <div class="col"><details class="nerd"><summary>For data scientists</summary><div>
-    <p>Keys are centered on each side. With donor keys A and recipient keys B as rows, take the SVD of BᵀA = UΣVᵀ. The rotation is R = UVᵀ (semi-orthogonal when the widths differ, 1,536 vs 2,048), and the scale is the ratio of Frobenius norms. A key moves as b̂ = μ<sub>B</sub> + s·R(a − μ<sub>A</sub>). The plot is the recipient's top two principal components, so the rotation is drawn exactly as it acts, flattened.</p>
+    <p>Keys are centered on each side. With donor keys A and recipient keys B as rows, take the SVD of BᵀA = UΣVᵀ. The rotation is R = UVᵀ (semi-orthogonal when the widths differ, 1,536 vs 2,048), and the scale is the ratio of Frobenius norms. A key moves as b̂ = μ<sub>B</sub> + s·R(a − μ<sub>A</sub>). This is orthogonal Procrustes. The plot shows the recipient's top two principal components, so the rotation is drawn exactly as it acts, flattened.</p>
     <p id="rotPcaNote"></p>
   </div></details></div>
 </section>
@@ -229,49 +259,27 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <div class="col">
     <div class="kicker">5 · The test</div>
     <h2>Hand a model another model's key, and it answers from it</h2>
-    <p>Take "The capital of Germany is", and replace the key on "Germany" with <span class="m-qwen">Qwen</span>'s key for "France", rotated. If <span class="m-smol">SmolLM2</span> now says "Paris", the swap worked. We ran this on facts that the rotation never saw, in four directions.</p>
+    <p>Rings landing on dots is encouraging, but the real test is whether a model can use the key. Take "The capital of Germany is", and replace the key on "Germany" with <span class="m-qwen">Qwen</span>'s key for "France", rotated. If <span class="m-smol">SmolLM2</span> now says "Paris", the swap worked. We call the model that gives the key the donor and the one that receives it the recipient. We ran this on facts the rotation had never seen, in four directions: Qwen to SmolLM2, SmolLM2 to Qwen, Olmicro to Qwen and Qwen to Olmicro.</p>
   </div>
   <figure class="wide card"><div id="resultBars"></div><div class="legend" id="resultLegend"></div>
-    <figcaption>"Own key" is the best case: the recipient's own key for the inserted word. "Random rotation" uses the same recipe with a random turn.</figcaption></figure>
+    <figcaption>"Own key" is the best case: the recipient's own key for the inserted word. "Random rotation" uses the same recipe with a random turn. With about 180 test prompts per direction, each percentage is uncertain by roughly ±7 points.</figcaption></figure>
   <div class="col">
     <p id="hybridText"></p>
+    <p><b>What a swap shows, and what it does not.</b> In this test the recipient already knows the answer for the inserted word; the key only has to tell it which word is meant. So a working swap means the key carries a word's identity in a form the other model can read. It does not mean a fact moved from one model to the other. Several later chapters turn on this difference.</p>
     <details class="nerd"><summary>For data scientists</summary><div id="nerdResults"></div></details>
   </div>
 </section>
 
-<!-- 6 -->
-<section class="chap">
-  <div class="col">
-    <div class="kicker">6 · Where the key lives</div>
-    <h2>Too early it is just a word, too late the answer is already out</h2>
-    <p>The swap only works in a band of layers. Low down, the numbers on the last word of "Czech Republic" still mean little more than "Republic". High up, the model has already fetched the answer and moved it on, so changing the card changes nothing. The sweet spot sits around a third to two fifths of the way up.</p>
-  </div>
-  <figure class="wide card"><div id="depthChart"></div><div class="legend" id="depthLegend"></div>
-    <figcaption>Swap success at each depth, donor and recipient at the same relative height, on validation facts. The orange line is a popular similarity score between models (mutual nearest neighbours).</figcaption></figure>
-  <div class="col">
-    <p class="callout">Looking alike is not the same as being usable.</p>
-    <p>The similarity score keeps rising in layers where the swap no longer works. Two models can agree on who is near whom at a layer where nobody is reading the key anymore.</p>
-  </div>
+<section class="col act">
+  <div class="kicker">Part II</div>
+  <h2>What travels</h2>
+  <p>If two models share the shape of their keys, what else is in that shape?</p>
 </section>
 
-<!-- 7 -->
-<section class="chap">
-  <div class="col">
-    <div class="kicker">7 · The honest footnote</div>
-    <h2>Every flat picture of this is mostly empty</h2>
-    <p>The scatter plot in chapter 4 shows two dimensions out of more than a thousand. Those two axes hold only <b data-v="rotation.var.recipient" data-f="pct"></b> of the spread of the keys. So we asked: if the rotation is only allowed to use the top <i>k</i> directions, how often does the swap still work?</p>
-  </div>
-  <figure class="wide card"><div id="compChart"></div><div class="legend" id="compLegend"></div>
-    <figcaption>Swap success when each model's key is cut down to its top k principal components before rotating.</figcaption></figure>
-  <div class="col">
-    <p>With the two directions you can see, the swap works about as often as with a random rotation. The meaning is spread across hundreds of directions. In the full space, though, the rotated key's nearest neighbour is the right word <b data-v="rotation.nn.rotated" data-f="pct"></b> of the time.</p>
-  </div>
-</section>
-
-<!-- 8 geo -->
+<!-- 6 geo -->
 <section class="chap" id="chGeo">
   <div class="col">
-    <div class="kicker">8 · A map inside</div>
+    <div class="kicker">6 · A map inside</div>
     <h2 id="geoTitle">There is a world map in the keys</h2>
     <p id="geoText1"></p>
   </div>
@@ -288,10 +296,10 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   </div>
 </section>
 
-<!-- 9 people & time -->
+<!-- 7 people & time -->
 <section class="chap" id="chPeople">
   <div class="col">
-    <div class="kicker">9 · Where people live, when things happened</div>
+    <div class="kicker">7 · People and dates</div>
     <h2 id="peopleTitle"></h2>
     <p id="peopleText"></p>
   </div>
@@ -300,10 +308,10 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <figure class="wide card"><div class="two"><div id="timeQ"></div><div id="timeS"></div></div><figcaption id="timeCap"></figcaption></figure>
 </section>
 
-<!-- 10 mix -->
+<!-- 8 mix -->
 <section class="chap" id="chMix">
   <div class="col">
-    <div class="kicker">10 · Halfway</div>
+    <div class="kicker">8 · Halfway</div>
     <h2>What is halfway between Panama and the Czech Republic?</h2>
     <p id="mixText"></p>
   </div>
@@ -317,26 +325,66 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <div class="col"><p id="mixText2"></p><div class="chips" id="mixOdd"></div></div>
 </section>
 
-<!-- 11 telephone -->
+<section class="col act">
+  <div class="kicker">Part III</div>
+  <h2>Trying to break it</h2>
+  <p>How many times can a key be translated, how precise does it need to be, and where in the model does it live?</p>
+</section>
+
+<!-- 9 telephone -->
 <section class="chap" id="chTel">
   <div class="col">
-    <div class="kicker">11 · Telephone</div>
-    <h2>Pass a word around three models, again and again</h2>
+    <div class="kicker">9 · Telephone</div>
+    <h2>Pass a word around three models, thirty times</h2>
     <p id="telText"></p>
   </div>
   <figure class="wide card"><div id="telChart"></div><div class="legend" id="telLegend"></div><figcaption id="telCap"></figcaption></figure>
   <div class="col"><p id="telText2"></p><div class="qa" id="telStories"></div></div>
 </section>
 
-<!-- 12 noise -->
+<!-- 10 noise -->
 <section class="chap" id="chNoise">
   <div class="col">
-    <div class="kicker">12 · Harmless errors</div>
+    <div class="kicker">10 · Noise</div>
     <h2 id="noiseTitle"></h2>
     <p id="noiseText"></p>
   </div>
   <figure class="wide card"><div id="noiseChart"></div><div class="legend" id="noiseLegend"></div><figcaption id="noiseCap"></figcaption></figure>
   <div class="col"><p id="noiseText2"></p></div>
+</section>
+
+<!-- 11 depth -->
+<section class="chap">
+  <div class="col">
+    <div class="kicker">11 · Where the key lives</div>
+    <h2>Too low it is still just a word; too high the answer has already left</h2>
+    <p>The swap only works in a band of layers. Low down, the numbers on the last word of "Czech Republic" still mean little more than "Republic". High up, the model has already fetched the answer and moved it to the last word, so replacing the key changes nothing. The sweet spot sits roughly between a third and halfway up.</p>
+  </div>
+  <figure class="wide card"><div id="depthChart"></div><div class="legend" id="depthLegend"></div>
+    <figcaption>Swap success at each depth, donor and recipient at the same relative height, on facts set aside for choosing the layer. The orange line is a popular measure of how alike two models are: how often a word has the same nearest neighbours in both (mutual nearest neighbours, the measure behind the Platonic Representation Hypothesis).</figcaption></figure>
+  <div class="col">
+    <p>That similarity measure keeps rising in the upper layers, where the swap no longer works. So the layers where two models look most alike are not the layers where a swap works: up there, the key no longer affects the answer.</p>
+  </div>
+</section>
+
+<!-- 12 compression -->
+<section class="chap">
+  <div class="col">
+    <div class="kicker">12 · The flat-picture problem</div>
+    <h2>A flat picture shows only a sliver of a key</h2>
+    <p>The scatter plot in chapter 4 squeezes keys with more than a thousand dimensions onto a flat page. The two directions it keeps hold only <b data-v="rotation.var.recipient" data-f="pct"></b> of how much the keys vary. So we asked: if the rotation may only use each model's top few directions (2, 4, 8 and so on up to 128), the ones along which keys vary most, how often does the swap still work?</p>
+  </div>
+  <figure class="wide card"><div id="compChart"></div><div class="legend" id="compLegend"></div>
+    <figcaption>Swap success when each model's key is cut down to its top few directions (principal components) before rotating.</figcaption></figure>
+  <div class="col">
+    <p>With the two directions a picture can show, the swap works about as often as with a random rotation. The meaning is spread across hundreds of directions, and a flat picture shows the shape while hiding almost everything the model reads. In the full space, the rotated key's closest SmolLM2 key, among the 89 words held out from the fit, is the right one <b data-v="rotation.nn.rotated" data-f="pct"></b> of the time.</p>
+  </div>
+</section>
+
+<section class="col act">
+  <div class="kicker">Part IV</div>
+  <h2>Where it comes from</h2>
+  <p>Watching the shared shape form while a model trains, and what another model's key can do for a model that cannot reach a fact.</p>
 </section>
 
 <!-- 13 checkpoints -->
@@ -365,25 +413,34 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <div class="col"><p id="borrowText2"></p></div>
 </section>
 
-<!-- 15 -->
 <section class="chap">
   <div class="col">
-    <div class="kicker">15 · Odds and ends</div>
+    <div class="kicker">Odds and ends</div>
     <h2>Small things we noticed</h2>
   </div>
-  <figure class="wide card"><div id="relBars"></div><figcaption>Swap success by kind of fact, Qwen key into SmolLM2, held-out facts.</figcaption></figure>
+  <figure class="wide card"><div id="relBars"></div><figcaption>Swap success by kind of fact, Qwen key into SmolLM2, on facts the rotation never saw.</figcaption></figure>
   <div class="col qa" id="odds"></div>
 </section>
 
 <section class="chap">
   <div class="col">
-    <div class="kicker">16 · Open questions</div>
+    <div class="kicker">Takeaways</div>
+    <h2>What we take from this</h2>
+    <p id="takeaway1"></p>
+    <p id="takeaway2"></p>
+    <p>It is a small study: one random split of the facts, a few hundred facts in all, and some results that rest on a handful of examples. The questions below are the ones we would chase next.</p>
+  </div>
+</section>
+
+<section class="chap">
+  <div class="col">
+    <div class="kicker">Open questions</div>
     <h2>Things we did not get to</h2>
     <div class="qa">
-      <div class="card"><b>Does the shared part grow with size?</b> Olmicro comes in five sizes, from 275 million to 2.7 billion parameters, trained on the same data in the same order. Do bigger models share more of their key with each other?</div>
-      <div class="card"><b>Is the private part good for anything?</b> A third of every key is lost on the first lap of the telephone game and never missed. Is it noise, or a style that only that model can read?</div>
+      <div class="card"><b>Does the shared part grow with size?</b> Olmicro comes in five sizes, from 275 million to 2.7 billion parameters, trained on the same data in the same order. Do bigger models share more of their keys with each other?</div>
+      <div class="card"><b>Is the private part good for anything?</b> A third of every key is lost on the first lap of the telephone game and never missed. Is it noise, or a style that only its own model can read?</div>
       <div class="card"><b>Can two keys beat one?</b> If Qwen and SmolLM2 each half-know a fact, does a blend of their keys reach it more often than either alone?</div>
-      <div class="card"><b>Beyond facts.</b> Everything here is "X is the capital of Y". Do moods, styles or coding habits travel through a rotation too?</div>
+      <div class="card"><b>Beyond facts.</b> Everything here is of the form "X is the capital of Y". Do moods, styles or coding habits travel through a rotation too?</div>
     </div>
   </div>
 </section>
@@ -422,10 +479,10 @@ fetch("data.json").then(r => r.json()).then(d => { D = d; draw(); addEventListen
 function debounce(f, t) { let h; return () => { clearTimeout(h); h = setTimeout(f, t); }; }
 function fillValues() { document.querySelectorAll("[data-v]").forEach(el => { const v = get(D, el.dataset.v); el.textContent = v == null ? "–" : (F[el.dataset.f] || String)(v); }); }
 
-function draw() { fillValues(); drawHook(); redraw(); drawTables(); drawText(); rotAutoplay(); }
+function draw() { fillValues(); drawHook(); initToy(); redraw(); drawTables(); drawText(); rotAutoplay(); }
 function redraw() {
   const safe = f => { try { f(); } catch (e) { console.error(e); } };
-  [drawKey, drawBarcodes, drawSim, drawRotation, drawResults, drawDepth, drawComp, drawGeo, drawPeople, drawTime, drawMix, drawTel, drawNoise, drawCkpt, drawCkptGeo, drawBorrow, drawRelBars].forEach(safe);
+  [drawKey, drawBarcodes, drawSim, drawToy, drawRotation, drawResults, drawDepth, drawComp, drawGeo, drawPeople, drawTime, drawMix, drawTel, drawNoise, drawCkpt, drawCkptGeo, drawBorrow, drawRelBars].forEach(safe);
 }
 
 // ---------- hook ----------
@@ -444,13 +501,13 @@ function drawHook() {
     <div class="step">
       <h3><span class="n">2</span><span>Borrow a word from <span class="m-qwen">Qwen</span></span></h3>
       <div class="prompt">${sent(x, "subj")}</div>
-      <p>Qwen is a different model, from a different lab. Inside, it turns ${q(x.subj)} into a long list of numbers. We turn that list with one fixed rotation and slip it into SmolLM2, in place of its own numbers for ${q(y.subj)}.</p>
+      <p>Qwen is a different model, from a different lab. Inside, it converts ${q(x.subj)} into a long list of numbers. We rotate that list (chapter 4 shows how) and slip it into SmolLM2, in place of its own numbers for ${q(y.subj)}.</p>
     </div>
     <div class="arrow" aria-hidden="true">→</div>
     <div class="step">
       <h3><span class="n">3</span><span>Ask SmolLM2 again</span></h3>
       <div class="prompt">${sent(y, "subj")} <span class="ans" id="hookAns"></span></div>
-      <p><span class="ok">✓</span> The sentence still says ${q(y.subj)}, but SmolLM2 answers for ${q(x.subj)}. It understood numbers that came from another model.</p>
+      <p><span class="ok">✓</span> The sentence still says ${q(y.subj)}, but SmolLM2 answers for ${q(x.subj)}. It used numbers that came from another model.</p>
     </div>`;
   typeOut($("hookAns"), e.rotated);
   $("hookVerdict").innerHTML = `<span class="no">✗</span> <b>Control:</b> turn the same numbers by a random rotation instead, and SmolLM2 says ${q(e.random)}. The rotation has to be the right one. How to find it is chapter 4.`;
@@ -520,7 +577,7 @@ function drawSim() {
   heat("simQ", D.shape.sim.qwen, D.shape.subjects, "qwen");
   heat("simS", D.shape.sim.smol, D.shape.subjects, "smol");
   const a = D.shape.agree;
-  $("simCap").innerHTML = `Cosine similarity between keys, each model in its own space. Within the capitals alone, the two grids correlate at <b>${a.country_capital.qwen_smol.toFixed(2)}</b>; within people at <b>${a.person_country.qwen_smol.toFixed(2)}</b>. Hover any square.`;
+  $("simCap").innerHTML = `Similarity between keys (cosine), each model in its own space. Compared within one kind of fact, so that the shared sentence does not inflate the score, the two grids correlate at <b>${a.country_capital.qwen_smol.toFixed(2)}</b> for capitals and <b>${a.person_country.qwen_smol.toFixed(2)}</b> for people. Point at any square to see the pair.`;
 }
 function drawTables() {
   const nn = D.shape.nn;
@@ -529,7 +586,50 @@ function drawTables() {
   const a = D.shape.agree;
   $("nerdShape").innerHTML = `<p>Keys are taken at Qwen layer ${D.shape.layers.qwen}, SmolLM2 layer ${D.shape.layers.smol} and Olmicro layer ${D.shape.layers.olmi}, centered, then compared by cosine. Agreement is the Pearson correlation between the upper triangles of two similarity matrices, computed inside one kind of fact so that the shared prompt template does not inflate it:</p>
     <table><thead><tr><th>Facts</th><th>Qwen · SmolLM2</th><th>Qwen · Olmicro</th><th>SmolLM2 · Olmicro</th></tr></thead><tbody>${Object.entries(a).map(([k, v]) => `<tr><td>${RELN[k]}</td><td>${v.qwen_smol.toFixed(2)}</td><td>${v.qwen_olmi.toFixed(2)}</td><td>${v.smol_olmi.toFixed(2)}</td></tr>`).join("")}</tbody></table>
-    <p>This is the "Platonic Representation Hypothesis" in one table: different models trained on different data converge on similar geometry.</p>`;
+    <p>This is what the Platonic Representation Hypothesis predicts: different models, trained on different data, converge on similar geometry.</p>`;
+}
+
+// ---------- 4a: a toy rotation in two dimensions (hand-made, not data) ----------
+const TOY = [["France", -0.95, 0.55, 0], ["Spain", -1.2, 0.2, 0], ["Italy", -0.65, 0.25, 0],
+  ["gold", 0.9, 0.7, 5], ["silver", 1.15, 0.4, 5], ["iron", 0.7, 0.25, 5],
+  ["Mozart", -0.05, -0.85, 7], ["Beethoven", 0.35, -1.0, 7]];
+const TOY_TILT = 128 * Math.PI / 180;
+const TOY_JIT = [[0.06, -0.05], [-0.04, 0.07], [0.05, 0.04], [-0.06, -0.03], [0.04, -0.06], [-0.05, 0.05], [0.07, 0.03], [-0.03, -0.07]];
+const rot2 = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+const toySrc = TOY.map((t, i) => { const r = rot2([t[1], t[2]], TOY_TILT); return [r[0] + TOY_JIT[i][0], r[1] + TOY_JIT[i][1]]; });
+let toyDeg = 0, toyAnim = null;
+// The best angle in closed form: the 2D case of orthogonal Procrustes.
+function toyBestDeg() { let c = 0, d = 0; TOY.forEach((t, i) => { const p = toySrc[i]; c += p[0] * t[2] - p[1] * t[1]; d += p[0] * t[1] + p[1] * t[2]; }); return Math.atan2(c, d) * 180 / Math.PI; }
+function toyStop() { if (toyAnim) cancelAnimationFrame(toyAnim); toyAnim = null; }
+function initToy() {
+  const sl = $("toyTurn");
+  sl.oninput = e => { toyStop(); toyDeg = +e.target.value; drawToy(); };
+  $("toyBest").onclick = () => {
+    toyStop();
+    const to = toyBestDeg(), from = toyDeg;
+    if (reduceMotion) { toyDeg = to; sl.value = Math.round(to); drawToy(); return; }
+    const t0 = performance.now(), dur = 1100;
+    const step = now => { const k = Math.min(1, (now - t0) / dur); toyDeg = from + (to - from) * d3.easeCubicInOut(k); sl.value = Math.round(toyDeg); drawToy(); toyAnim = k < 1 ? requestAnimationFrame(step) : null; };
+    toyAnim = requestAnimationFrame(step);
+  };
+}
+function drawToy() {
+  const host = $("toyPlot");
+  const w = W("toyPlot"), h = w < 600 ? Math.round(w * 0.85) : Math.round(Math.min(w * 0.5, 380)), sc = Math.min(w, h) / 2.7;
+  const X = v => w / 2 + v * sc, Y = v => h / 2 - v * sc;
+  let svg = d3.select(host).select("svg");
+  if (svg.empty()) { svg = d3.select(host).append("svg").attr("role", "img").attr("aria-label", "Toy: two maps of the same eight words, one turned"); ["ln", "b", "t", "a"].forEach(c => svg.append("g").attr("class", c)); }
+  svg.attr("viewBox", `0 0 ${w} ${h}`);
+  const ang = toyDeg * Math.PI / 180;
+  const rows = TOY.map((t, i) => ({ word: t[0], t: [t[1], t[2]], p: rot2(toySrc[i], ang), c: relColor(REL[t[3]]) }));
+  svg.select(".ln").selectAll("line").data(rows).join("line").attr("stroke", "var(--ink-3)").attr("stroke-width", 1.2).attr("stroke-dasharray", "3 3")
+    .attr("x1", r => X(r.p[0])).attr("y1", r => Y(r.p[1])).attr("x2", r => X(r.t[0])).attr("y2", r => Y(r.t[1]));
+  svg.select(".b").selectAll("circle").data(rows).join("circle").attr("r", 6).attr("fill", "var(--ink-3)").attr("opacity", 0.6).attr("cx", r => X(r.t[0])).attr("cy", r => Y(r.t[1]));
+  svg.select(".t").selectAll("text").data(rows).join("text").attr("class", "lab2").attr("x", r => X(r.t[0]) + 13).attr("y", r => Y(r.t[1]) + 4).text(r => r.word);
+  svg.select(".a").selectAll("circle").data(rows).join("circle").attr("r", 8).attr("fill", "none").attr("stroke-width", 2.2).attr("stroke", r => r.c).attr("cx", r => X(r.p[0])).attr("cy", r => Y(r.p[1]));
+  const gap = d3.mean(rows, r => Math.hypot(r.p[0] - r.t[0], r.p[1] - r.t[1]));
+  const done = Math.abs(((toyDeg - toyBestDeg()) % 360 + 540) % 360 - 180) < 4;
+  $("toyLegend").innerHTML = `<span><span class="dot" style="background:var(--ink-3);opacity:.6"></span>first map (fixed)</span><span><span class="dot" style="border:2px solid var(--ink-2)"></span>second map, tilted (turn it)</span><span>average gap <span class="gapbar"><span style="width:${Math.min(100, gap / 2 * 100).toFixed(0)}%"></span></span></span>${done ? `<span><span class="ok">✓</span> lined up</span>` : ""}`;
 }
 
 // ---------- 4: rotation ----------
@@ -585,7 +685,7 @@ function drawRotation() {
   $("rotCap").innerHTML = rotStage === 1 ? "Paste Qwen's numbers straight into SmolLM2, with no rotation, and all the rings collapse into one small heap in the middle, far from their grey dots. Number 7 of Qwen's key has nothing to do with number 7 of SmolLM2's." : rotStage === 2 ? "A random rotation does no better: the rings stay in a heap. Qwen's keys point into directions SmolLM2 barely uses." : `The fitted rotation drops each ring next to the grey dot of the same word. Lines join the pairs for words the rotation never saw. In the full space the nearest SmolLM2 key is the right word for <b>${F.pct(R.nn.rotated)}</b> of them (random rotation: ${F.pct(R.nn.random)}).`;
   const corr = (P, Q, d) => { const a = P.map(p => p[d]), b = Q.map(p => p[d]), ma = d3.mean(a), mb = d3.mean(b);
     return d3.sum(a, (v, i) => (v - ma) * (b[i] - mb)) / Math.sqrt(d3.sum(a, v => (v - ma) ** 2) * d3.sum(b, v => (v - mb) ** 2)); };
-  $("rotPcaNote").innerHTML = `A curiosity: run PCA on each model separately, Qwen's keys on Qwen's own top two components and SmolLM2's on SmolLM2's, and the two flat pictures nearly coincide (correlation ${Math.abs(corr(R.a_own, R.b, 0)).toFixed(2)} and ${Math.abs(corr(R.a_own, R.b, 1)).toFixed(2)} on the two axes, up to the arbitrary sign of each component). PCA finds the same main directions in both clouds without being told which word is which. That is the shared shape again. But two directions are not enough to carry a key: chapter 7.`;
+  $("rotPcaNote").innerHTML = `A curiosity: run PCA on each model separately, Qwen's keys on Qwen's own top two components and SmolLM2's on SmolLM2's, and the two flat pictures nearly coincide (correlation ${Math.abs(corr(R.a_own, R.b, 0)).toFixed(2)} and ${Math.abs(corr(R.a_own, R.b, 1)).toFixed(2)} on the two axes, up to the arbitrary sign of each component, and measured across all kinds of fact, so partly because each kind forms its own cluster in both models). PCA finds the same main directions in both clouds without being told which word is which. That is the shared shape again. But two directions are not enough to carry a key: see chapter 12.`;
 }
 const RCOL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
 const RCOLD = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
@@ -649,11 +749,11 @@ function drawResults() {
            { label: "random rotation", value: d.test.random_rotation, color: "var(--neg)", n: d.n }] }; }), { label: "Swap success by direction", lw: 230 });
   $("resultLegend").innerHTML = "";
   const o = dirs.olmi_qwen, qo = dirs.qwen_olmi;
-  $("hybridText").innerHTML = o ? `<b>A twist the original post could not test.</b> <span class="m-olmi">Olmicro</span> is a hybrid: 16 of its 20 layers are recurrent, not attention. It never "looks back" at the word "France"; it carries a running summary forward instead. Its key still moves into <span class="m-qwen">Qwen</span> and works ${F.pct(o.test.rotated)} of the time${qo ? `, and Qwen's key works inside Olmicro ${F.pct(qo.test.rotated)} of the time` : ""}. The shared shape is not an accident of one architecture.` : "";
+  $("hybridText").innerHTML = o ? `The models in the original post are all transformers, which can look back at every earlier word at every layer. <span class="m-olmi">Olmicro</span> is built differently. Sixteen of its 20 layers are recurrent: instead of looking back at "France", they carry a running summary forward, the way you keep the gist of a sentence in mind while reading on. Rotated into <span class="m-qwen">Qwen</span>, its keys work ${F.pct(o.test.rotated)} of the time${qo ? `, and Qwen's keys work inside Olmicro ${F.pct(qo.test.rotated)} of the time` : ""}. So the shared shape is not limited to transformers: a model whose layers are mostly recurrent shares it too.` : "";
   const rows = order.map(k => { const d = dirs[k]; return `<tr><td>${D.short[d.donor]} → ${D.short[d.recipient]}</td><td>${d.best.LA} / ${d.best.LB}</td><td>${F.pct(d.test.rotated)}</td><td>${F.pct(d.test.self)}</td><td>${F.pct(d.test.rotated / d.test.self)}</td><td>${F.pct(d.test.random_rotation)}</td><td>${F.pct(d.test.shuffled_pairs)}</td><td>${d.n}</td></tr>`; }).join("");
   $("nerdResults").innerHTML = `<p>Facts both models recall on their own, split by subject 60/20/20 into fitting, layer choice and test. Each test fact goes into two other subjects' prompts of the same kind. Success means the recipient's greedy continuation starts with the inserted subject's answer.</p>
     <div class="tscroll"><table><thead><tr><th>Direction</th><th>Layers</th><th>Rotated</th><th>Own key</th><th>Kept</th><th>Random</th><th>Shuffled pairs</th><th>n</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p>The original post reports a median of 41% transfer and 73% of the own-key ceiling over 20 pairs of larger models.</p>`;
+    <p>The original post reports a median of 41% transfer and 73% of the own-key ceiling over 20 pairs of larger models. Our facts and our success test differ from the original post's, so the numbers are not directly comparable. Rates for the same direction also differ by a few points between chapters of this page, because each experiment uses its own set of facts; with about 180 prompts, such differences are within noise.</p>`;
 }
 
 // ---------- 6: depth ----------
@@ -784,7 +884,7 @@ function drawMixOut() {
   const [p, q] = fx.tpl.split("{}");
   const third = !r.says_x[i] && !r.says_z[i];
   $("mixOut").innerHTML = `${esc(p)}<span class="subj">${Math.round((1 - a) * 100)}% ${esc(fx.subj)} + ${Math.round(a * 100)}% ${esc(fz.subj)}</span>${esc(q)} <span class="ans">${esc(r.outs[i])}</span>`;
-  $("mixCap").innerHTML = third ? `Neither ${esc(fx.ans)} nor ${esc(fz.ans)}: the model found a third answer in between.` : `Drag the slider to blend the two keys. The lines show how likely each answer is as the first word.`;
+  $("mixCap").innerHTML = third ? `Neither ${esc(fx.ans)} nor ${esc(fz.ans)}, but a third answer.` : `Drag the slider to blend the two keys. The lines show how likely each answer is as the first word.`;
   const svg = d3.select("#mixChart svg"); const w = W("mixChart");
   const x = d3.scaleLinear().domain([0, 1]).range([44, w - 16]);
   svg.select(".mixcur").attr("x1", x(a)).attr("x2", x(a));
@@ -874,45 +974,45 @@ function drawRelBars() {
 function drawText() {
   if (D.mix) {
     const ms = D.mixStats;
-    $("mixText").innerHTML = `Keys are lists of numbers, so you can blend them. Take 40% of <span class="m-qwen">Qwen</span>'s key for "Panama" and 60% of its key for "Czech Republic", put the blend into "The capital of Panama is", and Qwen answers <b>Madrid</b>: a Spanish-speaking country plus a European one. Pick any pair below and slide.`;
-    $("mixText2").innerHTML = `Most blends simply switch from one answer to the other. About <b>${F.pct(ms.third_share)}</b> of the time the model lands on a third answer, and the third answers make sense. A second pattern: the original word holds on. Half the blends only switch once the mix is <b>${F.pct(ms.median_flip)}</b> the other word, because the words after the swap already heard the original word in the layers below it.`;
+    $("mixText").innerHTML = `Keys are lists of numbers, so you can blend two of them, the way you would mix two paints. Take 40% of <span class="m-qwen">Qwen</span>'s key for "Panama" and 60% of its key for "Czech Republic", put the blend in place of "Panama" in "The capital of Panama is", and Qwen answers <b>Madrid</b>. One way to read it: the capital of a Spanish-speaking country in Europe. Pick a pair below and drag the slider.`;
+    $("mixText2").innerHTML = `Most blends just flip from one answer to the other. About <b>${F.pct(ms.third_share)}</b> of the time the model lands on a third answer instead, and some of those make sense in the same way, as in the examples below. The flip also comes late: in half the blends, the answer only changes once the blend is at least <b>${F.pct(ms.median_flip)}</b> the new word. One possible reason, which we did not test: the swap happens partway up the model, and by then the words after "Panama" have already read the original "Panama" in the layers below, so that leftover copy pulls the answer back.`;
     $("mixOdd").innerHTML = D.mixOdd.map(o => `<button class="pill" type="button" data-row="${o.row}">${esc(o.a)} + ${esc(o.b)} → <b>${o.third.map(esc).join(" → ")}</b></button>`).join("");
     $("mixOdd").querySelectorAll("button").forEach(b => b.onclick = () => { mixRow = +b.dataset.row; $("mixPick").value = mixRow; const r = D.mix.rows[mixRow]; const k = r.says_x.findIndex((v, i) => !v && !r.says_z[i]); mixA = k >= 0 ? k : 5; $("mixSlider").value = mixA; drawMix(); $("chMix").scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
   if (D.telephone) {
     const T = D.telephone, l1 = T.laps[1], last = T.laps[T.laps.length - 1];
-    $("telText").innerHTML = `In the children's game, a whispered message is ruined in a few steps. Here we take <span class="m-qwen">Qwen</span>'s key, rotate it into <span class="m-smol">SmolLM2</span>, from there into <span class="m-olmi">Olmicro</span>, and back into Qwen. That is one lap: three translations between three private alphabets. Then we go round again, ten times.`;
-    $("telText2").innerHTML = `Two surprises. The message survives: after one lap Qwen still answers correctly <b>${F.pct(l1.acc)}</b> of the time, better than a single direct hop from SmolLM2 (${F.pct(T.one_hop.smol)}), because what comes back is Qwen's own. And it stops degrading. Similarity to the original drops to ${l1.cos.toFixed(2)} on the first lap and then stays flat; after ten laps, thirty rotations, the nearest key is still the right word ${F.pct(last.same_subject)} of the time. What gets lost is lost at once: the private part of the key. The shared part goes round and round. When an answer does slip, it slips to a neighbour: Zola becomes Proust, Atwood becomes Bradbury, and Eliud Kipchoge ends up born in Austria, where he ran the first marathon under two hours.`;
-    $("telCap").innerHTML = `Held-out facts known to all three models, two prompts each. The dashed line is the cosine between the travelling key and the original, after removing the average key.`;
+    $("telText").innerHTML = `In the children's game, a whispered message falls apart after a few people. We expected the same here: every rotation is imperfect, so the errors should pile up. We take <span class="m-qwen">Qwen</span>'s key, rotate it into <span class="m-smol">SmolLM2</span>, from there into <span class="m-olmi">Olmicro</span>, and back into Qwen. That is one lap, three translations. Then we go around again: ten laps in all, thirty translations.`;
+    $("telText2").innerHTML = `Two things surprised us. With its own, untouched key, Qwen gets ${F.pct(T.laps[0].acc)} of these right. After one lap it still answers correctly <b>${F.pct(l1.acc)}</b> of the time, more often than after a single direct hop from SmolLM2 (${F.pct(T.one_hop.smol)}). A likely reason: what survives the lap is Qwen's own version of the shared part, while a direct hop brings SmolLM2's version of it. And the decay mostly stops. Right answers hold around 80% for seven laps and only slip to <b>${F.pct(last.acc)}</b> by the tenth, while the similarity to the original key drops to ${l1.cos.toFixed(2)} on the first lap and then barely moves. After thirty translations, the closest Qwen key to the travelling one is still the right word ${F.pct(last.same_subject)} of the time.<br><br>Our reading: part of every key is private to its model and is lost on the first lap; the shared part survives ten laps largely intact. When an answer does slip, it usually slips to a neighbour. Zola becomes Proust, Atwood becomes Bradbury, and Eliud Kipchoge ends up born in Austria, where in 2019 he ran the marathon distance in under two hours.`;
+    $("telCap").innerHTML = `Facts all three models know, kept out of the fitting, two prompts each. The dashed line is how similar the travelling key is to the original (cosine), after removing the average key.`;
   }
   if (D.noise) {
     const N = D.noise, c = N.curve, at1 = c.find(d => d.eps === 1);
-    $("noiseTitle").textContent = "A key can be drowned in noise and still work";
-    $("noiseText").innerHTML = `How precise does a key have to be? We took Qwen's own keys and added random noise. Noise as large as the key itself, a second vector of the same length pointing in a random direction, still leaves the answer right <b>${F.pct(at1.acc)}</b> of the time. In 1,536 dimensions, a random direction is almost perpendicular to everything the model reads. High-dimensional space is roomy.`;
+    $("noiseTitle").textContent = "A key still works with noise as large as itself";
+    $("noiseText").innerHTML = `We took Qwen's own keys, which get ${F.pct(c[0].acc)} of these answers right untouched, and added random noise. Noise as large as the key itself (measured from the average key), a second arrow of the same length pointing in a random direction, still leaves the answer right <b>${F.pct(at1.acc)}</b> of the time. The number of dimensions is the likely explanation. In 1,536 dimensions, a random direction is almost at right angles to any particular direction, including the ones the model relies on, so most of the noise goes unnoticed.`;
     const s_ = N.translated.smol;
-    $("noiseText2").innerHTML = `The translated keys are about as far from the originals, a full key-length away, but they work only <b>${F.pct(s_.acc)}</b> of the time, worse than random noise of the same size. Their errors are not random: <b>${F.pct(s_.err_share_top64)}</b> of the error falls in the 64 directions where Qwen's keys differ most from each other, against ${F.pct(s_.noise_share_top64)} for random noise. The rotation gets some of the broad strokes wrong, and broad strokes are what tell one word from another.`;
-    $("noiseCap").innerHTML = `Held-out facts known to Qwen and SmolLM2, ${N.n} prompts. Noise size is the length of the added vector divided by the key's distance from the average key.`;
+    $("noiseText2").innerHTML = `SmolLM2's keys translated into Qwen miss their Qwen counterparts by about the same amount, a full key-length, yet they work only <b>${F.pct(s_.acc)}</b> of the time, worse than random noise of the same size. Their error is not random. <b>${F.pct(s_.err_share_top64)}</b> of it falls in the 64 directions along which Qwen's keys differ most from one another, against ${F.pct(s_.noise_share_top64)} for random noise. The rotation gets some of the broad strokes wrong, and errors along those directions seem to cost more than errors elsewhere.`;
+    $("noiseCap").innerHTML = `Facts Qwen and SmolLM2 both know, kept out of the fitting; ${N.n} prompts. Noise size is the length of the added arrow divided by the key's distance from the average key.`;
   }
   if (D.ckpt) {
     const C = D.ckpt, at = r => C.find(x => x.rev === r), fin = at("main"), s3 = at("stage1-step0003000"), s0 = at("stage1-step0000000");
     const pctTrain = rev => (stepOf(rev) / 308433 * 100);
-    $("ckptTitle").textContent = "Models learn the shared language first, and the facts later";
-    $("ckptText").innerHTML = `Ai2 published hundreds of snapshots of <span class="m-olmi">Olmicro</span> taken while it trained. We took seven, from the very first one (random numbers, before any training) to the finished model, and asked each the same two questions. How many of our facts does it get right? And does its key work inside <span class="m-qwen">Qwen</span>?`;
-    $("ckptCap").innerHTML = `Held-out facts that Qwen knows, two prompts each; Olmicro layer ${D.telephone ? D.telephone.layers.olmi : 6} into Qwen layer 8, with the rotation refitted for every snapshot. "init" is the network before its first training step. The dashed line stops where fewer than 10 facts are still unknown.`;
-    $("ckptText2").innerHTML = `Before training, Olmicro's keys are useless to Qwen: ${F.pct(s0.acc)}, the same as a random rotation. The shared shape is learned, not built into the architecture. Then it arrives fast. After ${pctTrain("stage1-step0003000").toFixed(0)}% of training, Olmicro knows ${F.pct(s3.recall)} of our facts and its keys already work in Qwen ${F.pct(s3.acc)} of the time, most of the way to the final ${F.pct(fin.acc)}. The other 99% of training adds facts, but barely improves the shared language.<br><br>The dashed line is the strangest part. It only counts facts that the snapshot itself gets <b>wrong</b>. Its keys still make Qwen answer them correctly ${F.pct(s3.acc_unknown)} of the time.`;
-    $("ckptCards").innerHTML = (D.ckptCards || []).map(c => { const f = fact(c.x); return `<div class="card story"><span class="kicker">Olmicro at ${pctTrain(c.rev) < 1 ? pctTrain(c.rev).toFixed(1) : pctTrain(c.rev).toFixed(0)}% of training</span>
+    $("ckptTitle").textContent = "Most of the shared shape forms in the first 1% of training";
+    $("ckptText").innerHTML = `Ai2 published hundreds of snapshots of <span class="m-olmi">Olmicro</span> taken while it trained. We took seven, from the very first one (random numbers, before any training) to the finished model, and measured two things for each: how many of our facts it gets right, and how often its keys work inside <span class="m-qwen">Qwen</span>.`;
+    $("ckptCap").innerHTML = `Facts Qwen knows, kept out of the fitting, two prompts each. Olmicro layer ${D.telephone ? D.telephone.layers.olmi : 6} into Qwen layer 8, with the rotation refitted for every snapshot. "init" is the network before its first training step. The dashed line stops where fewer than 10 facts are still unknown to the snapshot.`;
+    $("ckptText2").innerHTML = `Before training, Olmicro's keys are useless to Qwen: ${F.pct(s0.acc)}, the same as a random rotation. So the shared shape is learned, not built into the architecture. Then it arrives fast. After ${pctTrain("stage1-step0003000").toFixed(0)}% of training, Olmicro already knows ${F.pct(s3.recall)} of our facts, and its keys work in Qwen ${F.pct(s3.acc)} of the time, three quarters of the way to the final ${F.pct(fin.acc)}. The other 99% of training adds the last stretch of both.<br><br>The dashed line is the result we least expected. It counts only facts that the snapshot itself gets <b>wrong</b>. At 1% of training, Olmicro's keys still let Qwen, which knows these facts, answer ${F.pct(s3.acc_unknown)} of them correctly.`;
+    $("ckptCards").innerHTML = (D.ckptCards || []).map(c => { const f = fact(c.x); return `<div class="card story"><span class="kicker">Olmicro at ${pctTrain(c.rev) < 0.95 ? pctTrain(c.rev).toFixed(1) : pctTrain(c.rev).toFixed(0)}% of training</span>
       <div class="prompt" style="font-size:0.95rem">${promptOf(c.x)}</div>
       <div><span class="no">✗</span> Olmicro itself: <span class="mono">${esc(c.own.replace(/^\s+/, ""))}</span></div>
       <div><span class="ok">✓</span> Qwen with Olmicro's key: <span class="mono">${esc(c.qwen)}</span></div></div>`; }).join("");
-    $("ckptText4").innerHTML = `At 1% of its training, Olmicro makes a mistake many people make: the capital of Canada is Toronto. Hand its key for "Canada" to Qwen, and Qwen says Ottawa. The young model already holds an idea of Canada that another model can use, before it can use it itself.`;
-    $("ckptText3").innerHTML = D.ckpt_geo ? (() => { const g = D.ckpt_geo, gi = r => g.find(x => x.rev === r); return `The world map shows up just as early. Read from Olmicro's own keys, its error falls from ${F.int(gi("stage1-step0000000").km)} km before training, no better than guessing, to ${F.int(gi("stage1-step0001000").km)} km after 0.3% of training and ${F.int(gi("stage1-step0010000").km)} km after 3%, about where it ends. Time comes a little later. At step 1,000 the year ruler is still guessing (${Math.round(gi("stage1-step0001000").years)} years off); by step 3,000 it is down to ${Math.round(gi("stage1-step0003000").years)}. Space before time.`; })() : "";
-    $("ckptGeoCap").innerHTML = `A fresh geography ruler for every snapshot, trained and tested on Olmicro's own keys (layer 6), five-fold cross-validated.`;
+    $("ckptText4").innerHTML = `Take the first card. At 1% of its training, Olmicro makes a mistake many people make: it says the capital of Canada is Toronto. Hand its key for "Canada" to Qwen, and Qwen says Ottawa. The young model's key already tells Qwen which country is meant, well enough for Qwen to supply the capital, before the young model can answer correctly itself.`;
+    $("ckptText3").innerHTML = D.ckpt_geo ? (() => { const g = D.ckpt_geo, gi = r => g.find(x => x.rev === r); return `The world map shows up just as early. Read from Olmicro's own keys, the map's error falls from ${F.int(gi("stage1-step0000000").km)} km before training, no better than guessing, to ${F.int(gi("stage1-step0001000").km)} km after 0.3% of training and ${F.int(gi("stage1-step0010000").km)} km after 3%. From there on it stays between about 1,900 and 2,100 km. Dates come a little later. At 0.3% of training the year ruler is no better than guessing (a typical error of ${Math.round(gi("stage1-step0001000").years)} years, against ${D.geo ? Math.round(D.geo.time.mean_baseline.median_abs) : 70} for always guessing the average year); by 1% it is down to ${Math.round(gi("stage1-step0003000").years)}, close to the finished model's ${Math.round(gi("main").years)}.`; })() : "";
+    $("ckptGeoCap").innerHTML = `A fresh geography ruler for every snapshot, trained and tested on Olmicro's own keys (layer 6); each place is scored by a ruler trained on the other four fifths.`;
   }
   if (D.borrow) {
     const B = D.borrowStats;
-    $("borrowTitle").textContent = "Sometimes a model only remembers with another model's key";
-    $("borrowText").innerHTML = `Qwen gets a handful of our facts wrong that SmolLM2 or Olmicro get right. What happens if Qwen reads the question with the other model's key in place of its own? Usually nothing changes. For <b>${B.recovered} of ${B.facts}</b> of those facts, Qwen suddenly answers correctly. A random rotation fixes none.`;
-    $("borrowText2").innerHTML = `The original post calls these <i>dark memories</i>: facts that are somewhere in the weights, but that the model's own key fails to reach. With four cases and two layers tried, take it as an anecdote rather than a measurement. Still: Qwen alone says the Corolla is made by Coca-Cola. Given Olmicro's key for "Corolla", it says Toyota.`;
+    $("borrowTitle").textContent = "Sometimes another model's key gets the answer Qwen misses";
+    $("borrowText").innerHTML = `Qwen gets a handful of our facts wrong that SmolLM2 or Olmicro get right. What happens if Qwen reads the question with the other model's key in place of its own? Usually nothing. But for <b>${B.recovered} of those ${B.facts}</b> facts, Qwen answers correctly, and a random rotation fixes none.`;
+    $("borrowText2").innerHTML = `The original post calls facts like these <i>dark memories</i>: facts that are somewhere in Qwen's weights, but that its own key fails to reach. There is a second reading. The donor model knows the fact, so its key may carry part of the answer along with it; chapter 7 showed that keys carry attributes such as a birthplace. Four cases cannot tell the two readings apart, and with two layers tried, treat this as an anecdote rather than a measurement. For example: on its own, Qwen says the Corolla is made by Coca-Cola. Given Olmicro's key for "Corolla", it says Toyota.`;
   }
   const pr = D.per_relation, best = Object.entries(pr).sort((a, b) => b[1].acc - a[1].acc);
   const d0 = D.directions.qwen_smol.test;
@@ -925,23 +1025,29 @@ function drawText() {
   const G = D.geo;
   if (G) {
     const s = G.space;
-    $("geoTitle").textContent = "There is a world map in the keys, and part of it survives the trip";
-    $("geoText1").innerHTML = `Teach a straight-line ruler to read latitude and longitude off <span class="m-qwen">Qwen</span>'s keys for capitals, cities and landmarks. Then test it on places it was never shown. It puts them a median of <b>${F.int(s.qwen_own.median_km)} km</b> from where they are. Always guessing the average spot would miss by ${F.int(s.mean_baseline.median_km)} km. Nobody told the model about maps. It picked up the geometry of the planet from text.`;
-    $("geoText2").innerHTML = `Now the part nobody had tried. We fit the rotation from <span class="m-smol">SmolLM2</span> to Qwen <b>without a single place in it</b>: only novels, paintings, people, chemical elements and products. Then we push SmolLM2's place keys through it and read them with Qwen's ruler. The map comes back blurrier, a median of ${F.int(s.smol_via_qwen_probe.median_km)} km off, but clearly a map: a random rotation gives ${F.int(s.smol_random_rotation.median_km)} km, no better than guessing. A turn learned from books carries part of the shape of the world.`;
+    $("geoTitle").textContent = "The keys hold a rough world map, and part of it survives the trip";
+    $("geoText1").innerHTML = `One way to see what a list of numbers holds is to try to read a quantity off it with a very simple formula, which we will call a ruler: multiply each number by a fixed weight and add them up. We fit rulers that read a position on the globe off <span class="m-qwen">Qwen</span>'s keys for capitals, cities and landmarks, then test them on places they were never shown. They put places a median of <b>${F.int(s.qwen_own.median_km)} km</b> from where they really are. Guessing the average spot every time would miss by ${F.int(s.mean_baseline.median_km)} km. The model was trained only on text, yet its keys hold a rough map.`;
+    $("geoText2").innerHTML = `Now the cross-model version. We fit the rotation from <span class="m-smol">SmolLM2</span> to Qwen <b>without a single place in it</b>, using only novels, paintings, chemical elements and products. Then we send SmolLM2's keys for places through that rotation and read them with Qwen's ruler. The map comes back much blurrier, a median of ${F.int(s.smol_via_qwen_probe.median_km)} km off, but still better than a random rotation (${F.int(s.smol_random_rotation.median_km)} km) or guessing. Olmicro's keys come through better, at ${F.int(s.olmi_via_qwen_probe.median_km)} km (random: ${F.int(s.olmi_random_rotation.median_km)} km). ${s.with_birthplaces ? `If we also let the birthplace facts into the fit (people's keys carry geography, as the next chapter shows), SmolLM2's map sharpens to ${F.int(s.with_birthplaces.smol)} km. ` : ""}So some geography crosses even through a rotation that never saw a place.`;
     $("geoStats").innerHTML = [["Always guess the average", s.mean_baseline.median_km], ["Qwen reads Qwen", s.qwen_own.median_km], ["Qwen's ruler reads SmolLM2", s.smol_via_qwen_probe.median_km], ["Qwen's ruler reads Olmicro", s.olmi_via_qwen_probe.median_km], ["Through a random rotation", s.smol_random_rotation.median_km]]
       .map(([l, v]) => `<div class="stat"><div class="num" style="font-size:1.6rem">${F.int(v)} km</div><span>${l}</span></div>`).join("");
-    $("nerdGeo").innerHTML = `<p>Ridge regression from the key (Qwen layer ${G.layers.qwen}, each kind of fact centered on its own mean) to the 3D unit vector of the position; 5-fold cross-validation over places, with the penalty chosen inside each training fold. Errors are great-circle distances. The donor rotations are fitted on ${G.space.n_fit_rotation.smol} facts that contain no places; the donor keys are SmolLM2 layer ${G.layers.smol} and Olmicro layer ${G.layers.olmi}. Each place is read by a probe trained on the other folds, so neither the probe nor the rotation has seen it.</p><p>The same models read their own keys with their own rulers at ${F.int(s.smol_own.median_km)} km (SmolLM2) and ${F.int(s.olmi_own.median_km)} km (Olmicro), so the loss through the rotation is real, not a weaker model.</p>`;
-    $("peopleTitle").textContent = "A map ruler trained only on places puts Max Planck in Germany";
-    $("peopleText").innerHTML = `Take the same geography ruler, trained only on places, and point it at the keys of famous people, which it has never seen. It places each person a median of <b>${F.int(G.people.median_km)} km</b> from the capital of their birth country. Shuffle who was born where, and the distance jumps to ${F.int(G.people.median_km_shuffled)} km. The key of a person carries a sense of place.`;
-    $("timeText").innerHTML = `The ruler has a European accent. Max Planck lands ${F.int(G.people.rows.find(r => r.subj === "Max Planck")?.km ?? 0)} km from Berlin and Shakespeare near London, but Usain Bolt ends up in the North Sea and Messi in the Sahara. Most of the places it learned from are European, so everyone gets pulled toward Europe.<br><br>Time works too, and it travels better than space. A ruler for years, trained on Qwen's keys for people, novels and paintings, sorts SmolLM2's keys just as well as Qwen's own, through a rotation fitted without a single date in it.`;
+    $("nerdGeo").innerHTML = `<p>Ridge regression from the key (Qwen layer ${G.layers.qwen}, each kind of fact centered on its own mean) to the 3D unit vector of the position; 5-fold cross-validation over places, with the penalty chosen inside each training fold. Errors are great-circle distances. The donor rotations are fitted on ${G.space.n_fit_rotation.smol} facts with no places and no birthplaces (novels, paintings, elements, products)${G.space.with_birthplaces ? `; allowing birthplaces (${G.space.with_birthplaces.n_fit} facts) gives ${F.int(G.space.with_birthplaces.smol)} km for SmolLM2 and ${F.int(G.space.with_birthplaces.olmi)} km for Olmicro` : ""}; the donor keys are SmolLM2 layer ${G.layers.smol} and Olmicro layer ${G.layers.olmi}. Each place is read by a probe trained on the other folds, so neither the probe nor the rotation has seen it.</p><p>The same models read their own keys with their own rulers at ${F.int(s.smol_own.median_km)} km (SmolLM2) and ${F.int(s.olmi_own.median_km)} km (Olmicro), so the loss comes from the rotation, not from SmolLM2 or Olmicro knowing less geography.</p>`;
+    $("peopleTitle").textContent = "A ruler trained only on places puts Max Planck in Germany";
+    $("peopleText").innerHTML = `Take the same geography ruler, trained only on places, and point it at the keys of famous people, which it has never seen. The typical person lands <b>${F.int(G.people.median_km)} km</b> from the capital of the country they were born in. Shuffle who was born where and the distance grows to ${F.int(G.people.median_km_shuffled)} km. A person's key carries a sense of where they come from.`;
+    $("timeText").innerHTML = `The ruler has a European accent. Max Planck lands ${F.int(G.people.rows.find(r => r.subj === "Max Planck")?.km ?? 0)} km from Berlin and Shakespeare near London, but Usain Bolt ends up in the North Sea and Messi in the Sahara. When the ruler is unsure, it hedges toward the average of the places it learned from, and that average sits in central Europe: more than a third of our places are European.<br><br>Dates work too, and they travel better than places. A ruler for years, trained on Qwen's keys for people, novels and paintings, puts SmolLM2's keys in the right order as well as it does Qwen's own, through a rotation fitted only on capitals, cities, landmarks, elements and products, none of which has a date. The score for getting the order right (rank correlation: 1 for perfect order, 0 for none) is ${G.time.qwen_own.spearman.toFixed(2)} on Qwen's own keys and ${G.time.smol_via_qwen_probe.spearman.toFixed(2)} on SmolLM2's.`;
+  }
+  {
+    const dv = Object.values(D.directions), rot = dv.map(d => d.test.rotated), own = dv.map(d => d.test.self);
+    const c0 = D.ckpt && D.ckpt.find(x => x.rev === "stage1-step0003000");
+    $("takeaway1").innerHTML = `Three models from three labs, trained separately, each built its own private alphabet for words. Underneath, the keys are arranged in the same shape, closely enough that one fixed rotation, found with a textbook formula, lets one model read another's keys between half and two thirds of the time: ${F.pct(d3.min(rot))} to ${F.pct(d3.max(rot))} across our four directions, against ${F.pct(d3.min(own))} to ${F.pct(d3.max(own))} with the model's own keys.`;
+    $("takeaway2").innerHTML = `The shape carries more than which word is which: a rough map of the world and a sense of when things happened come along with it. The shared part of a key survives thirty translations in a row with modest loss, and it is there in a model whose layers are mostly recurrent. It also forms early. Within the first 1% of training, a young model's keys already identify their subject well enough that Qwen, which knows the facts, answers ${c0 ? F.pct(c0.acc_unknown) + " of the" : "some"} questions the young model still gets wrong.`;
   }
   const m = [];
   m.push(`<p><b>Models.</b> Qwen2.5-1.5B (28 layers, width 1,536), SmolLM2-1.7B (24 layers, 2,048) and Olmicro-1.4B (20 layers, 1,280; 16 Gated DeltaNet layers and 4 attention layers), all base models in fp16 on an Apple M1 Pro. Olmicro runs on its pure-PyTorch fallback because its fast kernels need CUDA.</p>`);
-  m.push(`<p><b>Facts.</b> 474 one-line prompts in 8 kinds (capitals, cities, landmarks, novels, paintings, elements, products, birthplaces). Every prompt starts with the same three unrelated sentences so that base models answer in plain text instead of quiz format. A model "knows" a fact when its greedy continuation starts with an accepted answer. Facts are split by subject into fitting (60%), layer choice (20%) and test (20%).</p>`);
+  m.push(`<p><b>Facts.</b> 474 one-line prompts in 8 kinds (capitals, cities, landmarks, novels, paintings, chemical elements, products, and people's birthplaces). Every prompt starts with the same three unrelated sentences so that base models answer in plain text instead of quiz format. A model "knows" a fact when its greedy continuation starts with an accepted answer. Facts are split by subject into fitting (60%), layer choice (20%) and test (20%).</p>`);
   m.push(`<p><b>Swap.</b> The hidden state entering a layer at the last token of the subject is replaced, once, before that layer runs. Rotation and scale come from one SVD of the cross-covariance of the centered fitting keys. Original idea and method: <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato's Key, Hazy Research, 25 Nov 2026</a>.</p>`);
-  m.push(`<p><b>Related work.</b> Aligning two embedding spaces with one rotation is the classic trick of word translation (<a href="https://arxiv.org/abs/1309.4168">Mikolov et al. 2013</a>; <a href="https://arxiv.org/abs/1710.04087">Conneau et al. 2018</a>). The idea that models converge on one shared geometry is the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a> (Huh et al. 2024). Joining two networks at a hidden layer is model stitching (<a href="https://arxiv.org/abs/2106.07682">Bansal et al. 2021</a>). Reading places and dates out of activations with linear probes follows <a href="https://arxiv.org/abs/2310.02207">Gurnee and Tegmark (2023)</a>, and shared features between transformers and recurrent models were reported by <a href="https://arxiv.org/abs/2410.06672">Wang et al. (2024)</a>.</p>`);
-  m.push(`<p><b>New here.</b> A hybrid recurrent model, maps and timelines read across models through rotations fitted on unrelated facts, mixing keys, chaining rotations in a loop, noise versus translation error, keys from training checkpoints, and memories borrowed across models.</p>`);
-  m.push(`<p><b>Code and data.</b> Every number on this page can be rebuilt from <a href="https://github.com/hashd1ve/rosetta-rotation">github.com/hashd1ve/rosetta-rotation</a>. For the raw geometry, layer by layer, with PCA and UMAP of the keys, open the <a href="lab/">lab view</a>. This is a small, playful experiment, not a paper: one seed, a few hundred facts, and some results rest on a handful of examples.</p>`);
+  m.push(`<p><b>Related work.</b> Aligning two embedding spaces with a linear map is the classic trick of word translation (<a href="https://arxiv.org/abs/1309.4168">Mikolov et al. 2013</a>), and restricting it to a rotation came soon after (<a href="https://aclanthology.org/N15-1104/">Xing et al. 2015</a>; <a href="https://arxiv.org/abs/1710.04087">Conneau et al. 2018</a>). The idea that models converge on one shared geometry is the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a> (Huh et al. 2024). Joining two networks at a hidden layer is model stitching (<a href="https://arxiv.org/abs/1411.5908">Lenc and Vedaldi 2015</a>; <a href="https://arxiv.org/abs/2106.07682">Bansal et al. 2021</a>). Comparing models through the similarities between their representations rather than the coordinates is the idea behind relative representations (<a href="https://arxiv.org/abs/2209.15430">Moschella et al. 2023</a>), and translating embeddings between models without paired data is vec2vec (<a href="https://arxiv.org/abs/2505.12540">Jha et al. 2025</a>). Reading places and dates out of activations with linear probes follows <a href="https://arxiv.org/abs/2310.02207">Gurnee and Tegmark (2023)</a>, and shared features between transformers and recurrent models were reported by <a href="https://arxiv.org/abs/2410.06672">Wang et al. (2024)</a>.</p>`);
+  m.push(`<p><b>Beyond the original post, as far as we know.</b> A mostly recurrent model, maps and timelines read across models through rotations fitted on other kinds of fact, blending keys, chaining rotations in a loop, noise versus translation error, and keys from training checkpoints.</p>`);
+  m.push(`<p><b>Code and data.</b> Every number on this page can be rebuilt from <a href="https://github.com/hashd1ve/rosetta-rotation">github.com/hashd1ve/rosetta-rotation</a>. For the raw geometry, layer by layer, with PCA and UMAP of the keys, open the <a href="lab/">lab view</a>.</p>`);
   $("method").innerHTML = m.join("");
 }
 </script>
