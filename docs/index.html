@@ -121,6 +121,7 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 0.8rem var(--f-ui); color: var(--ink-2); align-items: center; }
 .legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
 .legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.legend .dia { display: inline-block; width: 8px; height: 8px; transform: rotate(45deg); margin: 0 8px 0 2px; vertical-align: middle; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) { .two, .three { grid-template-columns: minmax(0, 1fr); } }
@@ -277,7 +278,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <div class="kicker">4 · The rotation</div>
     <h2>If the shapes match, one turn lines them up</h2>
     <p>Two people who never met each draw a map of the same city. One puts north at the top; the other tilts the page. Every street sits in the same place relative to every other street. Only the orientation differs. To line the maps up, you don't need to understand the city: you turn one until the landmarks you both know sit on top of each other.</p>
-    <p>Try it on a toy version: eight words, two dimensions, one map per model. <span class="m-smol">SmolLM2</span>'s map is orange and stays put; <span class="m-qwen">Qwen</span>'s map is blue and tilted.</p>
+    <p>Try it on a toy version: eight words, two dimensions, one map per model. <span class="m-smol">SmolLM2</span>'s map is drawn with diamonds and stays put; <span class="m-qwen">Qwen</span>'s map is drawn with rings and is tilted. Colours mark the kind of word.</p>
   </div>
   <figure class="wide card">
     <div id="toyPlot"></div>
@@ -287,11 +288,11 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
       <button type="button" class="pill" id="toyBest">Find the best turn</button>
     </div>
     <div class="legend" id="toyLegend"></div>
-    <figcaption>A toy, not data: two hand-made maps of the same eight words. Turn the blue map until each blue word lands on its orange twin.</figcaption>
+    <figcaption>A toy, not data: two hand-made maps of the same eight words. Turn Qwen's map until each ring sits on the diamond of the same word.</figcaption>
   </figure>
   <div class="col">
     <p>In two dimensions you can find the angle by hand. Real keys have 1,536 and 2,048 dimensions, and there are far too many ways to turn to try them one by one. But the turn that brings known pairs closest together has a textbook formula. Give it pairs of keys for a few hundred words, the same word in both models, and it returns the rotation in a single calculation, without the step-by-step training used for neural networks. Then the rotation is frozen and used on words it has never seen. SmolLM2's keys are longer than Qwen's, so the rotation places Qwen's 1,536 directions inside SmolLM2's 2,048; going the other way, 512 directions are dropped.</p>
-    <p>Here is the real thing, flattened onto the page. Each orange dot is one of <span class="m-smol">SmolLM2</span>'s keys. They are the target and never move. Each blue ring is <span class="m-qwen">Qwen</span>'s key for the same word. The animation plays once on its own; click a step to replay it.</p>
+    <p>Here is the real thing, flattened onto the page. Each diamond is one of <span class="m-smol">SmolLM2</span>'s keys. They are the target and never move. Each ring is <span class="m-qwen">Qwen</span>'s key for the same word, in the same colour. The animation plays once on its own; click a step to replay it.</p>
   </div>
   <figure class="wide card">
     <div class="row"><div class="seg" id="rotSeg"></div></div>
@@ -659,6 +660,7 @@ const TOY = [["France", -0.95, 0.55, 0], ["Spain", -1.2, 0.2, 0], ["Italy", -0.6
   ["Mozart", -0.05, -0.85, 7], ["Beethoven", 0.35, -1.0, 7]];
 const TOY_TILT = 128 * Math.PI / 180;
 const TOY_JIT = [[0.06, -0.05], [-0.04, 0.07], [0.05, 0.04], [-0.06, -0.03], [0.04, -0.06], [-0.05, 0.05], [0.07, 0.03], [-0.03, -0.07]];
+const DIAMOND = area => d3.symbol().type(d3.symbolDiamond).size(area)();
 const rot2 = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
 const toySrc = TOY.map((t, i) => { const r = rot2([t[1], t[2]], TOY_TILT); return [r[0] + TOY_JIT[i][0], r[1] + TOY_JIT[i][1]]; });
 let toyDeg = 0, toyAnim = null;
@@ -686,16 +688,17 @@ function drawToy() {
   svg.attr("viewBox", `0 0 ${w} ${h}`);
   const ang = toyDeg * Math.PI / 180;
   const rows = TOY.map((t, i) => ({ word: t[0], t: [t[1], t[2]], p: rot2(toySrc[i], ang), c: relColor(REL[t[3]]) }));
-  svg.select(".b").selectAll("circle").data(rows).join("circle").attr("r", 6).attr("fill", "var(--smol)").attr("opacity", 0.85).attr("cx", r => X(r.t[0])).attr("cy", r => Y(r.t[1]));
-  svg.select(".t").selectAll("text").data(rows).join("text").attr("class", "lab").style("fill", "var(--smol)").attr("x", r => X(r.t[0]) + 13).attr("y", r => Y(r.t[1]) + 4).text(r => r.word);
-  svg.select(".a").selectAll("circle").data(rows).join("circle").attr("r", 8).attr("fill", "none").attr("stroke-width", 2.2).attr("stroke", "var(--qwen)").attr("cx", r => X(r.p[0])).attr("cy", r => Y(r.p[1]));
-  // Each ring carries its word on the left; the label fades out as the ring lands on its orange twin.
-  svg.select(".at").selectAll("text").data(rows).join("text").attr("class", "lab").attr("text-anchor", "end").style("fill", "var(--qwen)")
+  // Colour marks the kind of word; shape marks the model: SmolLM2 = filled diamonds (fixed), Qwen = rings (turned).
+  svg.select(".b").selectAll("path").data(rows).join("path").attr("d", DIAMOND(110)).attr("fill", r => r.c).attr("opacity", 0.9).attr("transform", r => `translate(${X(r.t[0])},${Y(r.t[1])})`);
+  svg.select(".t").selectAll("text").data(rows).join("text").attr("class", "lab2").attr("x", r => X(r.t[0]) + 13).attr("y", r => Y(r.t[1]) + 4).text(r => r.word);
+  svg.select(".a").selectAll("circle").data(rows).join("circle").attr("r", 9).attr("fill", "none").attr("stroke-width", 2.2).attr("stroke", r => r.c).attr("cx", r => X(r.p[0])).attr("cy", r => Y(r.p[1]));
+  // Each ring carries its word on the left; the label fades out as the ring lands on its diamond.
+  svg.select(".at").selectAll("text").data(rows).join("text").attr("class", "lab").attr("text-anchor", "end").style("fill", r => r.c)
     .attr("x", r => X(r.p[0]) - 13).attr("y", r => Y(r.p[1]) + 4).text(r => r.word)
     .attr("opacity", r => Math.max(0, Math.min(1, (Math.hypot(r.p[0] - r.t[0], r.p[1] - r.t[1]) - 0.12) / 0.25)));
   const gap = d3.mean(rows, r => Math.hypot(r.p[0] - r.t[0], r.p[1] - r.t[1]));
   const done = Math.abs(((toyDeg - toyBestDeg()) % 360 + 540) % 360 - 180) < 4;
-  $("toyLegend").innerHTML = `<span><span class="dot" style="background:var(--smol)"></span>SmolLM2's map (stays put)</span><span><span class="dot" style="border:2px solid var(--qwen)"></span>Qwen's map, tilted (turn it)</span><span>average gap <span class="gapbar"><span style="width:${Math.min(100, gap / 2 * 100).toFixed(0)}%"></span></span></span>${done ? `<span><span class="ok">✓</span> lined up</span>` : ""}`;
+  $("toyLegend").innerHTML = `<span><span class="dia" style="background:var(--ink-2)"></span>SmolLM2's map (stays put)</span><span><span class="dot" style="border:2px solid var(--ink-2)"></span>Qwen's map, tilted (turn it)</span><span>average gap <span class="gapbar"><span style="width:${Math.min(100, gap / 2 * 100).toFixed(0)}%"></span></span></span>${done ? `<span><span class="ok">✓</span> lined up</span>` : ""}`;
 }
 
 // ---------- 4: rotation ----------
@@ -735,20 +738,20 @@ function drawRotation() {
   ln.enter().append("line").attr("stroke", "var(--ink-3)").attr("stroke-width", 0.8).attr("opacity", 0).attr("x1", r => X(r.a[0])).attr("y1", r => Y(r.a[1])).attr("x2", r => X(r.b[0])).attr("y2", r => Y(r.b[1]))
   tr(ln.enter().size() ? svg.select(".ln").selectAll("line") : ln).attr("x1", r => X(r.a[0])).attr("y1", r => Y(r.a[1])).attr("x2", r => X(r.b[0])).attr("y2", r => Y(r.b[1])).attr("opacity", 0.5);
   const tipF = (ev, r, who) => showTip(ev, `<b>${esc(r.subj)}</b> · ${RELN[r.rel]}<br>${who}`);
-  const bd = svg.select(".b").selectAll("circle").data(rows, r => r.i);
-  bd.enter().append("circle").attr("r", 3).attr("stroke", "none").attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1]))
+  const bd = svg.select(".b").selectAll("path").data(rows, r => r.i);
+  bd.enter().append("path").attr("d", DIAMOND(34)).attr("transform", r => `translate(${X(r.b[0])},${Y(r.b[1])})`)
     .on("mousemove", (ev, r) => tipF(ev, r, "SmolLM2's own key")).on("mouseleave", hideTip)
-  tr(svg.select(".b").selectAll("circle").attr("fill", "var(--smol)")).attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1])).attr("opacity", r => r.test ? 0.6 : 0.35);
+  tr(svg.select(".b").selectAll("path").attr("fill", r => relColor(r.rel))).attr("transform", r => `translate(${X(r.b[0])},${Y(r.b[1])})`).attr("opacity", r => r.test ? 0.75 : 0.4);
   const ad = svg.select(".a").selectAll("circle").data(rows, r => r.i);
   ad.enter().append("circle").attr("r", 3.8).attr("fill", "none").attr("stroke-width", 1.8).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1]))
     .on("mousemove", (ev, r) => tipF(ev, r, "Qwen's key" + (rotStage === 3 ? ", rotated" : rotStage === 2 ? ", random rotation" : ", pasted in as-is"))).on("mouseleave", hideTip)
-  tr(svg.select(".a").selectAll("circle").attr("stroke", "var(--qwen)")).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1])).attr("opacity", r => r.test ? 0.95 : 0.5);
+  tr(svg.select(".a").selectAll("circle").attr("stroke", r => relColor(r.rel))).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1])).attr("opacity", r => r.test ? 1 : 0.55);
   const cents = REL.map(rel => { const P = rows.filter(r => r.rel === rel).map(r => r.b); return { rel, x: d3.median(P, p => p[0]), y: d3.median(P, p => p[1]) }; });
   const tt = svg.select(".t").selectAll("text").data(cents, c => c.rel);
   tt.enter().append("text").attr("class", "lab").attr("text-anchor", "middle").attr("x", c => X(c.x)).attr("y", c => Y(c.y)).text(c => RELN[c.rel]).style("pointer-events", "none")
   tr(svg.select(".t").selectAll("text")).attr("x", c => Math.max(40, Math.min(w - 40, X(c.x)))).attr("y", c => Math.max(12, Math.min(h - 6, Y(c.y))));
-  $("rotLegend").innerHTML = `<span><span class="dot" style="background:var(--smol);opacity:.75"></span>SmolLM2's keys (they stay put)</span><span><span class="dot" style="border:1.8px solid var(--qwen)"></span>Qwen's keys for the same words (they move)</span><span class="muted">Labels mark the kinds of fact.</span>`;
-  $("rotCap").innerHTML = rotStage === 1 ? "Paste Qwen's numbers straight into SmolLM2, with no rotation, and all the blue rings collapse into one small heap in the middle, far from their orange dots. Number 7 of Qwen's key has nothing to do with number 7 of SmolLM2's." : rotStage === 2 ? "A random rotation does no better: the rings stay in a heap. Qwen's keys point into directions SmolLM2 barely uses." : `The fitted rotation drops each blue ring next to the orange dot of the same word. Lines join the pairs for words the rotation never saw. In the full space the nearest SmolLM2 key is the right word for <b>${F.pct(R.nn.rotated)}</b> of them (random rotation: ${F.pct(R.nn.random)}).`;
+  $("rotLegend").innerHTML = `<span><span class="dia" style="background:var(--ink-2)"></span>SmolLM2's keys (they stay put)</span><span><span class="dot" style="border:1.8px solid var(--ink-2)"></span>Qwen's keys for the same words (they move)</span>` + REL.map(r => `<span><span class="dot" style="background:${relColor(r)}"></span>${RELN[r]}</span>`).join("");
+  $("rotCap").innerHTML = rotStage === 1 ? "Paste Qwen's numbers straight into SmolLM2, with no rotation, and all the rings collapse into one small heap in the middle, far from their diamonds. Number 7 of Qwen's key has nothing to do with number 7 of SmolLM2's." : rotStage === 2 ? "A random rotation does no better: the rings stay in a heap. Qwen's keys point into directions SmolLM2 barely uses." : `The fitted rotation drops each ring next to the diamond of the same word. Lines join the pairs for words the rotation never saw. In the full space the nearest SmolLM2 key is the right word for <b>${F.pct(R.nn.rotated)}</b> of them (random rotation: ${F.pct(R.nn.random)}).`;
   const corr = (P, Q, d) => { const a = P.map(p => p[d]), b = Q.map(p => p[d]), ma = d3.mean(a), mb = d3.mean(b);
     return d3.sum(a, (v, i) => (v - ma) * (b[i] - mb)) / Math.sqrt(d3.sum(a, v => (v - ma) ** 2) * d3.sum(b, v => (v - mb) ** 2)); };
   $("rotPcaNote").innerHTML = `A curiosity: run PCA on each model separately, Qwen's keys on Qwen's own top two components and SmolLM2's on SmolLM2's, and the two flat pictures nearly coincide (correlation ${Math.abs(corr(R.a_own, R.b, 0)).toFixed(2)} and ${Math.abs(corr(R.a_own, R.b, 1)).toFixed(2)} on the two axes, up to the arbitrary sign of each component, and measured across all kinds of fact, so partly because each kind forms its own cluster in both models). PCA finds the same main directions in both clouds without being told which word is which. That is the shared shape again. But two directions are not enough to carry a key: see chapter 12.`;
