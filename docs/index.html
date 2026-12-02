@@ -210,7 +210,7 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
     <div class="kicker">4 · The rotation</div>
     <h2>If the shapes match, a single turn lines them up</h2>
     <p>Picture two copies of the same constellation, one tilted. You don't need to learn anything clever to match them: you find the one rotation that lays one on top of the other. Here the constellation has hundreds of dimensions instead of two, but the recipe is the same, and it is one line of linear algebra: a singular value decomposition, run once on 256 known facts. No training, no gradient descent.</p>
-    <p>Below, each dot is a key. Filled dots are <span class="m-smol">SmolLM2</span>'s keys; rings are <span class="m-qwen">Qwen</span>'s keys for the same words. Step through.</p>
+    <p>Below, each dot is a key. Filled dots are <span class="m-smol">SmolLM2</span>'s keys; rings are <span class="m-qwen">Qwen</span>'s keys for the same words. It plays once on its own; click a step to see it again.</p>
   </div>
   <figure class="wide card">
     <div class="row"><div class="seg" id="rotSeg"></div></div>
@@ -220,6 +220,7 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   </figure>
   <div class="col"><details class="nerd"><summary>For data scientists</summary><div>
     <p>Keys are centered on each side. With donor keys A and recipient keys B as rows, take the SVD of BᵀA = UΣVᵀ. The rotation is R = UVᵀ (semi-orthogonal when the widths differ, 1,536 vs 2,048), and the scale is the ratio of Frobenius norms. A key moves as b̂ = μ<sub>B</sub> + s·R(a − μ<sub>A</sub>). The plot is the recipient's top two principal components, so the rotation is drawn exactly as it acts, flattened.</p>
+    <p id="rotPcaNote"></p>
   </div></details></div>
 </section>
 
@@ -421,7 +422,7 @@ fetch("data.json").then(r => r.json()).then(d => { D = d; draw(); addEventListen
 function debounce(f, t) { let h; return () => { clearTimeout(h); h = setTimeout(f, t); }; }
 function fillValues() { document.querySelectorAll("[data-v]").forEach(el => { const v = get(D, el.dataset.v); el.textContent = v == null ? "–" : (F[el.dataset.f] || String)(v); }); }
 
-function draw() { fillValues(); drawHook(); redraw(); drawTables(); drawText(); }
+function draw() { fillValues(); drawHook(); redraw(); drawTables(); drawText(); rotAutoplay(); }
 function redraw() {
   const safe = f => { try { f(); } catch (e) { console.error(e); } };
   [drawKey, drawBarcodes, drawSim, drawRotation, drawResults, drawDepth, drawComp, drawGeo, drawPeople, drawTime, drawMix, drawTel, drawNoise, drawCkpt, drawCkptGeo, drawBorrow, drawRelBars].forEach(safe);
@@ -532,17 +533,24 @@ function drawTables() {
 }
 
 // ---------- 4: rotation ----------
-let rotStage = 3, rotAnimate = false;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let rotStage = reduceMotion ? 3 : 1, rotAnimate = false, rotTimers = [], rotPlayed = reduceMotion;
+function rotGo(k) { rotStage = k; rotAnimate = true; drawRotation(); rotAnimate = false; }
+// Play the three stages once, the first time the chart is on screen; any click takes over.
+function rotAutoplay() {
+  if (rotPlayed) return;
+  new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting) || rotPlayed) return;
+    rotPlayed = true; ob.disconnect(); rotTimers = [setTimeout(() => rotGo(2), 1200), setTimeout(() => rotGo(3), 3000)];
+  }, { threshold: 0.5 }).observe($("rotPlot"));
+}
 function drawRotation() {
   const R = D.rotation; if (!R) return;
   const seg = $("rotSeg"); seg.innerHTML = "";
-  [[1, "1 · Each in its own space"], [2, "2 · Random rotation"], [3, "3 · The fitted rotation"]].forEach(([k, t]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", String(k === rotStage)); b.onclick = () => { rotStage = k; rotAnimate = true; drawRotation(); rotAnimate = false; }; seg.appendChild(b); });
+  [[1, "1 · Pasted in as-is"], [2, "2 · Random rotation"], [3, "3 · The fitted rotation"]].forEach(([k, t]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", String(k === rotStage)); b.onclick = () => { rotPlayed = true; rotTimers.forEach(clearTimeout); rotGo(k); }; seg.appendChild(b); });
   const host = $("rotPlot");
   const w = W("rotPlot"), h = Math.round(Math.min(w * 0.62, 520));
-  const rms = P => Math.sqrt(d3.mean(P, p => p[0] * p[0] + p[1] * p[1]));
-  const k = rms(R.b) / rms(R.a_own);
-  const A = rotStage === 1 ? R.a_own.map(p => [p[0] * k, p[1] * k]) : rotStage === 2 ? R.a_rand : R.a_rot;
-  const all = [...R.b, ...R.a_rot, ...R.a_rand, ...R.a_own.map(p => [p[0] * k, p[1] * k])];
+  const A = rotStage === 1 ? R.a_raw : rotStage === 2 ? R.a_rand : R.a_rot;
+  const all = [...R.b, ...R.a_rot, ...R.a_rand, ...R.a_raw];
   const q = (arr, f) => d3.quantile(arr.slice().sort(d3.ascending), f);
   const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
   const ex = [q(xs, .005), q(xs, .995)], ey = [q(ys, .005), q(ys, .995)];
@@ -567,14 +575,17 @@ function drawRotation() {
   tr(svg.select(".b").selectAll("circle").attr("fill", r => relColor(r.rel))).attr("cx", r => X(r.b[0])).attr("cy", r => Y(r.b[1])).attr("opacity", r => r.test ? 0.95 : 0.45);
   const ad = svg.select(".a").selectAll("circle").data(rows, r => r.i);
   ad.enter().append("circle").attr("r", 3.4).attr("fill", "none").attr("stroke-width", 1.4).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1]))
-    .on("mousemove", (ev, r) => tipF(ev, r, "Qwen's key" + (rotStage === 3 ? ", rotated" : rotStage === 2 ? ", random rotation" : ", own space"))).on("mouseleave", hideTip)
+    .on("mousemove", (ev, r) => tipF(ev, r, "Qwen's key" + (rotStage === 3 ? ", rotated" : rotStage === 2 ? ", random rotation" : ", pasted in as-is"))).on("mouseleave", hideTip)
   tr(svg.select(".a").selectAll("circle").attr("stroke", r => relColor(r.rel))).attr("cx", r => X(r.a[0])).attr("cy", r => Y(r.a[1])).attr("opacity", r => r.test ? 0.95 : 0.45);
   const cents = REL.map(rel => { const P = rows.filter(r => r.rel === rel).map(r => r.b); return { rel, x: d3.median(P, p => p[0]), y: d3.median(P, p => p[1]) }; });
   const tt = svg.select(".t").selectAll("text").data(cents, c => c.rel);
   tt.enter().append("text").attr("class", "lab").attr("text-anchor", "middle").attr("x", c => X(c.x)).attr("y", c => Y(c.y)).text(c => RELN[c.rel]).style("pointer-events", "none")
   tr(svg.select(".t").selectAll("text")).attr("x", c => Math.max(40, Math.min(w - 40, X(c.x)))).attr("y", c => Math.max(12, Math.min(h - 6, Y(c.y))));
   $("rotLegend").innerHTML = `<span><span class="dot" style="background:var(--ink-2)"></span>SmolLM2's key</span><span><span class="dot" style="border:1.5px solid var(--ink-2)"></span>Qwen's key for the same word</span>` + REL.map(r => `<span><span class="dot" style="background:${relColor(r)}"></span>${RELN[r]}</span>`).join("");
-  $("rotCap").innerHTML = rotStage === 1 ? "Each model drawn in its own coordinates. Similar clusters, unrelated positions." : rotStage === 2 ? "A random rotation squashes Qwen's keys into a blob in the middle: they point into directions SmolLM2 barely uses." : `The fitted rotation drops each ring next to the dot of the same word. Lines join the pairs for words the rotation never saw. In the full space the nearest SmolLM2 key is the right word for <b>${F.pct(R.nn.rotated)}</b> of them (random rotation: ${F.pct(R.nn.random)}).`;
+  $("rotCap").innerHTML = rotStage === 1 ? "Paste Qwen's numbers straight into SmolLM2, with no rotation, and they collapse into a small heap in the middle. Number 7 of Qwen's key has nothing to do with number 7 of SmolLM2's." : rotStage === 2 ? "A random rotation does no better: another heap. Qwen's keys point into directions SmolLM2 barely uses." : `The fitted rotation drops each ring next to the dot of the same word. Lines join the pairs for words the rotation never saw. In the full space the nearest SmolLM2 key is the right word for <b>${F.pct(R.nn.rotated)}</b> of them (random rotation: ${F.pct(R.nn.random)}).`;
+  const corr = (P, Q, d) => { const a = P.map(p => p[d]), b = Q.map(p => p[d]), ma = d3.mean(a), mb = d3.mean(b);
+    return d3.sum(a, (v, i) => (v - ma) * (b[i] - mb)) / Math.sqrt(d3.sum(a, v => (v - ma) ** 2) * d3.sum(b, v => (v - mb) ** 2)); };
+  $("rotPcaNote").innerHTML = `A curiosity: run PCA on each model separately, Qwen's keys on Qwen's own top two components and SmolLM2's on SmolLM2's, and the two flat pictures nearly coincide (correlation ${Math.abs(corr(R.a_own, R.b, 0)).toFixed(2)} and ${Math.abs(corr(R.a_own, R.b, 1)).toFixed(2)} on the two axes, up to the arbitrary sign of each component). PCA finds the same main directions in both clouds without being told which word is which. That is the shared shape again. But two directions are not enough to carry a key: chapter 7.`;
 }
 const RCOL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
 const RCOLD = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];

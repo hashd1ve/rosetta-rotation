@@ -244,7 +244,7 @@ function drawControls() {
     k => { S.view = k; drawControls(); drawPlot(true); });
   const st = document.getElementById("stageSeg");
   st.innerHTML = "";
-  [[1, "1 · Donor on its own", "Each model's keys in its own coordinates. Same shapes, unrelated axes."],
+  [[1, "1 · Donor on its own", "Each model on its own top-2 principal components. The pictures often already look alike: PCA finds the same main directions in both clouds (up to a sign flip). Swapping still needs the full rotation."],
    [2, "2 · Random rotation", "Donor keys moved into the recipient's space with a random rotation (control)."],
    [3, "3 · Fitted rotation", "One rotation and one scale from the SVD. Donor keys land on the recipient's."]].forEach(([k, t, s]) => {
     const b = document.createElement("button");

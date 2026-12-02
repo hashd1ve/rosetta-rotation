@@ -33,6 +33,12 @@ def procrustes(A, B):
     return Map(mu_a, mu_b, U @ Vt, np.linalg.norm(Bc) / np.linalg.norm(Ac))
 
 
+def as_is(A, B):
+    """No translation: same means and scale, donor dimension i pasted into recipient dimension i."""
+    m = procrustes(A, B)
+    return Map(m.mu_a, m.mu_b, np.eye(*m.R.shape), m.s)
+
+
 def random_rotation(A, B, seed=0):
     """Control: same means and scale, random semi-orthogonal R."""
     m = procrustes(A, B)

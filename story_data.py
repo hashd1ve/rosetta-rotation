@@ -142,6 +142,17 @@ if vw:
                        "b": v["pca"]["b"], "a_own": v["pca"]["a_own"], "a_rot": v["pca"]["a_rot"], "a_rand": v["pca"]["a_rand"],
                        "var": v["pca_var"], "nn": v["nn_top1_test"], "LA": v["LA"], "LB": v["LB"],
                        "mknn_curve": vw["mknn_curve"]}
+    # "Pasted in as-is": the donor's numbers without any rotation, on the recipient's top-2 PCs.
+    ids = vw["ids"]
+    A = K["qwen"][ids, v["LA"]].astype(np.float64)
+    B = K["smol"][ids, v["LB"]].astype(np.float64)
+    tr = [n for n, i in enumerate(ids) if split[i] == "train"]
+    mu = B.mean(0)
+    Vt = np.linalg.svd(B - mu, full_matrices=False)[2][:2]
+    b2 = (B - mu) @ Vt.T
+    flip = np.sign((b2 * np.asarray(v["pca"]["b"])).sum(0))  # match the stored PCA signs
+    raw = (G.as_is(A[tr], B[tr])(A) - mu) @ Vt.T * flip
+    out["rotation"]["a_raw"] = np.round(raw, 3).tolist()
 
 # ---------- experiments with Qwen as recipient ----------
 geo = jl("geo.json")
