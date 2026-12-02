@@ -10,27 +10,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <style>
-/* Layout: an essay column (~68ch) with figures that break out wider; one idea per chapter, its chart, then a fold-out for data scientists. */
+/* Layout: an essay column (~68ch) with figures that break out wider; one idea per chapter, its chart, then a fold-out for data scientists.
+   Look: an editorial research post. Serif title and lede, sans body, mono labels, thin rules, numbered figures. */
 :root {
-  --bg: #f6f7f9; --panel: #ffffff; --ink: #12141a; --ink-2: #555c6b; --ink-3: #8c93a1; --line: #e1e4ea; --soft: #eceff4;
+  --bg: #ffffff; --panel: #ffffff; --ink: #1d272a; --ink-2: #4f5a5d; --ink-3: #8f999c; --line: #e2e6e7; --soft: #f2f4f5;
   --qwen: #257de0; --smol: #f47230; --olmi: #00a383; --key: #f2a600; --good: #1d7f45; --neg: #c0392b;
   --div-lo: #2370cd; --div-mid: #e9ebef; --div-hi: #d9480f;
-  --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --f-prose: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-prose: "Inter", ui-sans-serif, system-ui, sans-serif;
   --f-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0e1116; --panel: #151a21; --ink: #e8ebf1; --ink-2: #a2aab9; --ink-3: #6f7787; --line: #262c36; --soft: #1c222b;
+  --bg: #111618; --panel: #151b1e; --ink: #e4e8e9; --ink-2: #a1abae; --ink-3: #6c7679; --line: #252d30; --soft: #1b2225;
   --qwen: #338ced; --smol: #e76624; --olmi: #00a888; --key: #d28e05; --good: #4cc27e; --neg: #eb6263;
   --div-lo: #519ced; --div-mid: #2a303a; --div-hi: #f08a5d;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0e1116; --panel: #151a21; --ink: #e8ebf1; --ink-2: #a2aab9; --ink-3: #6f7787; --line: #262c36; --soft: #1c222b;
+  --bg: #111618; --panel: #151b1e; --ink: #e4e8e9; --ink-2: #a1abae; --ink-3: #6c7679; --line: #252d30; --soft: #1b2225;
   --qwen: #338ced; --smol: #e76624; --olmi: #00a888; --key: #d28e05; --good: #4cc27e; --neg: #eb6263;
   --div-lo: #519ced; --div-mid: #2a303a; --div-hi: #f08a5d;
   color-scheme: dark; }
@@ -148,8 +149,53 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
 .qa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .qa .card { display: grid; gap: 6px; font: 0.88rem/1.5 var(--f-ui); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- theme layer ---------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font: 17.5px/1.62 var(--f-prose); -webkit-font-smoothing: antialiased; counter-reset: fig; }
+.wrap > section, header.hero { scroll-margin-top: 28px; }
+h1 { font: 400 clamp(2.5rem, 5.4vw, 3.4rem)/1.06 var(--f-display); letter-spacing: -0.012em; }
+h2 { font: 600 clamp(1.5rem, 3vw, 2.05rem)/1.15 var(--f-ui); letter-spacing: -0.018em; }
+.kicker { font: 400 0.76rem/1.2 var(--f-mono); letter-spacing: 0.04em; color: var(--ink-2); }
+.lede { font: 300 1.28rem/1.5 var(--f-display); color: var(--ink); }
+.act { border-top: 1px solid var(--ink); padding-top: 18px; }
+.act h2 { font: 400 clamp(2.2rem, 4.6vw, 2.9rem)/1.08 var(--f-display); letter-spacing: -0.01em; }
+.act p { font: 300 1.2rem/1.5 var(--f-display); color: var(--ink-2); }
+.callout { border-left: 2px solid var(--ink); padding: 2px 0 2px 18px; font: italic 400 1.35rem/1.4 var(--f-display); }
+.card { border-radius: 4px; }
+figure:has(figcaption) { counter-increment: fig; }
+figcaption { font: italic 0.84rem/1.55 var(--f-ui); color: var(--ink-2); text-align: center; max-width: 720px; width: 100%; margin: 6px auto 0; text-wrap: pretty; }
+figcaption::before { content: "Figure " counter(fig) ". "; }
+details.nerd { font-size: 0.9rem; }
+details.nerd summary { font: 400 0.76rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+details.nerd summary::before { border-radius: 2px; }
+.seg { border-radius: 4px; }
+.seg button { font: 0.76rem var(--f-mono); padding: 6px 11px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.pill { font: 0.78rem var(--f-mono); border-radius: 4px; }
+.pill[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.prompt { border-radius: 4px; }
+.prompt .subj { border-radius: 2px; }
+.drift span, .chip { border-radius: 3px; }
+.axis text, .lab2 { font: 10.5px var(--f-mono); }
+th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
+.num, .big { font-family: var(--f-display); font-weight: 400; }
+.step h3 .n { font: 400 1.7rem/1 var(--f-display); }
+.tip { border-radius: 4px; }
+/* byline under the title */
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; border-top: 1px solid var(--line); padding-top: 22px; margin-top: 8px; font: 0.95rem/1.5 var(--f-ui); }
+.meta .kicker { margin-bottom: 8px; }
+/* contents, fixed on the left on wide screens */
+.toc { display: none; position: fixed; top: 40px; left: 28px; width: 196px; max-height: calc(100vh - 80px); overflow: auto; font: 0.8rem/1.4 var(--f-ui); }
+.toc ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+.toc a { color: var(--ink-2); text-decoration: none; }
+.toc a:hover, .toc a.on { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.toc li.part { margin-top: 10px; font: 0.72rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+@media (min-width: 1360px) { .toc { display: block; } .wide { max-width: 900px; } }
 </style>
 
+<nav class="toc" aria-label="Contents"><div class="kicker">Contents</div><ol id="tocList"></ol></nav>
 <div class="wrap">
 
 <header class="hero col">
@@ -157,6 +203,11 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
   <h1>The Rosetta Rotation</h1>
   <p class="lede">Inside a language model, every word becomes a long list of numbers. Two models built by different labs, trained on different mixes of text, end up with completely different lists for the same word. They might as well be written in two alphabets.</p>
   <p class="lede">So here is an experiment that should fail. Take the numbers one model uses for "Spain", hand them to a second model that has never met the first, and ask it a question. You would expect gibberish. Instead, after one geometric step, worked out once from a few hundred words both models know, the second model often answers as if it had read "Spain" itself.</p>
+  <div class="meta">
+    <div><div class="kicker">Author</div><div>hashd1ve</div></div>
+    <div><div class="kicker">Published</div><div>December 2, 2026</div></div>
+    <div><div class="kicker">Code and data</div><div><a href="https://github.com/hashd1ve/rosetta-rotation">GitHub</a> · <a href="lab/">lab view</a></div></div>
+  </div>
 </header>
 
 <section class="wide hook card" aria-label="The experiment in one example">
@@ -479,7 +530,20 @@ fetch("data.json").then(r => r.json()).then(d => { D = d; draw(); addEventListen
 function debounce(f, t) { let h; return () => { clearTimeout(h); h = setTimeout(f, t); }; }
 function fillValues() { document.querySelectorAll("[data-v]").forEach(el => { const v = get(D, el.dataset.v); el.textContent = v == null ? "–" : (F[el.dataset.f] || String)(v); }); }
 
-function draw() { fillValues(); drawHook(); initToy(); redraw(); drawTables(); drawText(); rotAutoplay(); }
+function draw() { fillValues(); drawHook(); initToy(); redraw(); drawTables(); drawText(); rotAutoplay(); buildToc(); }
+function buildToc() {
+  const list = $("tocList");
+  const secs = [...document.querySelectorAll(".wrap > section")].filter(s => !s.classList.contains("hook") && s.querySelector(".kicker"));
+  const links = secs.map((s, i) => {
+    if (!s.id) s.id = "s" + (i + 1);
+    const part = s.classList.contains("act"), k = s.querySelector(".kicker").textContent.trim();
+    const li = document.createElement("li"); if (part) li.className = "part";
+    li.innerHTML = `<a href="#${s.id}">${esc(part ? `${k} · ${s.querySelector("h2").textContent}` : k)}</a>`;
+    list.appendChild(li); return [s, li.firstChild];
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; links.forEach(([, a]) => a.classList.toggle("on", false)); const hit = links.find(([s]) => s === e.target); if (hit) hit[1].classList.add("on"); }), { rootMargin: "-25% 0px -65% 0px" });
+  links.forEach(([s]) => io.observe(s));
+}
 function redraw() {
   const safe = f => { try { f(); } catch (e) { console.error(e); } };
   [drawKey, drawBarcodes, drawSim, drawToy, drawRotation, drawResults, drawDepth, drawComp, drawGeo, drawPeople, drawTime, drawMix, drawTel, drawNoise, drawCkpt, drawCkptGeo, drawBorrow, drawRelBars].forEach(safe);
@@ -689,7 +753,7 @@ function drawRotation() {
 }
 const RCOL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
 const RCOLD = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
-function isDark() { return getCss("color-scheme") === "dark" || getCss("--bg") === "#0e1116"; }
+function isDark() { return getCss("color-scheme") === "dark" || getCss("--bg") === "#111618"; }
 function relColor(r) { return (isDark() ? RCOLD : RCOL)[REL.indexOf(r)]; }
 
 // ---------- generic charts ----------

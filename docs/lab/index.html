@@ -6,26 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <style>
 /* Layout: one working column; the map and the swap panel side by side on wide screens, stacked on phones. */
 :root {
-  --bg: #f4f6f9; --surface: #ffffff; --ink: #161a22; --ink-2: #5a6274; --ink-3: #8a91a1;
-  --line: #dde2ea; --accent: #2f55d4; --accent-soft: #e6ecfb; --good: #1d7f45;
+  --bg: #ffffff; --surface: #ffffff; --ink: #1d272a; --ink-2: #4f5a5d; --ink-3: #8f999c;
+  --line: #e2e6e7; --accent: #1d272a; --accent-soft: #f2f4f5; --good: #1d7f45;
   --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
-  --f-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --f-display: "Newsreader", Georgia, serif;
   --f-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #12151b; --surface: #1a1e26; --ink: #e9ecf2; --ink-2: #a3abbb; --ink-3: #737b8c;
-  --line: #2c323d; --accent: #7d9bff; --accent-soft: #232c45; --good: #4cc27e;
+  --bg: #111618; --surface: #151b1e; --ink: #e4e8e9; --ink-2: #a1abae; --ink-3: #6c7679;
+  --line: #252d30; --accent: #e4e8e9; --accent-soft: #1f272a; --good: #4cc27e;
   --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #12151b; --surface: #1a1e26; --ink: #e9ecf2; --ink-2: #a3abbb; --ink-3: #737b8c;
-  --line: #2c323d; --accent: #7d9bff; --accent-soft: #232c45; --good: #4cc27e;
+  --bg: #111618; --surface: #151b1e; --ink: #e4e8e9; --ink-2: #a1abae; --ink-3: #6c7679;
+  --line: #252d30; --accent: #e4e8e9; --accent-soft: #1f272a; --good: #4cc27e;
   --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
   color-scheme: dark; }
 
@@ -34,7 +34,7 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); 
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid; gap: 28px; }
 h1, h2, h3 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
-h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; }
+h1 { font-size: clamp(1.9rem, 3.8vw, 2.6rem); line-height: 1.1; font-weight: 400; }
 h2 { font-size: 1.2rem; }
 h3 { font-size: 0.95rem; }
 p { margin: 0; max-width: 68ch; }
