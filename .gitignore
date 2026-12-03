@@ -4,3 +4,4 @@ __pycache__/
 data/keys_*.npy
 data/*.log
 land-110m.json
+data/steer_cache.pkl

@@ -50,7 +50,7 @@ for d, r in (("qwen", "smol"), ("smol", "qwen"), ("olmi", "qwen"), ("qwen", "olm
     if not sw:
         continue
     dirs[f"{d}_{r}"] = {
-        "donor": d, "recipient": r, "best": sw["best"], "n_layers": sw["n_layers"], "n": sw["n_test_pairs"],
+        "donor": d, "recipient": r, "best": sw["best"], "n_layers": sw["n_layers"], "n": sw["n_test_pairs"], "n_val": len(sw["split"]["val"]),
         "test": {k: v for k, v in sw["test"].items()},
         "sweep": sw["sweep"], "self_by_LB": sw["self_by_LB"],
     }
@@ -153,6 +153,40 @@ if vw:
     flip = np.sign((b2 * np.asarray(v["pca"]["b"])).sum(0))  # match the stored PCA signs
     raw = (G.as_is(A[tr], B[tr])(A) - mu) @ Vt.T * flip
     out["rotation"]["a_raw"] = np.round(raw, 3).tolist()
+    # 3D "constellations": SmolLM2's top-3 directions, Qwen's keys after the fitted rotation,
+    # eight words of each kind spread over its cluster, joined by a minimum spanning tree
+    Ar = G.procrustes(A[tr], B[tr])(A)
+    V3 = np.linalg.svd(B - mu, full_matrices=False)[2][:3]
+    b3, a3 = (B - mu) @ V3.T, (Ar - mu) @ V3.T
+    sc = np.sqrt((b3 ** 2).sum(1).mean())
+    b3, a3 = b3 / sc, a3 / sc
+    relv = np.array([byid[i]["relation"] for i in ids])
+    pick, edges = [], []
+    for r in relations:
+        idx = np.where(relv == r)[0]
+        if not len(idx):
+            continue
+        c = b3[idx].mean(0)
+        dist = ((b3[idx] - c) ** 2).sum(1)
+        idx = idx[dist <= np.quantile(dist, 0.7)]  # leave out the stragglers
+        sel = [idx[np.argmin(((b3[idx] - c) ** 2).sum(1))]]
+        while len(sel) < 8:  # spread the eight stars over the constellation (farthest-point sampling)
+            sel.append(idx[np.argmax(np.min(((b3[idx][:, None] - b3[sel][None]) ** 2).sum(-1), 1))])
+        sel = np.array(sel)
+        base = len(pick)
+        pick += [int(i) for i in sel]
+        P = b3[sel]
+        inside = [0]
+        while len(inside) < len(sel):
+            i, j = min(((i, j) for i in inside for j in range(len(sel)) if j not in inside), key=lambda e: float(((P[e[0]] - P[e[1]]) ** 2).sum()))
+            inside.append(j)
+            edges.append([base + i, base + j])
+    c0 = b3[pick].mean(0)  # turn about the middle of the picked stars
+    out["sky"] = {"subj": [byid[ids[n]]["subject"] for n in pick], "rel": [str(relv[n]) for n in pick],
+                  "b": np.round(b3[pick] - c0, 3).tolist(), "a": np.round(a3[pick] - c0, 3).tolist(), "edges": edges}
+    U3, _, W3 = np.linalg.svd((b3[pick] - c0).T @ (a3[pick] - c0))  # best turn of the 3D shadow itself
+    Q3 = U3 @ W3
+    out["sky"]["best_deg"] = float(np.degrees(np.arccos(np.clip((np.trace(Q3) - 1) / 2, -1, 1))))
 
 # ---------- experiments with Qwen as recipient ----------
 geo = jl("geo.json")
@@ -245,6 +279,119 @@ if ck:
                 cards.append({"rev": rev, "x": use(x), "y": use(y), "own": first_line(rec[x]["out"]), "qwen": o})
                 break
     out["ckptCards"] = cards
+
+# ---------- how swaps fail (qwen -> smol) ----------
+sw = jl("swap_qwen_to_smol.json")
+if sw:
+    LA_, LB_ = sw["best"]["LA"], sw["best"]["LB"]
+    m_qs = G.procrustes(K["qwen"][sw["split"]["train"], LA_], K["smol"][sw["split"]["train"], LB_])
+    rs = G.load_recall("smol")
+    known_s = [f["id"] for f in facts if rs[f["id"]]["ok"]]
+    mu_s = K["smol"][known_s, LB_].mean(0)
+    kinds = {"ok": 0, "near": 0, "words": 0, "kept": 0, "other": 0}
+    cards = {k: [] for k in kinds if k != "ok"}
+    for e in sw["examples"]:
+        x, y = e["x"], e["y"]
+        if not matches(e["outs"]["self"], byid[x]["aliases"]):
+            continue  # SmolLM2 fails even with its own key: not the rotation's fault
+        o = first_line(e["outs"]["rotated"])
+        if matches(o, byid[x]["aliases"]):
+            kinds["ok"] += 1
+            continue
+        pool = [i for i in known_s if byid[i]["relation"] == byid[x]["relation"]]
+        v = m_qs(K["qwen"][[x], LA_])[0] - mu_s
+        b = K["smol"][pool, LB_] - mu_s
+        order = [pool[j] for j in np.argsort(-(b @ v) / np.linalg.norm(b, axis=1))]
+        near = [i for i in order[:3] if i != x]
+        hit = next((i for i in near if matches(o, byid[i]["aliases"])), None)
+        if matches(o, byid[y]["aliases"]):
+            k = "kept"
+        elif any(a.lower() in o.lower() for a in byid[x]["aliases"]):
+            k = "words"
+        elif hit is not None:
+            k = "near"
+        else:
+            k = "other"
+        kinds[k] += 1
+        cards[k].append({"x": x, "y": y, "said": o, "near": hit})
+    want = {"near": ["Uruguay", "Xbox", "Sonic the Hedgehog"], "kept": ["Claude Monet"], "words": ["Sunflowers"], "other": ["The Hay Wain"]}
+    picked = []
+    for k, subs in want.items():
+        for sj in subs:
+            c = next((c for c in cards[k] if byid[c["x"]]["subject"] == sj), None)
+            if c and not any(byid[p["x"]]["subject"] == sj for p in picked):
+                use(c["x"]), use(c["y"])
+                if c["near"] is not None:
+                    use(c["near"])
+                picked.append({"kind": k, **c})
+    out["failures"] = {"counts": kinds, "cards": picked}
+
+# ---------- second round (extras.py) ----------
+lin = jl("ext_linear.json")
+if lin:
+    out["linear"] = {k: lin[k] for k in ("LA", "LB", "dims")}
+    out["linear"]["rows"] = [{k: r[k] for k in ("n", "map", "acc", "n_test", "nn_top1", "err_train", "err_test")} for r in lin["rows"]]
+
+bl = jl("ext_blend.json")
+if bl:
+    c = bl["conds"]
+    only_both = sum(1 for a, b, m in zip(c["smol"]["hit"], c["olmi"]["hit"], c["both"]["hit"]) if m and not a and not b)
+    lost = sum(1 for a, b, m in zip(c["smol"]["hit"], c["olmi"]["hit"], c["both"]["hit"]) if not m and (a or b))
+    out["blend"] = {"n": bl["n"], "err_cos": bl["err_cos"], "layers": bl["layers"], "LQ": bl["LQ"],
+                    "conds": {k: {"acc": v["acc"], "err": v["err"]} for k, v in c.items()},
+                    "only_both": only_both, "lost": lost}
+
+sz = jl("ext_sizes.json")
+if sz:
+    out["sizes"] = {"rows": sz["rows"], "family": sz["family_mknn"], "LQ": sz["LQ"]}
+
+lg = jl("ext_lang.json")
+if lg:
+    caps = {int(k): v for k, v in lg["names"].items()}
+    def acc_on(block, keep):
+        h = [hh for (x, _), hh in zip(block["pairs"], block["hit"]) if keep(x)]
+        return {"acc": float(np.mean(h)) if h else None, "n": len(h)}
+    differ = lambda x: caps[x][0] != byid[x]["subject"]
+    res = {}
+    for where in ("within", "across"):
+        b = lg[where]
+        res[where] = {lang: {"acc": b[lang]["acc"], "n": len(b[lang]["hit"])} for lang in ("en", "es", "zh")}
+        res[where]["es_differ"] = acc_on({"pairs": b["pairs"], "hit": b["es"]["hit"]}, differ)
+    if "zh_random" in lg["across"]:
+        res["across"]["zh_random"] = lg["across"]["zh_random"]
+    cards = []
+    b = lg["across"]
+    for want in ("France", "Japan", "Egypt", "Brazil", "Spain", "Germany", "Mexico", "Kenya"):
+        for j, (x, y) in enumerate(b["pairs"]):
+            if byid[x]["subject"] == want and b["zh"]["hit"][j] and len(cards) < 4:
+                cards.append({"x": use(x), "y": use(y), "es": caps[x][0], "zh": caps[x][2], "said": b["zh"]["outs"][j], "es_said": b["es"]["outs"][j], "es_ok": b["es"]["hit"][j]})
+                break
+    res["cards"] = cards
+    res["layers"] = {"LQ": lg["LQ"], "LA": lg["LA"], "LB": lg["LB"]}
+    res["n_fit"] = lg["n_fit"]
+    out["lang"] = res
+
+bb = jl("ext_babel.json")
+if bb:
+    for i in bb["ids"]:
+        use(i)
+    out["babel"] = {"ids": bb["ids"], "names": bb["names"], "best": bb["best"], "layers": bb["layers"],
+                    "coords": [{g: [[round(v, 3) for v in xy] for xy in c[g]] for g in ("en", "es", "zh")} for c in bb["coords"]]}
+
+st = jl("ext_steer.json")
+if st:
+    keep = {name: [{"c": r["c"], "sign": r["sign"], "p": r["p"], "nll": r.get("nll")} for r in runs] for name, runs in st["runs"].items()}
+    cs = [c for c in st["strengths"] if c > 0]
+    DIAL = [11, 0, 26, 8, 21, 14]  # sentences shown in the dial, by index into the 60 prompts
+    dial = {"prompts": [st["prompts"][j] for j in DIAL], "texts": {}, "ps": {}}
+    for name in ("own", "rot_text", "rot_facts", "random"):
+        if name not in st["runs"]:
+            continue
+        by = {(r["c"] * r["sign"]): r for r in st["runs"][name]}
+        dial["texts"][name] = [[(st["baseline"]["outs"][j] if s_ == 0 else by[s_]["outs"][j]) for s_ in range(-max(cs), max(cs) + 1)] for j in DIAL]
+        dial["ps"][name] = [[round(st["baseline"]["ps"][j] if s_ == 0 else by[s_]["ps"][j], 3) for s_ in range(-max(cs), max(cs) + 1)] for j in DIAL]
+    out["steer"] = {"cos": st["cos"], "baseline": {"p": st["baseline"]["p"], "nll": st["baseline"].get("nll")}, "strengths": cs,
+                    "runs": keep, "n": len(st["prompts"]), "dial": dial, "LA": st["LA"], "LB": st["LB"], "n_text_pairs": st["n_text_pairs"]}
 
 for i in sorted(used | set(sid)):
     f = byid[i]

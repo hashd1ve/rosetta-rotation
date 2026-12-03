@@ -18,8 +18,13 @@ MODELS = {
     "qwen": "Qwen/Qwen2.5-1.5B",
     "smol": "HuggingFaceTB/SmolLM2-1.7B",
     "olmi": "allenai/olmicro-1.4b-base",  # hybrid (Gated DeltaNet + attention), ships its own modeling code
+    # the rest of the Olmicro family (same data, same order), for the scaling chapter
+    "olmi275m": "allenai/olmicro-275m-base",
+    "olmi450m": "allenai/olmicro-450m-base",
+    "olmi810m": "allenai/olmicro-810m-base",
+    "olmi2.7b": "allenai/olmicro-2.7b-base",
 }
-REMOTE_CODE = {"olmi"}
+REMOTE_CODE = {t for t in MODELS if t.startswith("olmi")}
 
 MAX_NEW = 10
 DTYPE = getattr(torch, os.environ.get("PK_DTYPE", "float16"))  # fp16 on MPS: the Mac is short on RAM

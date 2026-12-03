@@ -2,6 +2,8 @@
 
 **→ [Read it here](https://hashd1ve.github.io/rosetta-rotation/)** · [lab view (PCA / UMAP)](https://hashd1ve.github.io/rosetta-rotation/lab/)
 
+<p align="center"><img src="docs/media/rotation.gif" width="640" alt="SmolLM2's keys (diamonds) stay put; Qwen's keys for the same words (rings) are pasted in as-is, then turned by a random rotation, then by the fitted rotation, which lands each ring on its diamond."></p>
+
 Three small language models from three different labs never saw each other. Take one model's internal representation of a word, turn it with one fixed rotation, hand it to another model, and the other model understands it.
 
 This is a small, playful follow-up to [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) by Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré (Hazy Research, Stanford). The idea and the method are theirs. Everything ran on a laptop (Apple M1 Pro, fp16). It is not a paper: one seed, a few hundred facts, and some results rest on a handful of examples.
@@ -25,6 +27,12 @@ Held-out test swaps, n = 176–178 per direction. Olmicro is a hybrid: 16 of its
 - **Most of the shared shape forms early in training.** With Olmicro's training checkpoints, transfer to Qwen is 2% at initialization and 41% after about 1% of training (final model: 54%). The keys even work for facts the checkpoint itself still gets wrong: the early model says Canada's capital is Toronto, and its key for "Canada" lets Qwen, which knows the answer, say Ottawa.
 - **A telephone game that barely decays.** Qwen → SmolLM2 → Olmicro → Qwen keeps 80% of answers right after one lap (90% with Qwen's untouched key), more than a single direct hop (56%), and still 69% after ten laps.
 - **Blending two keys** sometimes gives a sensible third answer (8%): halfway between Panama and the Czech Republic, Qwen says Madrid.
+- **A rotation is all it takes.** With 16 word pairs the swaps almost never work (5%), with 64 about a third, with 256 two thirds. A free linear map, which may also stretch, lands within a few points of the rotation at every size.
+- **Keys from other languages work.** Qwen's keys read from Spanish and Chinese sentences give the English answer inside Qwen 97% of the time. Rotated into SmolLM2 (trained mostly on English) with a rotation fitted on English facts of other kinds, a key read from "法国" makes SmolLM2 say "Paris" in an English sentence about another country: 68% over 75 countries (English keys: 81%; random rotation: 1%).
+- **A mood crosses over.** A positive-minus-negative direction measured in Qwen, rotated into SmolLM2 and added while it writes, moves the share of continuations a sentiment classifier calls positive from 31% (pushed negative) to 74% (pushed positive), at a strength where the text stays fluent. SmolLM2's own direction: 33% to 83%. A random direction: no effect.
+- **Three names, one key.** Inside Qwen, keys for "France", "Francia" and "法国" start far apart and converge: by layer 4 the nearest English key to a Chinese one is the same country 96% of the time (layer 0: 56%).
+- **Bigger models share more, mostly because they know more.** Four Olmicro sizes (275M to 1.4B) rotated into Qwen: 37% to 57%, but 49–58% on the facts each size knows.
+- **Most misses land nearby.** When a swap fails, the answer often belongs to one of the closest keys (Paraguay's capital for Uruguay, Sony for Xbox).
 - **Translation error is not noise.** Random noise as large as the key itself leaves 76% correct; a translated key with an error of the same size gets 52%, because its error sits in the directions that tell words apart.
 
 ## Reproduce
@@ -45,6 +53,8 @@ python build_viewer.py          # → docs/lab/data.json
 python geo.py                   # maps and timelines
 bash ckpts.sh                   # curiosities + 7 Olmicro checkpoints (each deleted after extraction)
 python ckpt_geo.py
+bash sizes.sh                   # keys from the other Olmicro sizes (each deleted after extraction)
+python extras.py                # linear vs rotation, two translations, sizes, other languages, steering
 curl -LO https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json
 python story_data.py land-110m.json   # → docs/data.json
 ```
@@ -58,11 +68,12 @@ The keys (`data/keys_*.npy`, about 280 MB) are not in the repo; `extract.py` reb
 | `swap.py` | the core experiment and its controls |
 | `geo.py`, `ckpt_geo.py` | ridge probes for place and time, across models and checkpoints |
 | `curiosities.py` | telephone, blending, noise, borrowed memories, checkpoints |
+| `extras.py` | how many pairs (rotation vs free linear map), averaging two translations, model sizes, Spanish and Chinese keys, steering a mood, keys across layers in three languages |
 | `data/facts.json` | 474 facts in 8 kinds; `data/attributes.json` adds coordinates and years |
 | `docs/` | the two pages (static HTML + D3), served by GitHub Pages |
 
 ## Credits
 
-Idea and method: [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré (Hazy Research, 25 Nov 2026). Related work: [Huh et al. 2024](https://arxiv.org/abs/2405.07987), [Gurnee & Tegmark 2023](https://arxiv.org/abs/2310.02207), [Mikolov et al. 2013](https://arxiv.org/abs/1309.4168), [Conneau et al. 2018](https://arxiv.org/abs/1710.04087), [Bansal et al. 2021](https://arxiv.org/abs/2106.07682), [Wang et al. 2024](https://arxiv.org/abs/2410.06672). Models: [Qwen2.5-1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B), [SmolLM2-1.7B](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B), [Olmicro-1.4B](https://huggingface.co/allenai/olmicro-1.4b-base). Land outline: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas). Built with [Claude Code](https://claude.com/claude-code).
+Idea and method: [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré (Hazy Research, 25 Nov 2026). Related work: [Huh et al. 2024](https://arxiv.org/abs/2405.07987), [Xing et al. 2015](https://aclanthology.org/N15-1104/), [Lenc & Vedaldi 2015](https://arxiv.org/abs/1411.5908), [Moschella et al. 2023](https://arxiv.org/abs/2209.15430), [Jha et al. 2025](https://arxiv.org/abs/2505.12540), [Gurnee & Tegmark 2023](https://arxiv.org/abs/2310.02207), [Mikolov et al. 2013](https://arxiv.org/abs/1309.4168), [Conneau et al. 2018](https://arxiv.org/abs/1710.04087), [Bansal et al. 2021](https://arxiv.org/abs/2106.07682), [Wang et al. 2024](https://arxiv.org/abs/2410.06672). Models: [Qwen2.5-1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B), [SmolLM2-1.7B](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B), [Olmicro](https://huggingface.co/allenai/olmicro-1.4b-base) (1.4B and its 275M, 450M and 810M siblings). Sentiment scoring: [DistilBERT SST-2](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english). Charts: [D3](https://d3js.org/). Land outline: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas). Built with [Claude Code](https://claude.com/claude-code).
 
 Code under the MIT license.

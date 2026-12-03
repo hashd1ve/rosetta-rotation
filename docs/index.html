@@ -7,6 +7,14 @@
 <meta property="og:title" content="The Rosetta Rotation">
 <meta property="og:description" content="Three small language models from three labs write words in unrelated numbers, yet one fixed rotation lets each read the others' keys. A visual tour of why it works, what travels with a word, and where it breaks.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://hashd1ve.github.io/rosetta-rotation/">
+<meta property="og:image" content="https://hashd1ve.github.io/rosetta-rotation/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two models' keys for the same words landing on top of each other after one rotation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Rosetta Rotation">
+<meta name="twitter:image" content="https://hashd1ve.github.io/rosetta-rotation/og.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +68,36 @@ a { color: inherit; text-decoration-color: var(--ink-2); text-decoration-thickne
 a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .credit { margin: 18px 0 0; padding: 12px 16px; border-left: 3px solid var(--key); background: var(--soft); border-radius: 0 6px 6px 0; font: 0.95rem/1.55 var(--f-ui); color: var(--ink-2); }
 .credit a { color: var(--ink); font-weight: 500; }
+svg .ci { stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1.3; }
+.term { text-decoration: underline dotted var(--ink-3); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: help; }
+.term:hover { text-decoration-color: var(--ink); }
+.term:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; border-radius: 2px; }
+pre.cite { font: 0.8rem/1.55 var(--f-mono); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; overflow-x: auto; margin: 0; white-space: pre; color: var(--ink); }
+.citebox { position: relative; min-width: 0; max-width: 100%; }
+#cite { min-width: 0; max-width: 100%; }
+.langcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .langcards { grid-template-columns: minmax(0, 1fr); } }
+.langcard { display: grid; gap: 8px; font: 0.86rem/1.45 var(--f-ui); }
+.langcard .prompt { font-size: 0.95rem; padding: 10px 12px; }
+.langcard .arrow { color: var(--ink-3); font: 0.8rem var(--f-ui); }
+#babelFig .row input[type=range] { flex: 1 1 160px; accent-color: var(--key); }
+:root { --lg-en: #4f5a5d; --lg-es: #e08a00; --lg-zh: #6a4ce2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lg-en: #c4ccce; --lg-es: #f2a600; --lg-zh: #9887ef; } }
+:root[data-theme="dark"] { --lg-en: #c4ccce; --lg-es: #f2a600; --lg-zh: #9887ef; }
+#sky svg { touch-action: none; cursor: grab; user-select: none; overflow: hidden; }
+#sky svg.drag { cursor: grabbing; }
+.skyread { font: 500 0.95rem var(--f-ui); margin: 6px 0 2px; display: flex; gap: 18px; flex-wrap: wrap; }
+.skyread b { font-family: var(--f-mono); font-weight: 500; }
+.skyread .good { color: var(--good); }
+.mooddial { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 14px 0 10px; }
+.mooddial input { width: 100%; accent-color: var(--key); }
+.moodout { font: 1.05rem/1.6 var(--f-prose); min-height: 5.2em; padding: 14px 16px; background: var(--soft); border-radius: 8px; }
+.moodout .mono { font-size: 0.95rem; }
+.moodmeter { display: grid; grid-template-columns: auto minmax(60px, 1fr) 7.5em; gap: 10px; align-items: center; margin-top: 10px; font-size: 0.85rem; }
+.moodmeter .bar { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--neg), var(--line) 50%, var(--good)); position: relative; }
+.moodmeter .bar i { position: absolute; top: -4px; width: 4px; height: 16px; border-radius: 2px; background: var(--ink); transform: translateX(-2px); transition: left 0.25s; }
+@media (max-width: 560px) { .moodmeter { grid-template-columns: minmax(0, 1fr) 7.5em; } .moodmeter > span { grid-column: 1 / -1; } }
+.citebox button { position: absolute; top: 8px; right: 8px; }
 .m-qwen { color: var(--qwen); font-weight: 600; } .m-smol { color: var(--smol); font-weight: 600; } .m-olmi { color: var(--olmi); font-weight: 600; }
 .num { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; }
 
@@ -234,7 +272,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 
 <section class="col">
   <p>The three models are <span class="m-qwen">Qwen2.5-1.5B</span> (Alibaba), <span class="m-smol">SmolLM2-1.7B</span> (Hugging Face) and <span class="m-olmi">Olmicro-1.4B</span> (Ai2). All three are small enough to run on a laptop, and every number and chart on this page comes from running them on one. The experiment comes from <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a>, a recent post by Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré at Hazy Research. We reproduced it at small scale and then extended it.</p>
-  <p>Part I shows the trick and why it works. Part II asks what else travels with a word: places, dates, meanings in between. Part III tries to break it. Part IV goes back in time to watch the shared shape form while a model trains, and ends with a model getting help from another model's key.</p>
+  <p>Part I shows the trick and why it works. Part II asks what else travels with a word: other languages, places, dates, meanings in between, even a mood. Part III tries to break it. Part IV goes back in time to watch the shared shape form while a model trains, compares models of different sizes, and ends with a model getting help from another model's key.</p>
 </section>
 
 <section class="col act">
@@ -314,6 +352,16 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <div class="legend" id="rotLegend"></div>
     <figcaption id="rotCap"></figcaption>
   </figure>
+  <div class="col">
+    <p><b>Your turn, in three dimensions.</b> Below are 64 real keys from each model, eight words of each kind, flattened to SmolLM2's three main directions instead of two. The eight were chosen to spread across their cluster, leaving out the stragglers, so the picture is tidier than the full cloud. Words of one kind form a constellation. SmolLM2's sky (diamonds) is fixed; Qwen's sky (rings) has been knocked off by a random turn. Drag it until the constellations sit on top of each other, or press the button to let the formula do it.</p>
+  </div>
+  <figure class="wide card" id="skyFig">
+    <div class="row"><button type="button" class="pill" id="skySnap">Snap to the fitted rotation</button><button type="button" class="pill" id="skyShuffle">Knock it off again</button></div>
+    <div class="skyread" id="skyRead" aria-live="polite"></div>
+    <div id="sky"></div>
+    <div class="legend" id="skyLegend"></div>
+    <figcaption>Drag Qwen's sky to turn it; the view drifts slowly so the depth shows. "Off by" is the angle between your turn and the fitted one. A star counts as placed when the nearest SmolLM2 star belongs to its own constellation. <span id="skyBest"></span></figcaption>
+  </figure>
   <div class="col"><details class="nerd"><summary>For data scientists</summary><div>
     <p>Keys are centered on each side. With donor keys A and recipient keys B as rows, take the SVD of BᵀA = UΣVᵀ. The rotation is R = UVᵀ (semi-orthogonal when the widths differ, 1,536 vs 2,048), and the scale is the ratio of Frobenius norms. A key moves as b̂ = μ<sub>B</sub> + s·R(a − μ<sub>A</sub>). This is orthogonal Procrustes. The plot shows the recipient's top two principal components, so the rotation is drawn exactly as it acts, flattened.</p>
     <p id="rotPcaNote"></p>
@@ -328,11 +376,32 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <p>Rings landing on dots is encouraging, but the real test is whether a model can use the key. Take "The capital of Germany is", and replace the key on "Germany" with <span class="m-qwen">Qwen</span>'s key for "France", rotated. If <span class="m-smol">SmolLM2</span> now says "Paris", the swap worked. We call the model that gives the key the donor and the one that receives it the recipient. We ran this on facts the rotation had never seen, in four directions: Qwen to SmolLM2, SmolLM2 to Qwen, Olmicro to Qwen and Qwen to Olmicro.</p>
   </div>
   <figure class="wide card"><div id="resultBars"></div><div class="legend" id="resultLegend"></div>
-    <figcaption>"Own key" is the best case: the recipient's own key for the inserted word. "Random rotation" uses the same recipe with a random turn. With about 180 test prompts per direction, each percentage is uncertain by roughly ±7 points.</figcaption></figure>
+    <figcaption>"Own key" is the best case: the recipient's own key for the inserted word. "Random rotation" uses the same recipe with a random turn. The thin line across the end of each bar shows how uncertain the number is: with about 180 test prompts per direction, the true rate could sit anywhere along it (a 95% range).</figcaption></figure>
   <div class="col">
     <p id="hybridText"></p>
     <p><b>What a swap shows, and what it does not.</b> In this test the recipient already knows the answer for the inserted word; the key only has to tell it which word is meant. So a working swap means the key carries a word's identity in a form the other model can read. It does not mean a fact moved from one model to the other. Several later chapters turn on this difference.</p>
+    <p><b>How it fails.</b> A third of the swaps miss, so it is worth looking at what the recipient says instead. Below are the Qwen-to-SmolLM2 swaps in which SmolLM2's own key works, so a miss is the rotation's fault. <span id="failText"></span></p>
+  </div>
+  <figure class="wide card"><div id="failBar"></div><div class="legend" id="failLegend"></div>
+    <div class="three" id="failCards" style="margin-top:16px"></div>
+    <figcaption>Each card is one test swap: Qwen's key for the word in bold, rotated, replaces the key in SmolLM2's sentence. "Closest keys" are measured in SmolLM2's space, among words of the same kind.</figcaption></figure>
+  <div class="col">
     <details class="nerd"><summary>For data scientists</summary><div id="nerdResults"></div></details>
+  </div>
+</section>
+
+<!-- how many pairs -->
+<section class="chap">
+  <div class="col">
+    <div class="kicker">6 · How many words</div>
+    <h2>A few hundred words go a long way, and bending does not help</h2>
+    <p>The rotation is worked out from pairs of keys: the same word, once in each model. How many pairs does it need? We fitted it again on smaller and smaller sets of words and ran the same swap test, <span class="m-qwen">Qwen</span> into <span class="m-smol">SmolLM2</span>, on the same test prompts.</p>
+  </div>
+  <figure class="wide card"><div id="linChart"></div><div class="legend" id="linLegend"></div>
+    <figcaption>Swap success on the same 178 test prompts, by the number of word pairs used to fit the map (log scale). Shaded bands show the 95% range.</figcaption></figure>
+  <div class="col">
+    <p id="linText"></p>
+    <details class="nerd"><summary>For data scientists</summary><div id="nerdLin"></div></details>
   </div>
 </section>
 
@@ -342,10 +411,34 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
   <p>If two models share the shape of their keys, what else is in that shape?</p>
 </section>
 
+<!-- languages -->
+<section class="chap" id="chLang">
+  <div class="col">
+    <div class="kicker">7 · Other languages</div>
+    <h2>A key read from Chinese works in an English sentence</h2>
+    <p>Every key so far was read from an English sentence. <span class="m-qwen">Qwen</span> also learned a lot of Chinese and Spanish, so we asked it the same question in three languages, "The capital of France is", "La capital de Francia es" and "法国的首都是", and took the key on the country's name each time. Then we put each key into an English sentence about a different country, first in Qwen itself and then, rotated, in <span class="m-smol">SmolLM2</span>.</p>
+    <p id="babelText"></p>
+  </div>
+  <figure class="wide card" id="babelFig">
+    <div class="row"><button type="button" class="pill" id="babelPlay">▶ Climb the layers</button><span class="ui muted">Layer</span><input type="range" id="babelLayer" min="0" max="28" step="1" value="0" aria-label="Layer of Qwen"></div>
+    <div class="skyread" id="babelRead" aria-live="polite"></div>
+    <div id="babel"></div>
+    <div class="legend" id="babelLegend"></div>
+    <figcaption id="babelCap"></figcaption>
+  </figure>
+  <figure class="wide card"><div class="langcards" id="langCards"></div></figure>
+  <div class="col"><p id="langText"></p></div>
+  <figure class="wide card"><div id="langBars"></div><figcaption id="langCap"></figcaption></figure>
+  <div class="col">
+    <p id="langText2"></p>
+    <details class="nerd"><summary>For data scientists</summary><div id="nerdLang"></div></details>
+  </div>
+</section>
+
 <!-- 6 geo -->
 <section class="chap" id="chGeo">
   <div class="col">
-    <div class="kicker">6 · A map inside</div>
+    <div class="kicker">8 · A map inside</div>
     <h2 id="geoTitle">There is a world map in the keys</h2>
     <p id="geoText1"></p>
   </div>
@@ -365,7 +458,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 <!-- 7 people & time -->
 <section class="chap" id="chPeople">
   <div class="col">
-    <div class="kicker">7 · People and dates</div>
+    <div class="kicker">9 · People and dates</div>
     <h2 id="peopleTitle"></h2>
     <p id="peopleText"></p>
   </div>
@@ -377,7 +470,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 <!-- 8 mix -->
 <section class="chap" id="chMix">
   <div class="col">
-    <div class="kicker">8 · Halfway</div>
+    <div class="kicker">10 · Halfway</div>
     <h2>What is halfway between Panama and the Czech Republic?</h2>
     <p id="mixText"></p>
   </div>
@@ -391,6 +484,33 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
   <div class="col"><p id="mixText2"></p><div class="chips" id="mixOdd"></div></div>
 </section>
 
+<!-- mood -->
+<section class="chap" id="chMood">
+  <div class="col">
+    <div class="kicker">11 · A mood</div>
+    <h2>A mood crosses over too</h2>
+    <p id="moodText"></p>
+  </div>
+  <figure class="wide card" id="moodFig">
+    <div class="row"><span class="ui">Sentence</span><div class="pills" id="moodPills"></div></div>
+    <div class="row"><span class="ui">Direction</span><div class="seg" id="moodSeg"></div></div>
+    <div class="mooddial">
+      <span class="ui muted">more negative</span>
+      <input type="range" id="moodDial" min="-4" max="4" step="1" value="0" aria-label="Steering strength, from negative to positive">
+      <span class="ui muted">more positive</span>
+    </div>
+    <div class="moodout"><span class="mono muted" id="moodPrompt"></span> <span id="moodCont"></span></div>
+    <div class="moodmeter"><span class="ui muted">The sentiment classifier reads this as</span><div class="bar"><i id="moodBar"></i></div><b id="moodPct"></b></div>
+    <figcaption id="moodCap"></figcaption>
+  </figure>
+  <div class="col"><p id="moodText2"></p></div>
+  <figure class="wide card"><div id="moodChart"></div><div class="legend" id="moodLegend"></div><figcaption id="moodCap2"></figcaption></figure>
+  <div class="col">
+    <p id="moodText3"></p>
+    <details class="nerd"><summary>For data scientists</summary><div id="nerdMood"></div></details>
+  </div>
+</section>
+
 <section class="col act">
   <div class="kicker">Part III</div>
   <h2>Trying to break it</h2>
@@ -400,7 +520,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 <!-- 9 telephone -->
 <section class="chap" id="chTel">
   <div class="col">
-    <div class="kicker">9 · Telephone</div>
+    <div class="kicker">12 · Telephone</div>
     <h2>Pass a word around three models, thirty times</h2>
     <p id="telText"></p>
   </div>
@@ -417,7 +537,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 <!-- 10 noise -->
 <section class="chap" id="chNoise">
   <div class="col">
-    <div class="kicker">10 · Noise</div>
+    <div class="kicker">13 · Noise</div>
     <h2 id="noiseTitle"></h2>
     <p id="noiseText"></p>
   </div>
@@ -427,18 +547,19 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <figcaption id="angCap"></figcaption>
   </figure>
   <figure class="wide card"><div id="noiseChart"></div><div class="legend" id="noiseLegend"></div><figcaption id="noiseCap"></figcaption></figure>
-  <div class="col"><p id="noiseText2"></p></div>
+  <div class="col"><p id="noiseText2"></p><p id="blendText"></p></div>
+  <figure class="wide card"><div id="blendBars"></div><figcaption id="blendCap"></figcaption></figure>
 </section>
 
 <!-- 11 depth -->
 <section class="chap">
   <div class="col">
-    <div class="kicker">11 · Where the key lives</div>
+    <div class="kicker">14 · Where the key lives</div>
     <h2>Too low it is still just a word; too high the answer has already left</h2>
     <p>The swap only works in a band of layers. Low down, the numbers on the last word of "Czech Republic" still mean little more than "Republic". High up, the model has already fetched the answer and moved it to the last word, so replacing the key changes nothing. The sweet spot sits roughly between a third and halfway up.</p>
   </div>
   <figure class="wide card"><div id="depthChart"></div><div class="legend" id="depthLegend"></div>
-    <figcaption>Swap success at each depth, donor and recipient at the same relative height, on facts set aside for choosing the layer. The orange line is a popular measure of how alike two models are: how often a word has the same nearest neighbours in both (mutual nearest neighbours, the measure behind the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a>).</figcaption></figure>
+    <figcaption>Swap success at each depth, donor and recipient at the same relative height, on facts set aside for choosing the layer. The orange line is a popular measure of how alike two models are: how often a word has the same nearest neighbours in both (mutual nearest neighbours, the measure behind the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a>). Shaded bands show the 95% range of each swap rate, measured on about 90 prompts per depth.</figcaption></figure>
   <div class="col">
     <p>That similarity measure keeps rising in the upper layers, where the swap no longer works. So the layers where two models look most alike are not the layers where a swap works: up there, the key no longer affects the answer.</p>
   </div>
@@ -447,7 +568,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 <!-- 12 compression -->
 <section class="chap">
   <div class="col">
-    <div class="kicker">12 · The flat-picture problem</div>
+    <div class="kicker">15 · The flat-picture problem</div>
     <h2>A flat picture shows only a sliver of a key</h2>
     <p>The scatter plot in chapter 4 squeezes keys with more than a thousand dimensions onto a flat page. The two directions it keeps hold only <b data-v="rotation.var.recipient" data-f="pct"></b> of how much the keys vary. So we asked: if the rotation may only use each model's top few directions (2, 4, 8 and so on up to 128), the ones along which keys vary most, how often does the swap still work?</p>
   </div>
@@ -461,13 +582,13 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 <section class="col act">
   <div class="kicker">Part IV</div>
   <h2>Where it comes from</h2>
-  <p>Watching the shared shape form while a model trains, and what another model's key can do for a model that cannot reach a fact.</p>
+  <p>Watching the shared shape form while a model trains, how it changes with size, and what another model's key can do for a model that cannot reach a fact.</p>
 </section>
 
 <!-- 13 checkpoints -->
 <section class="chap" id="chCkpt">
   <div class="col">
-    <div class="kicker">13 · Growing up</div>
+    <div class="kicker">16 · Growing up</div>
     <h2 id="ckptTitle"></h2>
     <p id="ckptText"></p>
   </div>
@@ -485,10 +606,24 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
   <div class="col"><p id="ckptText3"></p></div>
 </section>
 
+<!-- sizes -->
+<section class="chap" id="chSizes">
+  <div class="col">
+    <div class="kicker">17 · Size</div>
+    <h2>Bigger models share more, mostly because they know more</h2>
+    <p><span class="m-olmi">Olmicro</span> comes in five sizes, trained on the same text in the same order. We took four of them, from 275 million to 1.4 billion parameters, read their keys, rotated each into <span class="m-qwen">Qwen</span> and ran the usual swap test. (The largest, 2.7 billion, did not fit in our laptop's memory.)</p>
+  </div>
+  <figure class="wide card"><div id="sizeChart"></div><div class="legend" id="sizeLegend"></div><figcaption id="sizeCap"></figcaption></figure>
+  <div class="col">
+    <p id="sizeText"></p>
+    <details class="nerd"><summary>For data scientists</summary><div id="nerdSizes"></div></details>
+  </div>
+</section>
+
 <!-- 14 borrowed -->
 <section class="chap" id="chBorrow">
   <div class="col">
-    <div class="kicker">14 · Borrowed memories</div>
+    <div class="kicker">18 · Borrowed memories</div>
     <h2 id="borrowTitle"></h2>
     <p id="borrowText"></p>
   </div>
@@ -501,7 +636,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <div class="kicker">Odds and ends</div>
     <h2>Small things we noticed</h2>
   </div>
-  <figure class="wide card"><div id="relBars"></div><figcaption>Swap success by kind of fact, Qwen key into SmolLM2, on facts the rotation never saw.</figcaption></figure>
+  <figure class="wide card"><div id="relBars"></div><figcaption>Swap success by kind of fact, Qwen key into SmolLM2, on facts the rotation never saw. Some kinds have only a dozen test prompts, so their ranges are wide.</figcaption></figure>
   <div class="col qa" id="odds"></div>
 </section>
 
@@ -520,10 +655,10 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <div class="kicker">Open questions</div>
     <h2>Things we did not get to</h2>
     <div class="qa">
-      <div class="card"><b>Does the shared part grow with size?</b> Olmicro comes in five sizes, from 275 million to 2.7 billion parameters, trained on the same data in the same order. Do bigger models share more of their keys with each other?</div>
-      <div class="card"><b>Is the private part good for anything?</b> A third of every key is lost on the first lap of the telephone game and never missed. Is it noise, or a style that only its own model can read?</div>
-      <div class="card"><b>Can two keys beat one?</b> If Qwen and SmolLM2 each half-know a fact, does a blend of their keys reach it more often than either alone?</div>
-      <div class="card"><b>Beyond facts.</b> Everything here is of the form "X is the capital of Y". Do moods, styles or coding habits travel through a rotation too?</div>
+      <div class="card"><b>Is the private part good for anything?</b> On the first lap of the telephone game a key loses part of itself (it keeps a cosine of 0.65 with the original) and ten points of accuracy, then stays stable lap after lap. Averaging two translations does not put the lost part back either. Is it noise, or a style that only its own model can read?</div>
+      <div class="card"><b>Does it hold for big models?</b> On a laptop we could only go up to 1.7 billion parameters. Does a model ten or a hundred times larger write its keys in the same shape, and does the gap to its own key close?</div>
+      <div class="card"><b>What else crosses over?</b> Facts, places, dates, languages and a mood all made it through one rotation. Do styles, reasoning habits or code?</div>
+      <div class="card"><b>Why do misses land nearby?</b> When a swap fails, the answer often belongs to a close neighbour, such as Paraguay for Uruguay. Is that the rotation blurring nearby words, or the recipient not telling them apart in the first place?</div>
     </div>
   </div>
 </section>
@@ -531,6 +666,19 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 <section class="col">
   <div class="kicker">How this was made</div>
   <div class="ui muted" style="display:grid;gap:10px;line-height:1.6" id="method"></div>
+</section>
+
+<section class="col" id="cite">
+  <div class="kicker">Cite this</div>
+  <p class="ui muted" style="margin:0 0 10px">If this page is useful in your work, you can cite it as below. Please cite the original <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a> post too: the idea and the method are theirs.</p>
+  <div class="citebox"><pre class="cite" id="citeBib">@misc{rosettarotation2026,
+  author = {hashd1ve},
+  title  = {The Rosetta Rotation: swapping keys between three small language models},
+  year   = {2026},
+  month  = dec,
+  url    = {https://hashd1ve.github.io/rosetta-rotation/},
+  note   = {Builds on Cheng, Liu, Yau and R{\'e}, ``Plato's Key'', Hazy Research, 2026}
+}</pre><button class="pill" id="citeCopy" type="button">Copy</button></div>
 </section>
 
 </div>
@@ -546,6 +694,8 @@ const F = {
   r2: x => x.toFixed(2), r3: x => x.toFixed(3),
   km: x => d3.format(",")(Math.round(x / 10) * 10) + " km",
   y: x => Math.round(x) + " years",
+  // 95% Wilson interval for a success rate p measured on n trials
+  wilson: (p, n, z = 1.96) => { const d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; },
 };
 let D;
 const tip = document.getElementById("tip");
@@ -562,7 +712,49 @@ fetch("data.json").then(r => r.json()).then(d => { D = d; draw(); addEventListen
 function debounce(f, t) { let h; return () => { clearTimeout(h); h = setTimeout(f, t); }; }
 function fillValues() { document.querySelectorAll("[data-v]").forEach(el => { const v = get(D, el.dataset.v); el.textContent = v == null ? "–" : (F[el.dataset.f] || String)(v); }); }
 
-function draw() { fillValues(); drawHook(); initToy(); initKey(); initRelay(); initMapGrow(); redraw(); drawTables(); drawText(); rotAutoplay(); buildToc(); }
+function draw() { fillValues(); drawHook(); initToy(); initSky(); initMood(); initBabel(); initKey(); initRelay(); initMapGrow(); redraw(); drawTables(); drawText(); rotAutoplay(); buildToc(); addTerms(); initCite(); }
+// Plain-words definitions, shown on hover or tap, on the first use of each term in each chapter.
+const TERMS = [
+  [/\bkeys?\b/i, "key", "The list of numbers a model holds for a word at one layer, read on the word's last piece. The layers above use it to look up facts about the word."],
+  [/\blayers?\b/i, "layer", "One step of processing. A model is a stack of 20 to 28 layers, and each one rewrites the numbers of every word a little."],
+  [/\bdonor\b/i, "donor", "The model that gives the key."],
+  [/\brecipient\b/i, "recipient", "The model that receives the key and answers the question."],
+  [/\brotation\b/i, "rotation", "Turning the whole cloud of keys rigidly, without stretching or bending it, so every distance and angle between keys stays the same. Here it also comes with one overall change of size."],
+  [/\bdimensions?\b/i, "dimension", "One of the numbers in a key. A key with 1,536 numbers is a point in a space with 1,536 directions."],
+  [/\bprobes?\b/i, "probe", "A simple straight-line formula trained to read one quantity, such as latitude, out of the keys."],
+  [/\bcheckpoints?\b/i, "checkpoint", "A copy of a model saved partway through its training."],
+  [/\bmutual nearest neighbours\b/i, "mutual nearest neighbours", "For each word, list its ten closest words in each model, and count how often the two lists agree."],
+];
+function addTerms() {
+  document.querySelectorAll("section.chap").forEach(sec => {
+    const paras = [...sec.querySelectorAll(":scope > .col > p:not([id])")];
+    TERMS.forEach(([re, name, def]) => {
+      for (const p of paras) {
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("a, .term, .mono, code") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+        let node, m = null;
+        while ((node = walker.nextNode()) && !(m = node.nodeValue.match(re)));
+        if (!m) continue;
+        const word = node.splitText(m.index); word.splitText(m[0].length);
+        const span = document.createElement("span");
+        span.className = "term"; span.tabIndex = 0; span.dataset.def = def; span.dataset.name = name;
+        word.replaceWith(span); span.append(word);
+        return;
+      }
+    });
+  });
+  const html = el => `<b>${esc(el.dataset.name)}</b><br>${esc(el.dataset.def)}`;
+  const at = el => { const r = el.getBoundingClientRect(); return { clientX: r.left, clientY: r.bottom }; };
+  document.querySelectorAll(".term").forEach(el => {
+    el.addEventListener("mousemove", ev => showTip(ev, html(el)));
+    el.addEventListener("mouseleave", hideTip);
+    el.addEventListener("focus", () => showTip(at(el), html(el)));
+    el.addEventListener("blur", hideTip);
+  });
+}
+function initCite() {
+  const b = $("citeCopy"); if (!b) return;
+  b.addEventListener("click", () => navigator.clipboard.writeText($("citeBib").textContent).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }));
+}
 function buildToc() {
   const list = $("tocList");
   const secs = [...document.querySelectorAll(".wrap > section")].filter(s => !s.classList.contains("hook") && s.querySelector(".kicker"));
@@ -578,7 +770,7 @@ function buildToc() {
 }
 function redraw() {
   const safe = f => { try { f(); } catch (e) { console.error(e); } };
-  [drawKey, drawBarcodes, drawSim, drawToy, drawRotation, drawResults, drawDepth, drawComp, drawGeo, drawPeople, drawTime, drawMix, drawTel, drawNoise, drawAngles, drawRelay, drawCkpt, drawMapGrow, drawBorrow, drawRelBars].forEach(safe);
+  [drawKey, drawBarcodes, drawSim, drawToy, drawRotation, drawSky, drawResults, drawFails, drawLin, drawDepth, drawComp, drawLang, drawBabel, drawGeo, drawPeople, drawTime, drawMix, drawMood, drawTel, drawNoise, drawBlend, drawAngles, drawRelay, drawCkpt, drawMapGrow, drawSizes, drawBorrow, drawRelBars].forEach(safe);
 }
 
 // ---------- hook ----------
@@ -762,7 +954,7 @@ function drawRotation() {
   $("rotCap").innerHTML = rotStage === 1 ? "Paste Qwen's numbers straight into SmolLM2, with no rotation, and all the rings collapse into one small heap in the middle, far from their diamonds. Number 7 of Qwen's key has nothing to do with number 7 of SmolLM2's." : rotStage === 2 ? "A random rotation does no better: the rings stay in a heap. Qwen's keys point into directions SmolLM2 barely uses." : `The fitted rotation drops each ring next to the diamond of the same word. Lines join the pairs for words the rotation never saw. In the full space the nearest SmolLM2 key is the right word for <b>${F.pct(R.nn.rotated)}</b> of them (random rotation: ${F.pct(R.nn.random)}).`;
   const corr = (P, Q, d) => { const a = P.map(p => p[d]), b = Q.map(p => p[d]), ma = d3.mean(a), mb = d3.mean(b);
     return d3.sum(a, (v, i) => (v - ma) * (b[i] - mb)) / Math.sqrt(d3.sum(a, v => (v - ma) ** 2) * d3.sum(b, v => (v - mb) ** 2)); };
-  $("rotPcaNote").innerHTML = `A curiosity: run PCA on each model separately, Qwen's keys on Qwen's own top two components and SmolLM2's on SmolLM2's, and the two flat pictures nearly coincide (correlation ${Math.abs(corr(R.a_own, R.b, 0)).toFixed(2)} and ${Math.abs(corr(R.a_own, R.b, 1)).toFixed(2)} on the two axes, up to the arbitrary sign of each component, and measured across all kinds of fact, so partly because each kind forms its own cluster in both models). PCA finds the same main directions in both clouds without being told which word is which. That is the shared shape again. But two directions are not enough to carry a key: see chapter 12.`;
+  $("rotPcaNote").innerHTML = `A curiosity: run PCA on each model separately, Qwen's keys on Qwen's own top two components and SmolLM2's on SmolLM2's, and the two flat pictures nearly coincide (correlation ${Math.abs(corr(R.a_own, R.b, 0)).toFixed(2)} and ${Math.abs(corr(R.a_own, R.b, 1)).toFixed(2)} on the two axes, up to the arbitrary sign of each component, and measured across all kinds of fact, so partly because each kind forms its own cluster in both models). PCA finds the same main directions in both clouds without being told which word is which. That is the shared shape again. But two directions are not enough to carry a key: see chapter 15.`;
 }
 const RCOL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
 const RCOLD = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
@@ -785,6 +977,7 @@ function lineChart(hostId, cfg) {
     svg.append("text").attr("class", "lab2").attr("x", x(mk.x) + 5).attr("y", m.t + 10).text(mk.text); });
   cfg.series.forEach(s => {
     const P = s.data.filter(d => d[1] != null);
+    if (s.n) svg.append("path").attr("d", d3.area().x(d => x(d[0])).y0(d => y(F.wilson(d[1], s.n)[0])).y1(d => y(F.wilson(d[1], s.n)[1]))(P)).attr("fill", s.color).attr("opacity", 0.12);
     svg.append("path").attr("d", d3.line().x(d => x(d[0])).y(d => y(d[1]))(P)).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", s.width || 2.2).attr("stroke-dasharray", s.dash || null);
     if (s.dots !== false) svg.append("g").selectAll("circle").data(P).join("circle").attr("cx", d => x(d[0])).attr("cy", d => y(d[1])).attr("r", 4.5).attr("fill", s.color).attr("stroke", "var(--panel)").attr("stroke-width", 2)
       .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(s.name)}</b><br>${cfg.fmtX(d[0])}: ${(cfg.fmtY || F.pct)(d[1])}`)).on("mouseleave", hideTip);
@@ -796,9 +989,9 @@ function lineChart(hostId, cfg) {
 
 function barsH(hostId, groups, cfg = {}) {
   const host = $(hostId); host.innerHTML = "";
-  const w = W(hostId), lw = cfg.lw || 200, bh = 16, gap = 5, gGap = 18;
+  const w = W(hostId), narrow = w < 560, lw = narrow ? 0 : (cfg.lw || 200), bh = 16, gap = 5, gGap = 18, lh = narrow ? 15 : 0;
   const n = groups.reduce((a, g) => a + g.bars.length, 0);
-  const h = n * (bh + gap) + groups.length * (gGap + 16) + 10;
+  const h = n * (bh + gap + lh) + groups.length * (gGap + 16) + 10;
   const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", cfg.label || "bar chart");
   const x = d3.scaleLinear().domain([0, 1]).range([lw, w - 52]);
   let y = 4;
@@ -806,10 +999,19 @@ function barsH(hostId, groups, cfg = {}) {
     svg.append("text").attr("class", "lab").attr("x", 0).attr("y", y + 12).html(g.title);
     y += 20;
     g.bars.forEach(b => {
-      svg.append("text").attr("class", "lab2").attr("x", lw - 8).attr("y", y + bh - 4).attr("text-anchor", "end").text(b.label);
+      if (narrow) { svg.append("text").attr("class", "lab2").attr("x", 0).attr("y", y + 10).text(b.label); y += lh; }
+      else svg.append("text").attr("class", "lab2").attr("x", lw - 8).attr("y", y + bh - 4).attr("text-anchor", "end").text(b.label);
+      const ci = b.n ? F.wilson(b.value, b.n) : null;
       svg.append("rect").attr("x", lw).attr("y", y).attr("width", Math.max(2, x(b.value) - lw)).attr("height", bh).attr("rx", 3).attr("fill", b.color).attr("opacity", b.faint ? 0.45 : 1)
-        .on("mousemove", ev => showTip(ev, `${esc(b.label)}: ${F.pct(b.value)}${b.n ? ` (n=${b.n})` : ""}`)).on("mouseleave", hideTip);
-      svg.append("text").attr("class", "lab").attr("x", x(b.value) + 6).attr("y", y + bh - 4).text(F.pct(b.value));
+        .on("mousemove", ev => showTip(ev, `${esc(b.label)}: ${F.pct(b.value)}${ci ? `<br>likely between ${F.pct(ci[0])} and ${F.pct(ci[1])} (n=${b.n})` : ""}`)).on("mouseleave", hideTip);
+      let end = x(b.value);
+      if (ci) {
+        const cy = y + bh / 2;
+        svg.append("line").attr("class", "ci").attr("x1", x(ci[0])).attr("x2", x(ci[1])).attr("y1", cy).attr("y2", cy);
+        ci.forEach(v => svg.append("line").attr("class", "ci").attr("x1", x(v)).attr("x2", x(v)).attr("y1", cy - 4).attr("y2", cy + 4));
+        end = Math.max(end, x(ci[1]));
+      }
+      svg.append("text").attr("class", "lab").attr("x", end + 6).attr("y", y + bh - 4).text(F.pct(b.value));
       y += bh + gap;
     });
     y += gGap - gap;
@@ -833,6 +1035,149 @@ function drawResults() {
     <p>The original post reports a median of 41% transfer and 73% of the own-key ceiling over 20 pairs of larger models. Our facts and our success test differ from the original post's, so the numbers are not directly comparable. Rates for the same direction also differ by a few points between chapters of this page, because each experiment uses its own set of facts; with about 180 prompts, such differences are within noise.</p>`;
 }
 
+function drawFails() {
+  const FL = D.failures; if (!FL) return;
+  const c = FL.counts, total = Object.values(c).reduce((a, b) => a + b, 0), miss = total - c.ok;
+  const parts = [["ok", "right answer", "var(--good)"], ["near", "the answer for a nearby word", "var(--key)"],
+    ["words", "right, but in other words", "color-mix(in srgb, var(--good) 40%, var(--panel))"],
+    ["kept", "ignored the key", "var(--ink-3)"], ["other", "another wrong answer", "var(--neg)"]];
+  const host = $("failBar"); host.innerHTML = "";
+  const w = W("failBar"), h = 54, x = d3.scaleLinear().domain([0, total]).range([0, w]);
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "What SmolLM2 says after a swap");
+  svg.append("text").attr("class", "lab2").attr("x", 0).attr("y", 12).text(`${total} swaps where SmolLM2's own key works`);
+  let acc = 0;
+  parts.forEach(([k, label, col]) => {
+    const v = c[k]; if (!v) return;
+    svg.append("rect").attr("x", x(acc) + 1).attr("y", 20).attr("width", Math.max(1, x(v) - 2)).attr("height", 26).attr("rx", 3).attr("fill", col)
+      .on("mousemove", ev => showTip(ev, `${esc(label)}: ${v} of ${total}`)).on("mouseleave", hideTip);
+    if (x(v) > 34) svg.append("text").attr("class", "lab").attr("x", x(acc) + 8).attr("y", 38).style("fill", k === "near" ? "#1d272a" : "#fff").style("stroke", "none").text(v);
+    acc += v;
+  });
+  $("failLegend").innerHTML = parts.map(([k, label, col]) => `<span><i style="border-color:${col};border-top-width:8px"></i>${esc(label)} (${c[k]})</span>`).join("");
+  const nameOf = id => esc(fact(id).subj), ansOf = id => esc(fact(id).ans);
+  $("failText").innerHTML = `Of the ${miss} misses, ${c.near} give the answer for one of the closest keys, such as Paraguay's capital for Uruguay; in ${c.kept}, SmolLM2 ignores the key and answers for the word already in the sentence; ${c.words} are right but phrased so that our strict test misses them; and the other ${c.other} are plainly wrong, though often a plausible guess. So nearly a third of the misses land on a word whose key sits right next to the intended one: the rotation gets close, but not close enough to tell the neighbours apart.`;
+  const kick = { near: "A nearby word", kept: "Key ignored", words: "Right, in other words", other: "Wrong" };
+  $("failCards").innerHTML = FL.cards.map(r => {
+    const note = r.kind === "near" ? `${esc(r.said.replace(/\.$/, ""))} is the answer for ${nameOf(r.near)}, one of the closest keys to ${nameOf(r.x)}'s.`
+      : r.kind === "kept" ? `That is the answer for ${nameOf(r.y)}, the word already in the sentence, as if no key had arrived.`
+      : r.kind === "words" ? `Right (${ansOf(r.x)}), but our test only accepts answers that start with the name.`
+      : `The right answer is ${ansOf(r.x)}.`;
+    return `<div class="card story"><span class="kicker">${kick[r.kind]}</span>
+      <div>Qwen's key for <b>${nameOf(r.x)}</b> in</div>
+      <div class="prompt" style="font-size:0.9rem">${promptOf(r.y)}</div>
+      <div>SmolLM2 says <span class="mono">${esc(r.said)}</span></div>
+      <div class="muted">${note}</div></div>`;
+  }).join("");
+}
+
+function drawLin() {
+  const L = D.linear; if (!L) return;
+  const by = m => L.rows.filter(r => r.map === m).sort((a, b) => a.n - b.n);
+  const rot = by("rotation"), lin = by("linear"), rid = by("ridge"), d = D.directions.qwen_smol, nt = rot[0].n_test;
+  const ns = rot.map(r => r.n);
+  lineChart("linChart", {
+    label: "Swap success by number of word pairs", x: d3.scaleLog().base(2).domain([ns[0] / 1.25, ns[ns.length - 1] * 1.12]), fmtX: v => `${v} word pairs`,
+    xAxis: x => d3.axisBottom(x).tickValues(ns).tickFormat(d3.format("d")).tickSize(0), xlabel: "word pairs used to fit the map",
+    series: [
+      { name: "rotation (can only turn)", color: "var(--key)", n: nt, data: rot.map(r => [r.n, r.acc]) },
+      { name: "free linear map (can also stretch)", color: "var(--ink-2)", dash: "6 4", data: lin.map(r => [r.n, r.acc]) },
+    ],
+    refs: [{ name: "SmolLM2's own key", color: "var(--ink-3)", dash: "5 4", y: d.test.self, label: "SmolLM2's own key" }],
+    legendId: "linLegend" });
+  const at = (arr, n) => arr.find(r => r.n === n);
+  const last = ns[ns.length - 1], gaps = ns.map(n => Math.abs(at(lin, n).acc - at(rot, n).acc));
+  $("linText").innerHTML = `With ${ns[0]} words the swaps almost never work (${F.pct(at(rot, ns[0]).acc)}). With 64 they work about a third of the time, and with ${last} two thirds of the time: still below the ceiling set by SmolLM2's own key (${F.pct(d.test.self)}), and still rising, so more pairs would probably help.
+    The dashed line answers a natural objection. A rotation can only turn the cloud of keys; it cannot stretch or squash it. A free formula that may stretch every direction by its own amount (a general linear map) has far more freedom, and with fewer pairs than dimensions it reproduces its fitting words exactly. On new words it does no better: at every size it lands within ${Math.round(d3.max(gaps) * 100)} points of the rotation, sometimes above and sometimes below, inside the noise of this test. The extra freedom buys nothing. The two clouds already have the same shape, and a turn is all it takes to line them up.`;
+  const rows = ns.map(n => `<tr><td>${n}</td><td>${F.pct(at(rot, n).acc)}</td><td>${F.pct(at(lin, n).acc)}</td><td>${F.pct(at(rid, n).acc)}</td><td>${F.pct(at(rot, n).nn_top1)}</td><td>${at(rot, n).err_test.toFixed(2)} / ${at(lin, n).err_test.toFixed(2)}</td></tr>`).join("");
+  $("nerdLin").innerHTML = `<p>Qwen layer ${L.LA} into SmolLM2 layer ${L.LB}. Subsets are nested and drawn at random from the ${last} fitting facts; the test prompts are the ${nt} of chapter 5. The free map is the minimum-norm least-squares solution; the ridge map's strength is chosen on the validation facts by nearest-neighbour retrieval.</p>
+    <div class="tscroll"><table><thead><tr><th>Pairs</th><th>Rotation</th><th>Linear</th><th>Ridge</th><th>NN@1 (rotation)</th><th>Rel. error, rotation / linear</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>NN@1 is the share of held-out Qwen keys whose nearest SmolLM2 key, after the map, is the same word. Relative error is ‖mapped − true‖ / ‖true − mean‖ on held-out keys. The rotation's error is above 1 even when its swaps work, while the least-squares map shrinks the directions it never saw towards the mean and keeps its error just under 1. Their swap rates match, so the extra error sits in directions SmolLM2 does not read (chapter 13). The rotation fitted on all ${last} pairs scores ${F.pct(at(rot, last).acc)} here and ${F.pct(d.test.rotated)} in chapter 5: it is the same map on the same prompts, and tiny numerical differences in half precision flip a few borderline answers.</p>`;
+}
+
+// ---------- 4b: constellations in 3D ----------
+const M3 = {
+  mul: (A, B) => A.map((r, i) => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])),
+  app: (A, v) => [0, 1, 2].map(i => A[i][0] * v[0] + A[i][1] * v[1] + A[i][2] * v[2]),
+  T: A => [0, 1, 2].map(i => [0, 1, 2].map(j => A[j][i])),
+  I: () => [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+  axis: (u, t) => { const [x, y, z] = u, c = Math.cos(t), s = Math.sin(t), C = 1 - c;
+    return [[c + x * x * C, x * y * C - z * s, x * z * C + y * s], [y * x * C + z * s, c + y * y * C, y * z * C - x * s], [z * x * C - y * s, z * y * C + x * s, c + z * z * C]]; },
+  angle: A => Math.acos(Math.max(-1, Math.min(1, (A[0][0] + A[1][1] + A[2][2] - 1) / 2))),
+  axisOf: A => { const v = [A[2][1] - A[1][2], A[0][2] - A[2][0], A[1][0] - A[0][1]], n = Math.hypot(...v);
+    if (n > 1e-9) return v.map(x => x / n);
+    const k = [0, 1, 2].reduce((a, b) => A[b][b] > A[a][a] ? b : a); const w = [0, 1, 2].map(i => Math.sqrt(Math.max(0, (A[i][i] + 1) / 2)) * (i === k ? 1 : Math.sign(A[k][i] || 1)));
+    const m = Math.hypot(...w); return w.map(x => x / m); },
+  ortho: A => { const a = A[0], n1 = Math.hypot(...a), x = a.map(v => v / n1); const b = A[1], d = b[0] * x[0] + b[1] * x[1] + b[2] * x[2];
+    let y = b.map((v, i) => v - d * x[i]); const n2 = Math.hypot(...y); y = y.map(v => v / n2);
+    const z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; return [x, y, z]; },
+};
+let skyQ = null, skyCam = 0, skyTimer = null, skyAnim = null, skyVisible = false, skyMoved = false;
+function skyRandom(seed) {
+  const r = mulberry(seed); let Q;
+  do { const u = [r() * 2 - 1, r() * 2 - 1, r() * 2 - 1], n = Math.hypot(...u); Q = M3.axis(u.map(v => v / n), (100 + r() * 70) * Math.PI / 180); } while (M3.angle(Q) < 1.6);
+  return Q;
+}
+function initSky() {
+  if (!D.sky) { $("skyFig").hidden = true; return; }
+  skyQ = skyRandom(7);
+  $("skySnap").onclick = () => skySnap();
+  $("skyShuffle").onclick = () => { if (skyAnim) skyAnim.stop(); skyQ = skyRandom(Math.floor(Math.random() * 1e6)); drawSky(); };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  new IntersectionObserver(es => { skyVisible = es.some(e => e.isIntersecting);
+    if (skyVisible && !reduce && !skyTimer) { let last = null; skyTimer = d3.timer(t => { if (!skyVisible) { skyTimer.stop(); skyTimer = null; return; } if (last !== null) skyCam += (t - last) * 0.00008; last = t; drawSky(true); }); }
+  }, { threshold: 0.15 }).observe($("skyFig"));
+}
+function skySnap() {
+  if (skyAnim) skyAnim.stop();
+  const th = M3.angle(skyQ); if (th < 1e-4) return;
+  const u = M3.axisOf(skyQ), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { skyQ = M3.I(); drawSky(); return; }
+  skyAnim = d3.timer(t => { const k = Math.min(1, t / 1100); skyQ = M3.axis(u, th * (1 - d3.easeCubicInOut(k))); drawSky(true); if (k >= 1) { skyAnim.stop(); skyAnim = null; } });
+}
+function drawSky(fast) {
+  const S = D.sky; if (!S || !skyQ) return;
+  const host = $("sky"), w = W("sky"), narrow = w < 560, h = Math.round(narrow ? w * 1.05 : Math.min(w * 0.62, 520)), n = S.subj.length;
+  let svg = d3.select(host).select("svg");
+  if (svg.empty()) {
+    svg = d3.select(host).append("svg").attr("role", "img").attr("aria-label", "Two skies of keys in 3D; drag to turn Qwen's sky");
+    ["eb", "ea", "pb", "pa", "lab"].forEach(c => svg.append("g").attr("class", c));
+    let prev = null;
+    svg.on("pointerdown", ev => { prev = [ev.clientX, ev.clientY]; svg.classed("drag", true); svg.node().setPointerCapture(ev.pointerId); if (skyAnim) { skyAnim.stop(); skyAnim = null; } })
+      .on("pointermove", ev => { if (!prev) return; const dx = ev.clientX - prev[0], dy = ev.clientY - prev[1]; prev = [ev.clientX, ev.clientY];
+        const t = Math.hypot(dx, dy) * 0.012; if (t < 1e-6) return;
+        const cam = skyView(), axisCam = [dy / Math.hypot(dx, dy), dx / Math.hypot(dx, dy), 0], axisW = M3.app(M3.T(cam), axisCam);
+        skyQ = M3.ortho(M3.mul(M3.axis(axisW, t), skyQ)); skyMoved = true; drawSky(true); })
+      .on("pointerup pointercancel", () => { prev = null; svg.classed("drag", false); });
+  }
+  svg.attr("viewBox", `0 0 ${w} ${h}`);
+  const Dz = 6, rmax = d3.max([...S.a, ...S.b], v => Math.hypot(...v));  // turning never changes a star's distance from the centre
+  const cam = skyView(), scale = (Math.min(w, h) / 2 - 18) / (rmax * Dz / (Dz - rmax)), cx = w / 2, cy = h / 2;
+  const proj = v => { const p = M3.app(cam, v), k = Dz / (Dz - p[2]); return [cx + p[0] * scale * k, cy - p[1] * scale * k, p[2], k]; };
+  const B = S.b.map(proj), A = S.a.map(v => proj(M3.app(skyQ, v)));
+  const col = i => relColor(S.rel[i]);
+  const eb = svg.select(".eb").selectAll("line").data(S.edges);
+  eb.join("line").attr("x1", e => B[e[0]][0]).attr("y1", e => B[e[0]][1]).attr("x2", e => B[e[1]][0]).attr("y2", e => B[e[1]][1]).attr("stroke", e => col(e[0])).attr("stroke-width", 1.4).attr("opacity", 0.35);
+  svg.select(".ea").selectAll("line").data(S.edges).join("line").attr("x1", e => A[e[0]][0]).attr("y1", e => A[e[0]][1]).attr("x2", e => A[e[1]][0]).attr("y2", e => A[e[1]][1]).attr("stroke", e => col(e[0])).attr("stroke-width", 1.2).attr("stroke-dasharray", "3 3").attr("opacity", 0.75);
+  const tip = (ev, i, who) => showTip(ev, `<b>${esc(S.subj[i])}</b> · ${RELN[S.rel[i]]}<br>${who}`);
+  svg.select(".pb").selectAll("path").data(S.b).join(en => en.append("path").on("mousemove", (ev, d) => tip(ev, S.b.indexOf(d), "SmolLM2's key")).on("mouseleave", hideTip))
+    .attr("d", (d, i) => DIAMOND(Math.round(40 * B[i][3] * B[i][3]))).attr("transform", (d, i) => `translate(${B[i][0]},${B[i][1]})`).attr("fill", (d, i) => col(i)).attr("opacity", (d, i) => Math.max(0.45, Math.min(0.95, 0.45 + (B[i][3] - 0.75) * 0.8)));
+  svg.select(".pa").selectAll("circle").data(S.a).join(en => en.append("circle").attr("fill", "none").attr("stroke-width", 1.8).on("mousemove", (ev, d) => tip(ev, S.a.indexOf(d), "Qwen's key, turned by you")).on("mouseleave", hideTip))
+    .attr("cx", (d, i) => A[i][0]).attr("cy", (d, i) => A[i][1]).attr("r", (d, i) => 4.2 * A[i][3]).attr("stroke", (d, i) => col(i));
+  const kinds = REL.filter(r => S.rel.includes(r));
+  const cents = kinds.map(r => { const ix = S.rel.map((x, i) => x === r ? i : -1).filter(i => i >= 0); return { r, x: d3.mean(ix, i => B[i][0]), y: d3.mean(ix, i => B[i][1]) }; });
+  svg.select(".lab").selectAll("text").data(cents, c => c.r).join("text").attr("class", "lab").attr("text-anchor", "middle").style("pointer-events", "none")
+    .attr("x", c => Math.max(36, Math.min(w - 36, c.x))).attr("y", c => Math.max(12, Math.min(h - 6, c.y - 12))).text(c => RELN[c.r]);
+  // score: angle to the fitted turn, and how many of Qwen's stars sit next to their own constellation (in 3D, before projection)
+  const Aw = S.a.map(v => M3.app(skyQ, v));
+  let placed = 0;
+  Aw.forEach((p, i) => { let best = -1, bd = Infinity; S.b.forEach((q, j) => { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (d < bd) { bd = d; best = j; } }); if (S.rel[best] === S.rel[i]) placed++; });
+  const off = Math.round(M3.angle(skyQ) * 180 / Math.PI), share = placed / n;
+  $("skyRead").innerHTML = `<span>Off by <b>${off}°</b></span><span class="${share > 0.8 ? "good" : ""}">Stars placed: <b>${Math.round(share * 100)}%</b>${off <= 3 ? " · that is the fitted rotation" : share > 0.8 ? " · close enough" : ""}</span>`;
+  if (!fast && S.best_deg != null) $("skyBest").textContent = `The rotation found in 1,536 dimensions is also very nearly the best turn of this 3D shadow: the two differ by ${S.best_deg.toFixed(1)}°.`;
+  if (!fast) $("skyLegend").innerHTML = `<span><span class="dia" style="background:var(--ink-2)"></span>SmolLM2's keys (fixed)</span><span><span class="dot" style="border:1.8px solid var(--ink-2)"></span>Qwen's keys (drag to turn)</span>` + kinds.map(r => `<span><span class="dot" style="background:${relColor(r)}"></span>${RELN[r]}</span>`).join("");
+}
+function skyView() { return M3.mul(M3.axis([1, 0, 0], 0.32), M3.axis([0, 1, 0], skyCam)); }
+
 // ---------- 6: depth ----------
 function drawDepth() {
   const d = D.directions.qwen_smol, R = D.rotation;
@@ -842,8 +1187,8 @@ function drawDepth() {
     label: "Swap success and similarity by depth", x: d3.scaleLinear().domain([0, 1]), fmtX: v => `${Math.round(v * 100)}% of the way up`,
     xAxis: x => d3.axisBottom(x).tickValues([0.2, 0.4, 0.6, 0.8, 1]).tickFormat(d3.format(".0%")).tickSize(0), xlabel: "depth in the recipient",
     series: [
-      { name: "Qwen key into SmolLM2", color: "var(--qwen)", data: matched.map(r => [r.LB / d.n_layers.recipient, r.acc]) },
-      ...(d2.length ? [{ name: "Olmicro key into Qwen", color: "var(--olmi)", data: d2.map(r => [r.LB / D.directions.olmi_qwen.n_layers.recipient, r.acc]) }] : []),
+      { name: "Qwen key into SmolLM2", color: "var(--qwen)", n: d.n_val, data: matched.map(r => [r.LB / d.n_layers.recipient, r.acc]) },
+      ...(d2.length ? [{ name: "Olmicro key into Qwen", color: "var(--olmi)", n: D.directions.olmi_qwen.n_val, data: d2.map(r => [r.LB / D.directions.olmi_qwen.n_layers.recipient, r.acc]) }] : []),
       { name: "own key (SmolLM2)", color: "var(--ink-3)", dash: "5 4", data: matched.map(r => [r.LB / d.n_layers.recipient, d.self_by_LB[String(r.LB)]]) },
       { name: "similarity between models (mutual k-NN)", color: "var(--smol)", dots: false, data: R.mknn_curve.map(r => [r.fb, r.mknn]) },
     ], legendId: "depthLegend" });
@@ -994,6 +1339,176 @@ function drawNoise() {
     c.svg.append("text").attr("class", "lab").attr("x", c.x(t.median_rel_err) + (right ? 11 : -11)).attr("y", c.y(t.acc) + (right ? 16 : -10)).attr("text-anchor", right ? "start" : "end").text(`${D.short[m]}, rotated`);
   });
   $("noiseLegend").innerHTML += Object.keys(N.translated).map(m => `<span><span class="dot" style="background:${MC[m]}"></span>${D.short[m]}'s key rotated into Qwen</span>`).join("");
+}
+
+function drawBlend() {
+  const B = D.blend; if (!B) return;
+  const c = B.conds;
+  barsH("blendBars", [{ title: "Swap success into Qwen, same test prompts", bars: [
+    { label: "Qwen's own key (best case)", value: c.own.acc, color: "var(--ink-3)", faint: true, n: B.n },
+    { label: "SmolLM2's key, rotated", value: c.smol.acc, color: "var(--smol)", n: B.n },
+    { label: "Olmicro's key, rotated", value: c.olmi.acc, color: "var(--olmi)", n: B.n },
+    { label: "the average of the two", value: c.both.acc, color: "var(--key)", n: B.n }] }], { label: "Averaging two translated keys", lw: 210 });
+  $("blendText").innerHTML = `<b>Can two translations beat one?</b> If the error of a translated key were random, averaging two independent translations of the same word would cancel much of it. We took words that all three models know, translated SmolLM2's key and Olmicro's key into Qwen, and averaged them. The error shrinks only from about ${c.smol.err.toFixed(1)} to ${c.both.err.toFixed(1)} key-lengths, and the swap rate rises by ${Math.round((c.both.acc - Math.max(c.smol.acc, c.olmi.acc)) * 100)} points, inside the noise. The reason is that the two errors point partly the same way (their directions agree with a cosine of ${B.err_cos.toFixed(2)}, where unrelated errors would give about 0). One reading is that both translations miss the same thing, a part of Qwen's key that neither donor has, which averaging cannot put back.`;
+  $("blendCap").innerHTML = `${B.n} test prompts. Averaging rescued ${B.only_both} prompts that both single translations got wrong and lost ${B.lost} that at least one of them got right.`;
+}
+
+function drawLang() {
+  const G_ = D.lang; if (!G_) { $("chLang").hidden = true; return; }
+  const w = G_.within, a = G_.across;
+  $("langCards").innerHTML = G_.cards.map(c => `<div class="langcard">
+      <div class="kicker">Qwen reads</div><div class="prompt" lang="zh"><span class="subj">${esc(c.zh)}</span>的首都是</div>
+      <div class="arrow">↓ its key, turned by the rotation, replaces the key on “${esc(fact(c.y).subj)}”</div>
+      <div class="prompt">${promptOf(c.y)} <b>${esc(c.said)}</b></div>
+      <div class="muted">SmolLM2 answers for ${esc(fact(c.x).subj)} (${esc(c.zh)}), a word it only ever met in English.</div></div>`).join("");
+  $("langText").innerHTML = `Inside Qwen, the language hardly matters. Keys read from Spanish and Chinese sentences give the English answer ${F.pct(w.es.acc) === F.pct(w.zh.acc) ? `<b>${F.pct(w.es.acc)}</b> of the time in both cases` : `<b>${F.pct(w.es.acc)}</b> and <b>${F.pct(w.zh.acc)}</b> of the time`}, against ${F.pct(w.en.acc)} for keys read from English. By the time it reaches this layer, the key for a country is nearly the same whatever language named it.`;
+  barsH("langBars", [
+    { title: `<tspan style="fill:var(--qwen)">Qwen</tspan>'s key into <tspan style="fill:var(--qwen)">Qwen</tspan>'s English sentence`, bars: [
+      { label: "read from English", value: w.en.acc, color: "var(--qwen)", n: w.en.n },
+      { label: "read from Spanish", value: w.es.acc, color: "var(--qwen)", n: w.es.n },
+      { label: "read from Chinese", value: w.zh.acc, color: "var(--qwen)", n: w.zh.n }] },
+    { title: `<tspan style="fill:var(--qwen)">Qwen</tspan>'s key, rotated, into <tspan style="fill:var(--smol)">SmolLM2</tspan>'s English sentence`, bars: [
+      { label: "read from English", value: a.en.acc, color: "var(--smol)", n: a.en.n },
+      { label: "read from Spanish", value: a.es.acc, color: "var(--smol)", n: a.es.n },
+      { label: "read from Chinese", value: a.zh.acc, color: "var(--smol)", n: a.zh.n },
+      { label: "Chinese, random rotation", value: a.zh_random.acc, color: "var(--neg)", n: a.zh.n }] }], { label: "Swap success by the language the key was read from", lw: 190 });
+  $("langCap").innerHTML = `Capitals of 75 countries, each key placed in two English sentences about other countries (${a.en.n} prompts per bar).`;
+  $("langText2").innerHTML = `The second group is the stranger one. SmolLM2 learned mostly from English text, and the rotation was fitted on English keys of other kinds of fact: no capitals, no Spanish, no Chinese. Yet Qwen's key read from "法国", turned by that rotation, makes SmolLM2 say "Paris" in an English sentence about another country. Across the 75 countries this works <b>${F.pct(a.zh.acc)}</b> of the time, against ${F.pct(a.en.acc)} for keys read from English and ${F.pct(a.zh_random.acc)} with a random rotation. Something is lost on the way, but most of what crosses between the two models is not a key for a string of letters. It is a key for the country.`;
+  $("nerdLang").innerHTML = `<p>Keys at Qwen layer ${G_.layers.LA} for the swaps into SmolLM2 (layer ${G_.layers.LB}), and at Qwen layer ${G_.layers.LQ} inside Qwen. The rotation is fitted on ${G_.n_fit} English facts of the seven other kinds that both models recall, so no country name is among its fitting words. Spanish and Chinese prompts use a translation of the same neutral preamble. The key sits on the last token of the name: Qwen splits "Francia" into "Franc" + "ia", while most Chinese names are a single token, such as "法国". Many Spanish names are spelled as in English (Portugal, Cuba, Chile); on the ${a.es_differ.n / 2} countries whose names differ, Spanish keys score ${F.pct(w.es_differ.acc)} inside Qwen and ${F.pct(a.es_differ.acc)} in SmolLM2. Qwen answers the Spanish and Chinese questions in their own language ("París.", "巴黎。"); the swaps are scored on English answers in English sentences. Each country appears in two prompts, so the ${a.en.n} prompts per bar are not fully independent and the ranges drawn are a little too narrow.</p>`;
+}
+
+function drawSizes() {
+  const S = D.sizes; if (!S) { $("chSizes").hidden = true; return; }
+  const P = { "275M": 275e6, "450M": 450e6, "810M": 810e6, "1.4B": 1.4e9, "2.7B": 2.7e9 };
+  const rows = S.rows.map(r => ({ ...r, p: P[r.size] }));
+  lineChart("sizeChart", {
+    label: "Swap success and similarity by model size", x: d3.scaleLog().domain([rows[0].p / 1.25, rows[rows.length - 1].p * 1.2]), fmtX: v => `Olmicro-${rows.find(r => r.p === v)?.size ?? ""}`,
+    xAxis: x => d3.axisBottom(x).tickValues(rows.map(r => r.p)).tickFormat(v => rows.find(r => r.p === v).size).tickSize(0), xlabel: "Olmicro size (parameters, log scale)",
+    series: [
+      { name: "swap success into Qwen, all test words", color: "var(--olmi)", n: rows[0].n, data: rows.map(r => [r.p, r.acc]) },
+      { name: "the same, only words that size knows", color: "var(--olmi)", dash: "6 4", data: rows.map(r => [r.p, r.acc_known]) },
+      { name: "share of the facts that size knows", color: "var(--ink-3)", data: rows.map(r => [r.p, r.recall]) },
+      { name: "similarity with Qwen (mutual k-NN)", color: "var(--smol)", data: rows.map(r => [r.p, r.mknn_qwen]) },
+    ], legendId: "sizeLegend" });
+  const a = rows[0], b = rows[rows.length - 1];
+  $("sizeCap").innerHTML = `${a.n} test prompts per size, Qwen as the recipient. The shaded band is the 95% range of the solid line.`;
+  $("sizeText").innerHTML = `Swap success climbs with size, from ${F.pct(a.acc)} for the smallest model to ${F.pct(b.acc)} for the largest, and the similarity measure climbs with it. But the small models also know fewer of the facts: ${F.pct(a.recall)} of them for the smallest, ${F.pct(b.recall)} for the largest. A model's key for a word it barely knows is a weak key, so part of the climb is just that. Count only the facts each size can answer on its own (dashed line) and the climb mostly flattens: ${rows.map(r => F.pct(r.acc_known)).join(", ")}, with only about 120 to 180 prompts each, so a modest rise could hide in the noise. The similarity measure, which looks at all the words, does keep climbing. Even the 275-million-parameter model writes its keys for the words it knows in a shape that Qwen, five times larger and from another lab, can read; most of what size adds to the swaps comes from knowing more words.`;
+  const fam = S.family, tr = rows.map(r => `<tr><td>${r.size}</td><td>${r.LA} / ${r.layers}</td><td>${d3.format(",")(r.width)}</td><td>${F.pct(r.recall)}</td><td>${F.pct(r.acc)}</td><td>${F.pct(r.acc_known)} (n=${r.n_known})</td><td>${F.pct(r.acc_random)}</td><td>${F.pct(r.nn_top1)}</td><td>${r.mknn_qwen.toFixed(2)}</td></tr>`).join("");
+  $("nerdSizes").innerHTML = `<p>For each size, the donor layer is chosen on validation prompts among 20%, 30%, 40% and 50% of the depth; Qwen receives at layer ${S.LQ}. Rotations are fitted on the training facts Qwen knows, whether or not the donor knows them, as in the checkpoint chapter.</p>
+    <div class="tscroll"><table><thead><tr><th>Size</th><th>Layer</th><th>Width</th><th>Knows</th><th>Swap</th><th>Swap, known</th><th>Random</th><th>NN@1</th><th>mKNN</th></tr></thead><tbody>${tr}</tbody></table></div>
+    <p>Mutual k-NN between sizes (k = 10, at each size's chosen layer):</p>
+    <div class="tscroll"><table><thead><tr><th></th>${fam.tags.map(t => `<th>${t}</th>`).join("")}</tr></thead><tbody>${fam.m.map((row, i) => `<tr><td>${fam.tags[i]}</td>${row.map((v, j) => `<td>${i === j ? "–" : v.toFixed(2)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <p>The 810M and 1.4B models are closer to each other (${fam.m[2][3].toFixed(2)}) than either is to Qwen.</p>`;
+}
+
+// ---------- three names, one key ----------
+const LGC = { en: "var(--lg-en)", es: "var(--lg-es)", zh: "var(--lg-zh)" }, LGN = { en: "English", es: "Spanish", zh: "Chinese" };
+const BABEL_SHOW = ["France", "Japan", "Brazil", "Egypt", "Australia"];
+let babelL = 0, babelTimer = null, babelPlayed = false;
+function initBabel() {
+  const B = D.babel; if (!B) { $("babelFig").hidden = true; return; }
+  const sl = $("babelLayer"); sl.max = B.layers.length - 1;
+  sl.addEventListener("input", () => { babelStop(); babelL = +sl.value; drawBabel(true); });
+  $("babelPlay").onclick = () => babelTimer ? babelStop() : babelPlay();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { babelL = B.best; return; }
+  new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting) || babelPlayed) return; babelPlayed = true; ob.disconnect(); babelPlay(); }, { threshold: 0.5 }).observe($("babel"));
+}
+function babelPlay() {
+  const B = D.babel; if (babelL >= B.best) babelL = 0; drawBabel(true);
+  $("babelPlay").textContent = "❚❚ Pause";
+  babelTimer = setInterval(() => { if (babelL >= B.best) { babelStop(); return; } babelL++; drawBabel(true, 420); }, 520);
+}
+function babelStop() { clearInterval(babelTimer); babelTimer = null; $("babelPlay").textContent = "▶ Climb the layers"; }
+function drawBabel(step, dur) {
+  const B = D.babel; if (!B) return;
+  $("babelLayer").value = babelL;
+  const host = $("babel"), w = W("babel"), h = Math.round(w < 560 ? w * 1.0 : Math.min(Math.max(w * 0.55, 300), 460)), n = B.ids.length;
+  let svg = d3.select(host).select("svg");
+  if (svg.empty()) { svg = d3.select(host).append("svg").attr("role", "img").attr("aria-label", "Keys for country names in three languages, layer by layer"); ["tri", "pts", "lab"].forEach(c => svg.append("g").attr("class", c)); }
+  svg.attr("viewBox", `0 0 ${w} ${h}`);
+  // every layer comes scaled to the same spread, so one frame fits all
+  const narrow = w < 560, R = 2.3, sc = Math.min((w - (narrow ? 24 : 150)) / (2 * R), (h - 40) / (2 * R)), cl = v => Math.max(-R, Math.min(R, v));
+  const X = v => w / 2 + cl(v) * sc, Y = v => h / 2 - cl(v) * sc;
+  const C = B.coords[babelL], show = new Set(B.ids.filter(i => BABEL_SHOW.includes(fact(i).subj)));
+  const T = step && dur ? svg.transition().duration(dur).ease(d3.easeCubicInOut) : null, tr = sel => T ? sel.transition(T) : sel;
+  const tri = B.ids.map((id, i) => ({ id, i, hot: show.has(id), p: ["en", "es", "zh"].map(g => C[g][i]) }));
+  tr(svg.select(".tri").selectAll("path").data(tri, d => d.id).join("path").attr("fill", "none").attr("stroke-linejoin", "round"))
+    .attr("d", d => `M${d.p.map(q => `${X(q[0])},${Y(q[1])}`).join("L")}Z`).attr("stroke", d => d.hot ? "var(--ink-2)" : "var(--ink-3)").attr("stroke-width", d => d.hot ? 1.4 : 0.6).attr("opacity", d => d.hot ? 0.8 : 0.25);
+  const pts = tri.flatMap(d => ["en", "es", "zh"].map((g, k) => ({ key: d.id + g, id: d.id, i: d.i, g, hot: d.hot, p: d.p[k] })));
+  tr(svg.select(".pts").selectAll("circle").data(pts, d => d.key).join(en => en.append("circle").attr("stroke", "var(--panel)").attr("stroke-width", 1)
+      .on("mousemove", (ev, d) => { const nm = B.names[d.id]; showTip(ev, `<b>${esc(d.g === "en" ? fact(d.id).subj : d.g === "es" ? nm[0] : nm[2])}</b> · ${LGN[d.g]}<br>Qwen's key at layer ${babelL}`); }).on("mouseleave", hideTip)))
+    .attr("cx", d => X(d.p[0])).attr("cy", d => Y(d.p[1])).attr("r", d => d.hot ? 5 : 3.2).attr("fill", d => LGC[d.g]).attr("opacity", d => d.hot ? 1 : 0.55);
+  const labs = tri.filter(d => d.hot && (!narrow || ["France", "Japan", "Brazil"].includes(fact(d.id).subj))).map(d => ({ id: d.id, x: d3.mean(d.p, q => X(q[0])), y: d3.min(d.p, q => Y(q[1])) - 9, t: narrow ? `${fact(d.id).subj} · ${B.names[d.id][2]}` : `${fact(d.id).subj} · ${B.names[d.id][0]} · ${B.names[d.id][2]}` }));
+  tr(svg.select(".lab").selectAll("text").data(labs, d => d.id).join("text").attr("class", "lab").attr("text-anchor", "middle").style("pointer-events", "none"))
+    .attr("x", d => Math.max(70, Math.min(w - 70, d.x))).attr("y", d => Math.max(12, d.y)).text(d => d.t);
+  const r = B.layers[babelL], L = B.layers.length - 1;
+  $("babelRead").innerHTML = `<span>Qwen, layer <b>${babelL}</b> of ${L}</span><span>Nearest English key to the Chinese one is the same country: <b>${F.pct(r.nn_zh_en)}</b></span><span>Spanish: <b>${F.pct(r.nn_es_en)}</b></span>`;
+  if (!step) {
+    $("babelLegend").innerHTML = ["en", "es", "zh"].map(g => `<span><span class="dot" style="background:${LGC[g]}"></span>key read from ${LGN[g]}</span>`).join("") + `<span><i style="border-color:var(--ink-3)"></i>one country's three keys</span>`;
+    const first = B.layers.find(l => l.nn_zh_en >= 0.95);
+    $("babelText").innerHTML = `First, what happens inside Qwen as it reads the three names. Each dot below is Qwen's key for one of 75 countries, read from an English, a Spanish or a Chinese sentence, and the three keys of a country are joined into a small triangle. At the bottom of the model, where each piece of text has just been looked up in a table, the three are related but far apart: the nearest English key to a Chinese one is the right country only ${F.pct(B.layers[0].nn_zh_en)} of the time. Climbing the layers, the triangles shrink.${first ? ` By layer ${first.layer}, it is the right country ${F.pct(first.nn_zh_en)} of the time, and it stays there until the last few layers, where the numbers are turned into a guess for the next word and the three drift apart again.` : ""}`;
+    $("babelCap").innerHTML = `Each layer is drawn on its own two main directions, scaled to the same spread and turned to line up with the layer below so that the picture moves smoothly. Each language's keys also share one fixed offset, a marker of the language that is the same for every country; we subtract it so the picture shows what tells countries apart. At layer 0 many Spanish keys sit on one spot: the model has only seen the last piece of the name, such as "ia" in Francia, Grecia and Rusia. Hover a dot for its name.`;
+  }
+}
+
+// ---------- mood ----------
+const MOOD_DIRS = [["rot_text", "Qwen's, turned (text rotation)", "var(--qwen)"], ["rot_facts", "Qwen's, turned (fact rotation)", "var(--key)"], ["own", "SmolLM2's own", "var(--smol)"], ["random", "random", "var(--ink-3)"]];
+let moodJ = 0, moodDir = "rot_text";
+function initMood() {
+  const S = D.steer; if (!S) { $("chMood").hidden = true; return; }
+  $("moodDial").max = S.strengths[S.strengths.length - 1]; $("moodDial").min = -S.strengths[S.strengths.length - 1];
+  $("moodDial").addEventListener("input", () => { moodTimers.forEach(clearTimeout); moodShow(); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // once, when it comes into view: show the sentence pushed one way, then the other
+  new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect();
+    const c = moodHeadline(), set = v => { $("moodDial").value = v; moodShow(); };
+    moodTimers = [setTimeout(() => set(-c), 900), setTimeout(() => set(c), 3400)];
+  }, { threshold: 0.6 }).observe($("moodFig"));
+}
+let moodTimers = [];
+function moodBroken(name, c, sign) { const S = D.steer, r = S.runs[name].find(r => r.c === c && r.sign === sign); return r && r.nll != null && S.baseline.nll != null && r.nll > S.baseline.nll + 0.6; }
+function moodHeadline() { // the strongest setting at which SmolLM2's own direction still writes fluent text
+  const S = D.steer; return d3.max(S.strengths.filter(c => !moodBroken("own", c, 1) && !moodBroken("own", c, -1))) || S.strengths[0];
+}
+function moodShow() {
+  const S = D.steer, dl = S.dial, v = +$("moodDial").value, k = v + S.strengths[S.strengths.length - 1];
+  const t = dl.texts[moodDir][moodJ][k], pp = dl.ps[moodDir][moodJ][k];
+  $("moodPrompt").textContent = dl.prompts[moodJ];
+  $("moodCont").textContent = t;
+  $("moodBar").style.left = `${pp * 100}%`;
+  $("moodPct").textContent = `${Math.round(pp * 100)}% positive`;
+}
+function drawMood() {
+  const S = D.steer; if (!S) return;
+  const dl = S.dial, c0 = moodHeadline();
+  $("moodPills").innerHTML = dl.prompts.map((t, j) => `<button type="button" class="pill" aria-pressed="${j === moodJ}" data-j="${j}">${esc(t.replace(/[,.]$/, ""))}…</button>`).join("");
+  $("moodPills").querySelectorAll("button").forEach(b => b.onclick = () => { moodJ = +b.dataset.j; drawMood(); });
+  const seg = $("moodSeg"); seg.innerHTML = "";
+  MOOD_DIRS.filter(([k]) => dl.texts[k]).forEach(([k, label]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", String(k === moodDir)); b.onclick = () => { moodDir = k; drawMood(); }; seg.appendChild(b); });
+  moodShow();
+  const at = (name, c, sign) => S.runs[name].find(r => r.c === c && r.sign === sign);
+  const pair = name => [at(name, c0, -1).p, at(name, c0, 1).p];
+  const [rtn, rtp] = pair("rot_text"), [rfn, rfp] = pair("rot_facts"), [own_n, own_p] = pair("own"), [rn, rp] = pair("random");
+  $("moodText").innerHTML = `Everything so far was about which word is which. Can something vaguer cross over, like a mood? In <span class="m-qwen">Qwen</span> we compared 80 short happy sentences ("The movie was wonderful.") with 80 unhappy ones ("The movie was terrible.") and took the average difference of their numbers at one layer: a single direction that points from bad to good. We turned that direction into <span class="m-smol">SmolLM2</span>'s space and added it to SmolLM2's numbers while it continued ordinary, neutral sentences. This is called steering. Drag the dial.`;
+  $("moodCap").innerHTML = `Six of the ${S.n} test sentences, picked because they are easy to read; the chart below covers all ${S.n}. Each position of the dial is a separate continuation by SmolLM2. The bar shows how a standard sentiment classifier, trained on film reviews, scores the continuation. Push hard enough and the text falls apart, which is where the dial ends.`;
+  $("moodText2").innerHTML = `Across all ${S.n} sentences, without steering the classifier calls ${F.pct(S.baseline.p)} of SmolLM2's continuations positive. At strength ${c0}, the strongest at which SmolLM2's own direction still writes fluent text, Qwen's direction turned by the text rotation moves that share to <b>${F.pct(rtp)}</b> when pushed towards positive and <b>${F.pct(rtn)}</b> when pushed towards negative. SmolLM2's own direction gives ${F.pct(own_p)} and ${F.pct(own_n)}. A random direction of the same size gives ${F.pct(rp)} and ${F.pct(rn)}: no effect.`;
+  const xs = [...S.strengths.slice().reverse().map(c => -c), 0, ...S.strengths];
+  const series = MOOD_DIRS.filter(([k]) => S.runs[k]).map(([k, label, color]) => ({ name: label, color, dash: k === "random" ? "4 4" : null,
+    data: xs.map(x => [x, x === 0 ? S.baseline.p : at(k, Math.abs(x), Math.sign(x)).p]) }));
+  const ch = lineChart("moodChart", { label: "Share of continuations judged positive, by steering strength", h: 280,
+    x: d3.scaleLinear().domain([xs[0] - 0.3, xs[xs.length - 1] + 0.3]), fmtX: v => v === 0 ? "no steering" : `strength ${Math.abs(v)} towards ${v > 0 ? "positive" : "negative"}`,
+    xAxis: x => d3.axisBottom(x).tickValues(xs).tickFormat(v => v === 0 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v)).tickSize(0), xlabel: "← towards negative · strength · towards positive →",
+    series, refs: [{ color: "var(--line)", dash: "2 3", y: S.baseline.p }], legendId: "moodLegend" });
+  MOOD_DIRS.filter(([k]) => S.runs[k]).forEach(([k, , color]) => xs.filter(x => x !== 0 && moodBroken(k, Math.abs(x), Math.sign(x))).forEach(x =>
+    ch.svg.append("circle").attr("cx", ch.x(x)).attr("cy", ch.y(at(k, Math.abs(x), Math.sign(x)).p)).attr("r", 4.5).attr("fill", "var(--panel)").attr("stroke", color).attr("stroke-width", 2).style("pointer-events", "none")));
+  $("moodLegend").innerHTML += `<span><span class="dot" style="border:2px solid var(--ink-2);background:var(--panel)"></span>text no longer fluent</span>`;
+  $("moodCap2").innerHTML = `Share of the ${S.n} continuations that the classifier calls positive (with only ${S.n} sentences, each point is uncertain by about ±12 points). Strength is measured in lengths of SmolLM2's own direction; every direction is scaled to the same length. Hollow points mark text that has stopped being fluent: SmolLM2 itself finds it much less likely than its normal writing.`;
+  $("moodText3").innerHTML = `We tried two rotations. One is the rotation used everywhere else on this page, fitted on keys for capitals, novels and the like. It was never shown a mood, yet the mood direction partly survives it: the turned direction lines up with SmolLM2's own with a cosine of ${S.cos.rot_facts.toFixed(2)}, where a random direction gives ${S.cos.random.toFixed(2).replace("-", "−")}, and it steers (${F.pct(rfn)} to ${F.pct(rfp)} at strength ${c0}, and more at higher strengths before the text breaks). The other was fitted on ordinary text: Qwen wrote 80 short passages, both models read them, and we paired up their numbers word by word, ${d3.format(",")(S.n_text_pairs)} pairs in all. That rotation lines up with SmolLM2's mood direction much better (cosine ${S.cos.rot_text.toFixed(2)}), yet at the same strength the two rotations steer about equally, and the fact rotation keeps the text fluent at higher strengths. The shape the two models share is not only a map of things: it also has a direction for good and bad.`;
+  const rowsT = MOOD_DIRS.concat([["as_is", "pasted in as-is", ""]]).filter(([k]) => S.runs[k]).map(([k, label]) => `<tr><td>${label}</td><td>${S.cos[k].toFixed(2)}</td>${S.strengths.map(c => `<td>${F.pct(at(k, c, -1).p)} / ${F.pct(at(k, c, 1).p)}</td>`).join("")}</tr>`).join("");
+  $("nerdMood").innerHTML = `<p>Direction: mean hidden state over the tokens of 80 positive minus 80 negative template sentences (10 subjects × 8 adjectives), at Qwen layer ${S.LA} and SmolLM2 layer ${S.LB}, the layers of the swap. Added at every position while SmolLM2 writes 30 tokens greedily (repetition penalty 1.3). Classifier: DistilBERT fine-tuned on SST-2. Fluency: mean negative log-likelihood of the continuation under unsteered SmolLM2, ${S.baseline.nll.toFixed(2)} nats per token without steering; hollow points are more than 0.6 above that. The strength quoted in the text is fixed by that rule for all directions at once; SmolLM2's own direction passes it at strength 2 only narrowly (${(S.runs.own.find(r => r.c === 2 && r.sign === 1).nll).toFixed(2)}). The text rotation is orthogonal Procrustes on ${d3.format(",")(S.n_text_pairs)} word-level pairs (last token of each word) from 80 passages Qwen sampled from 20 neutral openings.</p>
+    <div class="tscroll"><table><thead><tr><th>Direction</th><th>Cosine with SmolLM2's</th>${S.strengths.map(c => `<th>Strength ${c}: neg / pos</th>`).join("")}</tr></thead><tbody>${rowsT}</tbody></table></div>
+    <p>"Pasted in as-is" puts Qwen's 1,536 numbers into the first 1,536 of SmolLM2's 2,048, with no rotation. Steering is applied with the linear part of each rotation only; the means play no role for a direction.</p>`;
 }
 
 // ---------- 13: checkpoints ----------
@@ -1299,7 +1814,7 @@ function drawText() {
     const B = D.borrowStats;
     $("borrowTitle").textContent = "Sometimes another model's key gets the answer Qwen misses";
     $("borrowText").innerHTML = `Qwen gets a handful of our facts wrong that SmolLM2 or Olmicro get right. What happens if Qwen reads the question with the other model's key in place of its own? Usually nothing. But for <b>${B.recovered} of those ${B.facts}</b> facts, Qwen answers correctly, and a random rotation fixes none.`;
-    $("borrowText2").innerHTML = `The original post calls facts like these <i>dark memories</i>: facts that are somewhere in Qwen's weights, but that its own key fails to reach. There is a second reading. The donor model knows the fact, so its key may carry part of the answer along with it; chapter 7 showed that keys carry attributes such as a birthplace. Four cases cannot tell the two readings apart, and with two layers tried, treat this as an anecdote rather than a measurement. For example: on its own, Qwen says the Corolla is made by Coca-Cola. Given Olmicro's key for "Corolla", it says Toyota.`;
+    $("borrowText2").innerHTML = `The original post calls facts like these <i>dark memories</i>: facts that are somewhere in Qwen's weights, but that its own key fails to reach. There is a second reading. The donor model knows the fact, so its key may carry part of the answer along with it; chapter 9 showed that keys carry attributes such as a birthplace. Four cases cannot tell the two readings apart, and with two layers tried, treat this as an anecdote rather than a measurement. For example: on its own, Qwen says the Corolla is made by Coca-Cola. Given Olmicro's key for "Corolla", it says Toyota.`;
   }
   const pr = D.per_relation, best = Object.entries(pr).sort((a, b) => b[1].acc - a[1].acc);
   const d0 = D.directions.qwen_smol.test;
@@ -1325,15 +1840,15 @@ function drawText() {
   {
     const dv = Object.values(D.directions), rot = dv.map(d => d.test.rotated), own = dv.map(d => d.test.self);
     const c0 = D.ckpt && D.ckpt.find(x => x.rev === "stage1-step0003000");
-    $("takeaway1").innerHTML = `Three models from three labs, trained separately, each built its own private alphabet for words. Underneath, the keys are arranged in the same shape, closely enough that one fixed rotation, found with a textbook formula, lets one model read another's keys between half and two thirds of the time: ${F.pct(d3.min(rot))} to ${F.pct(d3.max(rot))} across our four directions, against ${F.pct(d3.min(own))} to ${F.pct(d3.max(own))} with the model's own keys.`;
-    $("takeaway2").innerHTML = `The shape carries more than which word is which: a rough map of the world and a sense of when things happened come along with it. The shared part of a key survives thirty translations in a row with modest loss, and it is there in a model whose layers are mostly recurrent. It also forms early. Within the first 1% of training, a young model's keys already identify their subject well enough that Qwen, which knows the facts, answers ${c0 ? F.pct(c0.acc_unknown) + " of the" : "some"} questions the young model still gets wrong.`;
+    $("takeaway1").innerHTML = `Three models from three labs, trained separately, each built its own private alphabet for words. Underneath, the keys are arranged in the same shape, closely enough that one fixed rotation, found with a textbook formula, lets one model read another's keys between half and two thirds of the time: ${F.pct(d3.min(rot))} to ${F.pct(d3.max(rot))} across our four directions, against ${F.pct(d3.min(own))} to ${F.pct(d3.max(own))} with the model's own keys. A free formula that may also stretch does no better on new words than the turn (we tested Qwen into SmolLM2), so a turn captures what the two shapes share.`;
+    $("takeaway2").innerHTML = `The shape carries more than which word is which: a rough map of the world and a sense of when things happened come along with it. It mostly does not care which language named the word${D.lang ? `: a key read from a Chinese sentence works in SmolLM2 ${F.pct(D.lang.across.zh.acc)} of the time, against ${F.pct(D.lang.across.en.acc)} for one read from English` : ""}, and a direction for mood crosses over as well. The shared part of a key survives thirty translations in a row with modest loss, and it is there in a model whose layers are mostly recurrent. It also forms early. Within the first 1% of training, a young model's keys already identify their subject well enough that Qwen, which knows the facts, answers ${c0 ? F.pct(c0.acc_unknown) + " of the" : "some"} questions the young model still gets wrong.`;
   }
   const m = [];
   m.push(`<p><b>Models.</b> Qwen2.5-1.5B (28 layers, width 1,536), SmolLM2-1.7B (24 layers, 2,048) and Olmicro-1.4B (20 layers, 1,280; 16 Gated DeltaNet layers and 4 attention layers), all base models in fp16 on an Apple M1 Pro. Olmicro runs on its pure-PyTorch fallback because its fast kernels need CUDA.</p>`);
   m.push(`<p><b>Facts.</b> 474 one-line prompts in 8 kinds (capitals, cities, landmarks, novels, paintings, chemical elements, products, and people's birthplaces). Every prompt starts with the same three unrelated sentences so that base models answer in plain text instead of quiz format. A model "knows" a fact when its greedy continuation starts with an accepted answer. Facts are split by subject into fitting (60%), layer choice (20%) and test (20%).</p>`);
   m.push(`<p><b>Swap.</b> The hidden state entering a layer at the last token of the subject is replaced, once, before that layer runs. Rotation and scale come from one SVD of the cross-covariance of the centered fitting keys. Original idea and method: <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a>, Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré, Hazy Research, 25 Nov 2026.</p>`);
   m.push(`<p><b>Related work.</b> Aligning two embedding spaces with a linear map is the classic trick of word translation (<a href="https://arxiv.org/abs/1309.4168">Mikolov et al. 2013</a>), and restricting it to a rotation came soon after (<a href="https://aclanthology.org/N15-1104/">Xing et al. 2015</a>; <a href="https://arxiv.org/abs/1710.04087">Conneau et al. 2018</a>). The idea that models converge on one shared geometry is the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a> (Huh et al. 2024). Joining two networks at a hidden layer is model stitching (<a href="https://arxiv.org/abs/1411.5908">Lenc and Vedaldi 2015</a>; <a href="https://arxiv.org/abs/2106.07682">Bansal et al. 2021</a>). Comparing models through the similarities between their representations rather than the coordinates is the idea behind relative representations (<a href="https://arxiv.org/abs/2209.15430">Moschella et al. 2023</a>), and translating embeddings between models without paired data is vec2vec (<a href="https://arxiv.org/abs/2505.12540">Jha et al. 2025</a>). Reading places and dates out of activations with linear probes follows <a href="https://arxiv.org/abs/2310.02207">Gurnee and Tegmark (2023)</a>, and shared features between transformers and recurrent models were reported by <a href="https://arxiv.org/abs/2410.06672">Wang et al. (2024)</a>.</p>`);
-  m.push(`<p><b>Beyond the original post, as far as we know.</b> A mostly recurrent model, maps and timelines read across models through rotations fitted on other kinds of fact, blending keys, chaining rotations in a loop, noise versus translation error, and keys from training checkpoints.</p>`);
+  m.push(`<p><b>Beyond the original post, as far as we know.</b> A mostly recurrent model, maps and timelines read across models through rotations fitted on other kinds of fact, keys read from Spanish and Chinese sentences, a mood direction carried by the rotation, blending keys, chaining rotations in a loop, noise versus translation error, how many pairs the rotation needs against a free linear map, a family of model sizes, and keys from training checkpoints.</p>`);
   m.push(`<p><b>Credits.</b> Models: <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B">Qwen2.5-1.5B</a> (Qwen team, Alibaba), <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B">SmolLM2-1.7B</a> (Hugging Face) and <a href="https://huggingface.co/allenai/olmicro-1.4b-base">Olmicro-1.4B</a> (Ai2), whose public training checkpoints made Part IV possible. Land outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, via <a href="https://github.com/topojson/world-atlas">world-atlas</a>. Charts: <a href="https://d3js.org/">D3</a>. Written with help from <a href="https://claude.com/claude-code">Claude Code</a>.</p>`);
   m.push(`<p><b>Code and data.</b> Every number on this page can be rebuilt from <a href="https://github.com/hashd1ve/rosetta-rotation">github.com/hashd1ve/rosetta-rotation</a>. For the raw geometry, layer by layer, with PCA and UMAP of the keys, open the <a href="lab/">lab view</a>.</p>`);
   $("method").innerHTML = m.join("");
