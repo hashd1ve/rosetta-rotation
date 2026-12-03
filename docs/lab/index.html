@@ -124,12 +124,14 @@ select { font: inherit; font-size: 0.85rem; color: var(--ink); background: var(-
 .tooltip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 0.8rem; box-shadow: 0 4px 14px rgb(0 0 0 / 0.12); max-width: 260px; z-index: 20; }
 .tooltip .mono { color: var(--ink-2); }
 #plot .dot { cursor: pointer; }
+a { color: inherit; text-decoration-color: var(--ink-2); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
 <div class="wrap">
   <header>
-    <div class="label"><a href="../">← The Rosetta Rotation</a> · lab view · Hazy Research, "Plato's Key", reproduced small</div>
+    <div class="label"><a href="../">← The Rosetta Rotation</a> · lab view · <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a> (Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré, Hazy Research), reproduced small</div>
     <h1>One model reads another model's key</h1>
     <p class="lede">The hidden state at the last token of a subject ("France") in an early-middle layer works as a key: later layers use it to look the fact up in the weights. Fit one rotation and one scale between two models, in closed form, and the recipient model can use the donor model's key. Here with two small base models from different families, run on a laptop.</p>
     <div class="stats" id="stats"></div>
@@ -535,7 +537,7 @@ function drawNotes() {
     <p><b>Facts.</b> ${nf} facts in 8 relations, each a one-line prompt such as <span class="mono">The capital of France is</span>. Every prompt starts with the same three unrelated sentences (water boils at 100 °C, Jupiter, the Pacific) so the base models answer in plain sentences instead of quiz format. Greedy decoding, 10 tokens, and a fact counts as known when the output starts with an accepted answer. Both models know ${dd.ids.length} of them; subjects are split 60/20/20 into fitting, layer choice and held-out.</p>
     <p><b>Key.</b> The residual stream entering layer L at the last token of the subject. The map is z̃ = μ<sub>B</sub> + s·R(z − μ<sub>A</sub>), with R = UVᵀ from the SVD of the cross-covariance of the centered training keys and s the ratio of their Frobenius norms. The swap replaces that one hidden state in the recipient's prompt, before the layer runs.</p>
     <p><b>Reading the map.</b> Two dimensions out of more than a thousand. In the PCA view the axes belong to the recipient, so the fitted rotation is drawn exactly as it acts, just flattened. The compression chart says how much of the key that flattening keeps.</p>
-    <p class="small">Source: <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Hazy Research, Plato's Key (25 Nov 2026)</a>. Code in <span class="mono">experiments/platos_key/</span>.</p>`;
+    <p class="small">Source: <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a>, Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré, Hazy Research, 25 Nov 2026. Code in <span class="mono">experiments/platos_key/</span>.</p>`;
 }
 
 document.getElementById("onlyTest").onchange = e => { S.onlyTest = e.target.checked; drawPlot(false); };

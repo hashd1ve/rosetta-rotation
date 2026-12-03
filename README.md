@@ -4,7 +4,7 @@
 
 Three small language models from three different labs never saw each other. Take one model's internal representation of a word, turn it with one fixed rotation, hand it to another model, and the other model understands it.
 
-This is a small, playful follow-up to Hazy Research's [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key). Everything ran on a laptop (Apple M1 Pro, fp16). It is not a paper: one seed, a few hundred facts, and some results rest on a handful of examples.
+This is a small, playful follow-up to [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) by Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré (Hazy Research, Stanford). The idea and the method are theirs. Everything ran on a laptop (Apple M1 Pro, fp16). It is not a paper: one seed, a few hundred facts, and some results rest on a handful of examples.
 
 ## The core result
 
@@ -63,6 +63,6 @@ The keys (`data/keys_*.npy`, about 280 MB) are not in the repo; `extract.py` reb
 
 ## Credits
 
-Idea and method: [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) (Hazy Research). Related work: [Huh et al. 2024](https://arxiv.org/abs/2405.07987), [Gurnee & Tegmark 2023](https://arxiv.org/abs/2310.02207), [Mikolov et al. 2013](https://arxiv.org/abs/1309.4168), [Conneau et al. 2018](https://arxiv.org/abs/1710.04087), [Bansal et al. 2021](https://arxiv.org/abs/2106.07682), [Wang et al. 2024](https://arxiv.org/abs/2410.06672). Models: [Qwen2.5-1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B), [SmolLM2-1.7B](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B), [Olmicro-1.4B](https://huggingface.co/allenai/olmicro-1.4b-base). Land outline: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas). Built with [Claude Code](https://claude.com/claude-code).
+Idea and method: [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré (Hazy Research, 25 Nov 2026). Related work: [Huh et al. 2024](https://arxiv.org/abs/2405.07987), [Gurnee & Tegmark 2023](https://arxiv.org/abs/2310.02207), [Mikolov et al. 2013](https://arxiv.org/abs/1309.4168), [Conneau et al. 2018](https://arxiv.org/abs/1710.04087), [Bansal et al. 2021](https://arxiv.org/abs/2106.07682), [Wang et al. 2024](https://arxiv.org/abs/2410.06672). Models: [Qwen2.5-1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B), [SmolLM2-1.7B](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B), [Olmicro-1.4B](https://huggingface.co/allenai/olmicro-1.4b-base). Land outline: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas). Built with [Claude Code](https://claude.com/claude-code).
 
 Code under the MIT license.

@@ -56,7 +56,10 @@ p { margin: 0; }
 .muted { color: var(--ink-2); }
 .mono { font-family: var(--f-mono); font-size: 0.84em; }
 b, strong { font-weight: 600; }
-a { color: inherit; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+a { color: inherit; text-decoration-color: var(--ink-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.credit { margin: 18px 0 0; padding: 12px 16px; border-left: 3px solid var(--key); background: var(--soft); border-radius: 0 6px 6px 0; font: 0.95rem/1.55 var(--f-ui); color: var(--ink-2); }
+.credit a { color: var(--ink); font-weight: 500; }
 .m-qwen { color: var(--qwen); font-weight: 600; } .m-smol { color: var(--smol); font-weight: 600; } .m-olmi { color: var(--olmi); font-weight: 600; }
 .num { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; }
 
@@ -217,6 +220,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <div><div class="kicker">Published</div><div>December 2, 2026</div></div>
     <div><div class="kicker">Code and data</div><div><a href="https://github.com/hashd1ve/rosetta-rotation">GitHub</a> · <a href="lab/">lab view</a></div></div>
   </div>
+  <p class="credit">Built on <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a> by Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré (Hazy Research, Stanford, 25 Nov 2026). The idea and the method are theirs; this page reproduces it at small scale and extends it.</p>
 </header>
 
 <section class="wide hook card" aria-label="The experiment in one example">
@@ -229,7 +233,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
 </section>
 
 <section class="col">
-  <p>The three models are <span class="m-qwen">Qwen2.5-1.5B</span> (Alibaba), <span class="m-smol">SmolLM2-1.7B</span> (Hugging Face) and <span class="m-olmi">Olmicro-1.4B</span> (Ai2). All three are small enough to run on a laptop, and every number and chart on this page comes from running them on one. The experiment comes from <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato's Key</a>, a recent post by Hazy Research. We reproduced it at small scale and then extended it.</p>
+  <p>The three models are <span class="m-qwen">Qwen2.5-1.5B</span> (Alibaba), <span class="m-smol">SmolLM2-1.7B</span> (Hugging Face) and <span class="m-olmi">Olmicro-1.4B</span> (Ai2). All three are small enough to run on a laptop, and every number and chart on this page comes from running them on one. The experiment comes from <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a>, a recent post by Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré at Hazy Research. We reproduced it at small scale and then extended it.</p>
   <p>Part I shows the trick and why it works. Part II asks what else travels with a word: places, dates, meanings in between. Part III tries to break it. Part IV goes back in time to watch the shared shape form while a model trains, and ends with a model getting help from another model's key.</p>
 </section>
 
@@ -245,7 +249,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <div class="kicker">1 · The key</div>
     <h2>Inside a model, a word becomes a list of numbers</h2>
     <p>A language model reads text in small pieces, roughly words, and passes each piece up through a stack of layers. At every layer, every word is held as a list of numbers (1,280 to 2,048 of them, depending on the model), and each layer rewrites those numbers a little. Each word can also read the words before it, which is how information travels along the sentence to the last word, where the next word gets predicted.</p>
-    <p>Give a model "The capital of France is". Somewhere between a third and halfway up, the numbers sitting on "France" carry enough about France for the layers above to fetch "Paris". Following the Hazy Research post, we call this list the <b>key</b>: it is what unlocks the fact. For a name of several words, such as "Czech Republic", the key sits on the last one. Most of this page is about moving keys from one model to another.</p>
+    <p>Give a model "The capital of France is". Somewhere between a third and halfway up, the numbers sitting on "France" carry enough about France for the layers above to fetch "Paris". Following the <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Hazy Research post</a>, we call this list the <b>key</b>: it is what unlocks the fact. For a name of several words, such as "Czech Republic", the key sits on the last one. Most of this page is about moving keys from one model to another.</p>
   </div>
   <figure class="wide card">
     <div class="row"><button type="button" class="pill" id="keyReplay">↻ Replay</button><button type="button" class="pill" id="keySwap">Swap in Qwen's key for “Spain”</button></div>
@@ -434,7 +438,7 @@ th { font: 400 0.72rem var(--f-mono); letter-spacing: 0.04em; }
     <p>The swap only works in a band of layers. Low down, the numbers on the last word of "Czech Republic" still mean little more than "Republic". High up, the model has already fetched the answer and moved it to the last word, so replacing the key changes nothing. The sweet spot sits roughly between a third and halfway up.</p>
   </div>
   <figure class="wide card"><div id="depthChart"></div><div class="legend" id="depthLegend"></div>
-    <figcaption>Swap success at each depth, donor and recipient at the same relative height, on facts set aside for choosing the layer. The orange line is a popular measure of how alike two models are: how often a word has the same nearest neighbours in both (mutual nearest neighbours, the measure behind the Platonic Representation Hypothesis).</figcaption></figure>
+    <figcaption>Swap success at each depth, donor and recipient at the same relative height, on facts set aside for choosing the layer. The orange line is a popular measure of how alike two models are: how often a word has the same nearest neighbours in both (mutual nearest neighbours, the measure behind the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a>).</figcaption></figure>
   <div class="col">
     <p>That similarity measure keeps rising in the upper layers, where the swap no longer works. So the layers where two models look most alike are not the layers where a swap works: up there, the key no longer affects the answer.</p>
   </div>
@@ -655,7 +659,7 @@ function drawTables() {
   const a = D.shape.agree;
   $("nerdShape").innerHTML = `<p>Keys are taken at Qwen layer ${D.shape.layers.qwen}, SmolLM2 layer ${D.shape.layers.smol} and Olmicro layer ${D.shape.layers.olmi}, centered, then compared by cosine. Agreement is the Pearson correlation between the upper triangles of two similarity matrices, computed inside one kind of fact so that the shared prompt template does not inflate it:</p>
     <table><thead><tr><th>Facts</th><th>Qwen · SmolLM2</th><th>Qwen · Olmicro</th><th>SmolLM2 · Olmicro</th></tr></thead><tbody>${Object.entries(a).map(([k, v]) => `<tr><td>${RELN[k]}</td><td>${v.qwen_smol.toFixed(2)}</td><td>${v.qwen_olmi.toFixed(2)}</td><td>${v.smol_olmi.toFixed(2)}</td></tr>`).join("")}</tbody></table>
-    <p>This is what the Platonic Representation Hypothesis predicts: different models, trained on different data, converge on similar geometry.</p>`;
+    <p>This is what the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a> (Huh et al. 2024) predicts: different models, trained on different data, converge on similar geometry.</p>`;
 }
 
 // ---------- 4a: a toy rotation in two dimensions (hand-made, not data) ----------
@@ -1327,9 +1331,10 @@ function drawText() {
   const m = [];
   m.push(`<p><b>Models.</b> Qwen2.5-1.5B (28 layers, width 1,536), SmolLM2-1.7B (24 layers, 2,048) and Olmicro-1.4B (20 layers, 1,280; 16 Gated DeltaNet layers and 4 attention layers), all base models in fp16 on an Apple M1 Pro. Olmicro runs on its pure-PyTorch fallback because its fast kernels need CUDA.</p>`);
   m.push(`<p><b>Facts.</b> 474 one-line prompts in 8 kinds (capitals, cities, landmarks, novels, paintings, chemical elements, products, and people's birthplaces). Every prompt starts with the same three unrelated sentences so that base models answer in plain text instead of quiz format. A model "knows" a fact when its greedy continuation starts with an accepted answer. Facts are split by subject into fitting (60%), layer choice (20%) and test (20%).</p>`);
-  m.push(`<p><b>Swap.</b> The hidden state entering a layer at the last token of the subject is replaced, once, before that layer runs. Rotation and scale come from one SVD of the cross-covariance of the centered fitting keys. Original idea and method: <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato's Key, Hazy Research, 25 Nov 2026</a>.</p>`);
+  m.push(`<p><b>Swap.</b> The hidden state entering a layer at the last token of the subject is replaced, once, before that layer runs. Rotation and scale come from one SVD of the cross-covariance of the centered fitting keys. Original idea and method: <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato’s Key</a>, Vivien Cheng, Jerry Liu, Morris Yau and Chris Ré, Hazy Research, 25 Nov 2026.</p>`);
   m.push(`<p><b>Related work.</b> Aligning two embedding spaces with a linear map is the classic trick of word translation (<a href="https://arxiv.org/abs/1309.4168">Mikolov et al. 2013</a>), and restricting it to a rotation came soon after (<a href="https://aclanthology.org/N15-1104/">Xing et al. 2015</a>; <a href="https://arxiv.org/abs/1710.04087">Conneau et al. 2018</a>). The idea that models converge on one shared geometry is the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a> (Huh et al. 2024). Joining two networks at a hidden layer is model stitching (<a href="https://arxiv.org/abs/1411.5908">Lenc and Vedaldi 2015</a>; <a href="https://arxiv.org/abs/2106.07682">Bansal et al. 2021</a>). Comparing models through the similarities between their representations rather than the coordinates is the idea behind relative representations (<a href="https://arxiv.org/abs/2209.15430">Moschella et al. 2023</a>), and translating embeddings between models without paired data is vec2vec (<a href="https://arxiv.org/abs/2505.12540">Jha et al. 2025</a>). Reading places and dates out of activations with linear probes follows <a href="https://arxiv.org/abs/2310.02207">Gurnee and Tegmark (2023)</a>, and shared features between transformers and recurrent models were reported by <a href="https://arxiv.org/abs/2410.06672">Wang et al. (2024)</a>.</p>`);
   m.push(`<p><b>Beyond the original post, as far as we know.</b> A mostly recurrent model, maps and timelines read across models through rotations fitted on other kinds of fact, blending keys, chaining rotations in a loop, noise versus translation error, and keys from training checkpoints.</p>`);
+  m.push(`<p><b>Credits.</b> Models: <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B">Qwen2.5-1.5B</a> (Qwen team, Alibaba), <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B">SmolLM2-1.7B</a> (Hugging Face) and <a href="https://huggingface.co/allenai/olmicro-1.4b-base">Olmicro-1.4B</a> (Ai2), whose public training checkpoints made Part IV possible. Land outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, via <a href="https://github.com/topojson/world-atlas">world-atlas</a>. Charts: <a href="https://d3js.org/">D3</a>. Written with help from <a href="https://claude.com/claude-code">Claude Code</a>.</p>`);
   m.push(`<p><b>Code and data.</b> Every number on this page can be rebuilt from <a href="https://github.com/hashd1ve/rosetta-rotation">github.com/hashd1ve/rosetta-rotation</a>. For the raw geometry, layer by layer, with PCA and UMAP of the keys, open the <a href="lab/">lab view</a>.</p>`);
   $("method").innerHTML = m.join("");
 }
